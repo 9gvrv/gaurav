@@ -1,4 +1,4 @@
-import { Certifications } from "@/components/certifications";
+// import { Certifications } from "@/components/certifications"; // hidden for now
 import { Contact } from "@/components/contact";
 // import { Experience } from "@/components/experience"; // placeholder-only entries
 import { GithubActivity } from "@/components/github-activity";
@@ -35,9 +35,9 @@ export default function Home() {
         <Hero />
         <Now />
         {/*<Experience /> — placeholder-only entries; re-enable once real roles exist. */}
-        <Projects />
-        <Certifications />
         <GithubActivity />
+        <Projects />
+        {/*<Certifications /> — hidden for now. */}
         {/*<OpenSource />*/}
         <Contact />
       </main>

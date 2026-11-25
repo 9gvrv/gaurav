@@ -107,9 +107,8 @@ test("renders one h1 and all sections in the approved order", async () => {
     assert.deepEqual(sections, [
       "intro",
       "now",
-      "projects",
-      "certifications",
       "github-activity",
+      "projects",
       "contact",
     ]);
   } finally {
@@ -461,10 +460,10 @@ test("a pixel-art avatar sits beside the name", async () => {
   }
 });
 
-test("projects and certifications collapse by keyboard and click", async () => {
+test("projects collapse by keyboard and click", async () => {
   const { context, page } = await openPage();
   try {
-    for (const id of ["projects", "certifications"]) {
+    for (const id of ["projects"]) {
       const details = page.locator(`section[data-section="${id}"] details`);
       assert.equal(await details.count(), 1, `${id} should be collapsible`);
       assert.equal(
