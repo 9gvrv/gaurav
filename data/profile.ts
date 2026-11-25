@@ -16,6 +16,17 @@ export type SocialLink = {
   icon: SocialIcon;
 };
 
+export type ResumeInfo = {
+  /** Route that renders the inline viewer. */
+  pageUrl: string;
+  /** Stable public path written by scripts/sync-resume.mjs on every build. */
+  url: string;
+  /** Filename offered by the browser's Save dialog. */
+  filename: string;
+  /** Short copy above the inline viewer. */
+  lede: string;
+};
+
 export type ExperienceEntry = {
   role: string;
   org: string;
@@ -67,6 +78,7 @@ export type Profile = {
   description: string;
   bio: string;
   location: string;
+  resume: ResumeInfo;
   email: string;
   siteUrl: string;
   now: string;
@@ -100,6 +112,12 @@ export const profile: Profile = {
     "Backend and AI engineer building retrieval pipelines, agent runtimes, and the APIs around them.",
   bio: "I'm a developer learning by building things, exploring new technologies, and figuring out how software works under the hood. I work across web development, backend systems, and AI, with a focus on understanding the fundamentals rather than just making things work. Most of what I know comes from experimenting, solving problems, and being curious about what I don't know yet.",
   location: "[Mumbai, India]",
+  resume: {
+    pageUrl: "/resume",
+    url: "/resume/cv.pdf",
+    filename: "Gaurav_Raut_Resume.pdf",
+    lede: "The latest version of my résumé. Read it below, or download a copy to keep for later.",
+  },
   email,
   siteUrl: siteUrl.replace(/\/+$/, ""),
   now: "Currently building Ragnest, and spending most of my time on adding features that probably nobody use.",

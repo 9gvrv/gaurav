@@ -1,3 +1,4 @@
+import { DocumentIcon } from "@/components/icons";
 import { Section } from "@/components/section";
 import { SocialLinks } from "@/components/social-links";
 import { profile } from "@/data/profile";
@@ -22,6 +23,13 @@ export function Contact() {
         </a>
         <span className="email-address mono">{profile.email}</span>
       </div>
+
+      <p className="resume-contact-link">
+        <a href={profile.resume.pageUrl} className="resume-action-link text-link">
+          <DocumentIcon className="resume-action-icon" />
+          View résumé
+        </a>
+      </p>
 
       <SocialLinks
         links={profile.socials}

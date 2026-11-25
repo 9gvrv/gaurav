@@ -801,6 +801,143 @@ button {
   margin-top: 22px;
 }
 
+/* Résumé */
+
+.resume-page {
+  padding-top: clamp(36px, 7vw, 56px);
+  padding-bottom: 64px;
+}
+
+.resume-eyebrow {
+  margin-bottom: 12px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.resume-title {
+  margin-bottom: 12px;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.resume-lede {
+  max-width: 56ch;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.resume-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 24px;
+  margin-bottom: 28px;
+}
+
+.button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.button-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.resume-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.resume-contact-link {
+  margin-top: 14px;
+}
+
+.button-outline-icon,
+.resume-action-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.resume-viewer {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+.resume-viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.resume-viewer-file {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.resume-viewer-tag {
+  flex: none;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.resume-object {
+  display: block;
+  width: 100%;
+  height: clamp(420px, 72vh, 900px);
+  border: 0;
+  background-color: var(--surface);
+}
+
+.resume-fallback {
+  display: grid;
+  gap: 10px;
+  padding: 28px 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.resume-fallback p {
+  max-width: 52ch;
+}
+
+.resume-back {
+  margin-top: 24px;
+  font-size: 12px;
+}
+
 /* Footer */
 
 .site-footer {
@@ -862,6 +999,14 @@ button {
   .cert-row,
   .repo-row {
     align-items: flex-start;
+  }
+
+  .resume-object {
+    height: 65vh;
+  }
+
+  .resume-actions {
+    gap: 14px;
   }
 }
 

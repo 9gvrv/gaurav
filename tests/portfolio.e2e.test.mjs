@@ -380,3 +380,57 @@ test("metadata, social image, sitemap and robots are present", async () => {
   assert.equal(robots.status, 200);
   assert.match(await robots.text(), /Sitemap:/);
 });
+
+test("portfolio links to the résumé page", async () => {
+  const { context, page } = await openPage();
+  try {
+    const link = page.locator('a[href="/resume"]');
+    assert.ok((await link.count()) > 0, "home should link to /resume");
+    assert.match(await link.first().innerText(), /r\u00e9sum\u00e9/i);
+  } finally {
+    await context.close();
+  }
+});
+
+test("résumé route embeds the synced PDF and offers a download", async () => {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${BASE_URL}/resume`, { waitUntil: "load" });
+
+    assert.equal((await page.locator("h1").innerText()).trim(), "Résumé");
+
+    const viewer = page.locator("object.resume-object");
+    assert.equal(await viewer.getAttribute("data"), "/resume/cv.pdf");
+    assert.equal(await viewer.getAttribute("type"), "application/pdf");
+
+    const download = page.getByRole("link", { name: /download pdf/i });
+    assert.equal(await download.getAttribute("href"), "/resume/cv.pdf");
+    assert.equal(
+      await download.getAttribute("download"),
+      "Gaurav_Raut_Resume.pdf",
+    );
+
+    const response = await fetch(`${BASE_URL}/resume/cv.pdf`);
+    assert.equal(response.status, 200);
+    const magic = Buffer.from(await response.arrayBuffer()).subarray(0, 4);
+    assert.equal(magic.toString("latin1"), "%PDF");
+
+    for (const width of [320, 360, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      );
+      assert.ok(
+        overflow <= 1,
+        `résumé page overflows at ${width}px by ${overflow}px`,
+      );
+    }
+  } finally {
+    await context.close();
+  }
+});

@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# generated at build time from assets/resume by scripts/sync-resume.mjs
+/public/resume/
+
 # production
 /build
 
