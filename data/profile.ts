@@ -135,7 +135,7 @@ export const profile: Profile = {
     },
     {
       label: "X",
-      href: "https://x.com/slopsoap",
+      href: "https://x.com/gauravperhaps",
       icon: "x",
     },
     {
