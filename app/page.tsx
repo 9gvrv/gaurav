@@ -1,6 +1,6 @@
 import { Certifications } from "@/components/certifications";
 import { Contact } from "@/components/contact";
-import { Experience } from "@/components/experience";
+// import { Experience } from "@/components/experience"; // placeholder-only entries
 import { GithubActivity } from "@/components/github-activity";
 import { Hero } from "@/components/hero";
 import { Now } from "@/components/now";
@@ -8,7 +8,6 @@ import { OpenSource } from "@/components/open-source";
 import { Projects } from "@/components/projects";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { Skills } from "@/components/skills";
 import { profile } from "@/data/profile";
 
 export default function Home() {
@@ -23,7 +22,10 @@ export default function Home() {
     sameAs: profile.socials
       .filter((link) => link.href.startsWith("http"))
       .map((link) => link.href),
-    knowsAbout: profile.skills.flatMap((group) => group.items),
+    knowsAbout: profile.skills
+      .split(", ")
+      .map((skill) => skill.trim())
+      .filter(Boolean),
   };
 
   return (
@@ -32,9 +34,8 @@ export default function Home() {
       <main id="main-content" className="frame" tabIndex={-1}>
         <Hero />
         <Now />
-        <Experience />
+        {/*<Experience /> — placeholder-only entries; re-enable once real roles exist. */}
         <Projects />
-        <Skills />
         <Certifications />
         <GithubActivity />
         {/*<OpenSource />*/}

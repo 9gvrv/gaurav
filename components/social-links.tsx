@@ -17,19 +17,11 @@ const socialIcons: Record<SocialIcon, ComponentType<SVGProps<SVGSVGElement>>> = 
 type SocialLinksProps = {
   links: SocialLink[];
   label?: string;
-  compact?: boolean;
 };
 
-export function SocialLinks({
-  links,
-  label = "Social links",
-  compact = false,
-}: SocialLinksProps) {
+export function SocialLinks({ links, label = "Social links" }: SocialLinksProps) {
   return (
-    <nav
-      aria-label={label}
-      className={`social-links ${compact ? "social-links-compact" : ""}`.trim()}
-    >
+    <nav aria-label={label} className="social-links">
       {links.map((link) => {
         const Icon = socialIcons[link.icon];
         const isExternal = link.href.startsWith("http");

@@ -52,11 +52,6 @@ export type Project = {
   links: ProjectLink[];
 };
 
-export type SkillGroup = {
-  label: string;
-  items: string[];
-};
-
 export type Certification = {
   name: string;
   issuer: string;
@@ -82,10 +77,13 @@ export type Profile = {
   email: string;
   siteUrl: string;
   now: string;
+  /** One-line skill summary shown in the intro. */
+  skills: string;
+  /** Short availability line shown in the intro. */
+  availability: string;
   socials: SocialLink[];
   experience: ExperienceEntry[];
   projects: Project[];
-  skills: SkillGroup[];
   certifications: Certification[];
   repos: Repo[];
   contact: {
@@ -121,6 +119,8 @@ export const profile: Profile = {
   email,
   siteUrl: siteUrl.replace(/\/+$/, ""),
   now: "Currently building Ragnest, and spending most of my time on adding features that probably nobody use.",
+  skills: "TypeScript, Python, C, C++, Next.js, FastAPI",
+  availability: "Open to work",
   socials: [
     {
       label: "GitHub",
@@ -249,32 +249,6 @@ export const profile: Profile = {
           icon: "github",
         },
       ],
-    },
-  ],
-  skills: [
-    {
-      label: "Backend",
-      items: [
-        "Python",
-        "FastAPI",
-        "Node.js",
-        "PostgreSQL",
-        "Redis",
-        "SQLAlchemy",
-        "Celery",
-      ],
-    },
-    {
-      label: "AI / ML",
-      items: ["RAG", "Agentic systems"],
-    },
-    {
-      label: "Frontend",
-      items: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
-    },
-    {
-      label: "Infra / tools",
-      items: ["Docker", "GitHub Actions", "Linux"],
     },
   ],
   certifications: [

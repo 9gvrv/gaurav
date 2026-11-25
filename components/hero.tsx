@@ -1,6 +1,6 @@
+import Link from "next/link";
 import { ProfileAvatar } from "@/components/profile-avatar";
 import { profile } from "@/data/profile";
-import { SocialLinks } from "@/components/social-links";
 
 export function Hero() {
   return (
@@ -17,10 +17,20 @@ export function Hero() {
       </div>
       <p className="hero-role">{profile.role}</p>
       <p className="hero-bio">{profile.bio}</p>
+      <p className="hero-skills">{profile.skills}</p>
+      <div className="hero-status">
+        <span className="hero-status-dot" aria-hidden="true" />
+        <span>{profile.availability}</span>
+        <span className="hero-status-divider" aria-hidden="true">
+          /
+        </span>
+        <Link className="text-link mono" href={profile.resume.pageUrl}>
+          View résumé
+        </Link>
+      </div>
       <div className="hero-meta">
         <span className="mono">{profile.location}</span>
       </div>
-      <SocialLinks links={profile.socials} />
     </section>
   );
 }

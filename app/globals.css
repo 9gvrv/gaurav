@@ -301,6 +301,36 @@ button {
   color: var(--muted);
 }
 
+.hero-skills {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.hero-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.hero-status-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background-color: var(--ink);
+}
+
+.hero-status-divider {
+  color: var(--line-strong);
+}
+
 .hero-meta {
   margin-top: 20px;
   font-family: var(--font-mono);
@@ -662,37 +692,6 @@ button {
   flex: none;
 }
 
-/* Skills */
-
-.skill-groups {
-  display: grid;
-}
-
-.skill-row {
-  display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-  gap: 16px;
-  padding-block: 13px;
-}
-
-.skill-row:first-child {
-  padding-top: 0;
-}
-
-.skill-row + .skill-row {
-  border-top: 1px solid var(--line);
-}
-
-.skill-label {
-  padding-top: 5px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 /* Certifications and open source */
 
 .cert-list,
@@ -854,10 +853,6 @@ button {
   font-size: 11.5px;
   overflow-wrap: anywhere;
   color: var(--muted);
-}
-
-.social-links-compact {
-  margin-top: 22px;
 }
 
 /* Résumé */
@@ -1062,16 +1057,6 @@ button {
 
   .project-links {
     margin-left: 0;
-  }
-
-  .skill-row {
-    display: block;
-    padding-block: 12px;
-  }
-
-  .skill-label {
-    margin-bottom: 9px;
-    padding-top: 0;
   }
 
   .cert-row,

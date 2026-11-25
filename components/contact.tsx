@@ -31,11 +31,7 @@ export function Contact() {
         </a>
       </p>
 
-      <SocialLinks
-        links={profile.socials}
-        label="Contact social links"
-        compact
-      />
+      <SocialLinks links={profile.socials} label="Contact social links" />
     </Section>
   );
 }

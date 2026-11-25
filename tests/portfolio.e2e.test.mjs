@@ -107,9 +107,7 @@ test("renders one h1 and all sections in the approved order", async () => {
     assert.deepEqual(sections, [
       "intro",
       "now",
-      "experience",
       "projects",
-      "skills",
       "certifications",
       "github-activity",
       "contact",
@@ -463,10 +461,10 @@ test("a pixel-art avatar sits beside the name", async () => {
   }
 });
 
-test("experience, projects and certifications collapse by keyboard and click", async () => {
+test("projects and certifications collapse by keyboard and click", async () => {
   const { context, page } = await openPage();
   try {
-    for (const id of ["experience", "projects", "certifications"]) {
+    for (const id of ["projects", "certifications"]) {
       const details = page.locator(`section[data-section="${id}"] details`);
       assert.equal(await details.count(), 1, `${id} should be collapsible`);
       assert.equal(
@@ -491,6 +489,34 @@ test("experience, projects and certifications collapse by keyboard and click", a
         `${id} should expand again on click`,
       );
     }
+  } finally {
+    await context.close();
+  }
+});
+
+test("intro shows skills and availability, with socials kept at the bottom", async () => {
+  const { context, page } = await openPage();
+  try {
+    assert.match(
+      await page.locator(".hero-skills").innerText(),
+      /TypeScript.*Python.*C\+\+/,
+    );
+
+    const status = page.locator(".hero-status");
+    assert.match(await status.innerText(), /Open to work/i);
+    const resumeLink = status.getByRole("link", { name: /r\u00e9sum\u00e9/i });
+    assert.equal(await resumeLink.getAttribute("href"), "/resume");
+
+    assert.equal(
+      await page.locator('section[data-section="intro"] nav').count(),
+      0,
+      "socials should not appear in the intro",
+    );
+    const bottomSocials = page.locator(
+      'section[data-section="contact"] nav[aria-label="Contact social links"]',
+    );
+    assert.equal(await bottomSocials.count(), 1);
+    assert.ok(await bottomSocials.isVisible());
   } finally {
     await context.close();
   }
