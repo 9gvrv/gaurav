@@ -420,6 +420,10 @@ button {
   transform: rotate(180deg);
 }
 
+.section-details[open] .section-collapsible-content {
+  margin-top: 12px;
+}
+
 .section-collapsible-content .section-body {
   grid-column: 2;
 }
@@ -1192,10 +1196,6 @@ button {
 
   .section-summary .section-label {
     margin-bottom: 0;
-  }
-
-  .section-collapsible-content .section-body {
-    margin-top: 14px;
   }
 
   .section-label {

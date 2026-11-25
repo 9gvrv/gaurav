@@ -135,7 +135,7 @@ export const profile: Profile = {
     },
     {
       label: "X",
-      href: "https://x.com/gauravperhaps",
+      href: "https://x.com/sudogaurav",
       icon: "x",
     },
     {
@@ -191,7 +191,7 @@ export const profile: Profile = {
       architecture:
         "FastAPI API / multi-tenant Postgres document store / Next.js client / Docker",
       links: [
-        { label: "Live site", href: "https://example.com" },
+        { label: "Live site", href: "https://ragnest.vercel.app" },
         {
           label: "Source",
           href: "https://github.com/9gvrv/ragnest",

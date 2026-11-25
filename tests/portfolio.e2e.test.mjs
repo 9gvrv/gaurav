@@ -291,8 +291,15 @@ test("contact call to action opens a mail draft", async () => {
   const { context, page } = await openPage();
   try {
     const emailLink = page.locator("a.email-button");
-    assert.match(await emailLink.getAttribute("href"), /^mailto:/);
+    const href = await emailLink.getAttribute("href");
+    assert.ok(href?.startsWith("https://mail.google.com/mail/"), href ?? "");
+    assert.match(href ?? "", /to=gauravraut9124%40gmail\.com/);
     assert.ok(await emailLink.isVisible());
+
+    assert.equal(
+      await page.locator("a.email-address").getAttribute("href"),
+      "mailto:gauravraut9124@gmail.com",
+    );
 
     const addresses = await page
       .locator('a[href^="mailto:"]')
@@ -577,4 +584,31 @@ test("all project detail pages are prerendered and listed in the sitemap", async
 
   const sitemap = await fetch(`${BASE_URL}/sitemap.xml`);
   assert.match(await sitemap.text(), /\/projects\/ragnest/);
+});
+
+test("small content fixes are reflected on the home page", async () => {
+  const { context, page } = await openPage();
+  try {
+    assert.equal(
+      (
+        await page
+          .locator('section[data-section="github-activity"] .section-label')
+          .innerText()
+      ).trim().toLowerCase(),
+      "github",
+    );
+
+    const ragnestLive = page.getByRole("link", {
+      name: "[RAGNEST] A Multi-Tenant RAG Application: Live site",
+    });
+    assert.equal(await ragnestLive.getAttribute("href"), "https://ragnest.vercel.app");
+
+    assert.equal(
+      await page.locator('section[data-section="contact"] a[href="/resume"]').count(),
+      0,
+      "the contact section should not repeat the résumé link",
+    );
+  } finally {
+    await context.close();
+  }
 });
