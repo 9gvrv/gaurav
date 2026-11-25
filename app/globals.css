@@ -263,12 +263,28 @@ button {
   padding-block: clamp(40px, 8vw, 62px) clamp(32px, 6vw, 44px);
 }
 
-.hero-name {
+.hero-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 3vw, 24px);
   margin-bottom: 10px;
+}
+
+.hero-name {
+  margin-bottom: 0;
   font-size: clamp(2.25rem, 7vw, 3rem);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.035em;
+}
+
+.hero-avatar {
+  width: clamp(52px, 11vw, 72px);
+  height: auto;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
 }
 
 .hero-role {
@@ -318,11 +334,54 @@ button {
 /* Sections */
 
 .section-shell {
+  padding-block: 34px;
+  border-top: 1px solid var(--line);
+}
+
+.section-grid,
+.section-collapsible-content {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);
   gap: 24px;
-  padding-block: 34px;
-  border-top: 1px solid var(--line);
+}
+
+.section-summary {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  cursor: pointer;
+  list-style: none;
+}
+
+.section-summary::-webkit-details-marker {
+  display: none;
+}
+
+.section-toggle {
+  justify-self: end;
+  display: inline-flex;
+  color: var(--muted);
+  transition: color 160ms ease;
+}
+
+.section-toggle svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 160ms ease;
+}
+
+.section-summary:hover .section-toggle {
+  color: var(--accent);
+}
+
+.section-details[open] .section-toggle svg {
+  transform: rotate(180deg);
+}
+
+.section-collapsible-content .section-body {
+  grid-column: 2;
 }
 
 .section-label {
@@ -970,8 +1029,27 @@ button {
 
 @media (max-width: 640px) {
   .section-shell {
-    display: block;
     padding-block: 26px;
+  }
+
+  .section-grid,
+  .section-collapsible-content {
+    display: block;
+  }
+
+  .section-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .section-summary .section-label {
+    margin-bottom: 0;
+  }
+
+  .section-collapsible-content .section-body {
+    margin-top: 14px;
   }
 
   .section-label {

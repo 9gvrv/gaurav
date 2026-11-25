@@ -3,7 +3,7 @@ import { profile } from "@/data/profile";
 
 export function Certifications() {
   return (
-    <Section id="certifications" label="certifications">
+    <Section id="certifications" label="certifications" collapsible>
       <ul className="cert-list">
         {profile.certifications.map((certification) => (
           <li

@@ -107,6 +107,7 @@ test("renders one h1 and all sections in the approved order", async () => {
     assert.deepEqual(sections, [
       "intro",
       "now",
+      "experience",
       "projects",
       "skills",
       "certifications",
@@ -428,6 +429,66 @@ test("résumé route embeds the synced PDF and offers a download", async () => {
       assert.ok(
         overflow <= 1,
         `résumé page overflows at ${width}px by ${overflow}px`,
+      );
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test("a pixel-art avatar sits beside the name", async () => {
+  const { context, page } = await openPage();
+  try {
+    const avatar = page.getByRole("img", {
+      name: "Pixel-art creeper avatar",
+    });
+    assert.equal(await avatar.count(), 1);
+    assert.equal(await avatar.isVisible(), true);
+
+    const boxes = await page.evaluate(() => {
+      const heading = document.querySelector(".hero-heading");
+      const name = heading?.children[0]?.getBoundingClientRect();
+      const image = heading?.children[1]?.getBoundingClientRect();
+      return name && image
+        ? { nameRight: name.right, imageLeft: image.left }
+        : null;
+    });
+    assert.ok(boxes, "hero heading should contain the name and the avatar");
+    assert.ok(
+      boxes.imageLeft >= boxes.nameRight - 1,
+      "avatar should sit to the right of the name",
+    );
+  } finally {
+    await context.close();
+  }
+});
+
+test("experience, projects and certifications collapse by keyboard and click", async () => {
+  const { context, page } = await openPage();
+  try {
+    for (const id of ["experience", "projects", "certifications"]) {
+      const details = page.locator(`section[data-section="${id}"] details`);
+      assert.equal(await details.count(), 1, `${id} should be collapsible`);
+      assert.equal(
+        await details.evaluate((element) => element.open),
+        true,
+        `${id} should start expanded`,
+      );
+
+      const summary = details.locator("summary");
+      await summary.focus();
+      await page.keyboard.press("Enter");
+      assert.equal(
+        await details.evaluate((element) => element.open),
+        false,
+        `${id} should collapse with Enter`,
+      );
+
+      await summary.click();
+      assert.equal(
+        await details.evaluate((element) => element.open),
+        true,
+        `${id} should expand again on click`,
       );
     }
   } finally {

@@ -5,7 +5,7 @@ import { profile } from "@/data/profile";
 
 export function Projects() {
   return (
-    <Section id="projects" label="projects">
+    <Section id="projects" label="projects" collapsible>
       <div className="project-list">
         {profile.projects.map((project) => (
           <article key={project.title} className="project">
