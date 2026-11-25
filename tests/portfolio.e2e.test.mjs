@@ -448,17 +448,17 @@ test("a pixel-art avatar sits beside the name", async () => {
     assert.equal(await avatar.isVisible(), true);
 
     const boxes = await page.evaluate(() => {
-      const heading = document.querySelector(".hero-heading");
-      const name = heading?.children[0]?.getBoundingClientRect();
-      const image = heading?.children[1]?.getBoundingClientRect();
-      return name && image
-        ? { nameRight: name.right, imageLeft: image.left }
+      const identity = document.querySelector(".hero-identity");
+      const image = identity?.children[0]?.getBoundingClientRect();
+      const name = identity?.querySelector("h1")?.getBoundingClientRect();
+      return image && name
+        ? { imageRight: image.right, nameLeft: name.left }
         : null;
     });
-    assert.ok(boxes, "hero heading should contain the name and the avatar");
+    assert.ok(boxes, "hero identity should contain the avatar and the name");
     assert.ok(
-      boxes.imageLeft >= boxes.nameRight - 1,
-      "avatar should sit to the right of the name",
+      boxes.nameLeft >= boxes.imageRight - 1,
+      "avatar should sit to the left of the name",
     );
   } finally {
     await context.close();

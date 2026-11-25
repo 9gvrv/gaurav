@@ -260,49 +260,59 @@ button {
 /* Intro */
 
 .hero {
-  padding-block: clamp(40px, 8vw, 62px) clamp(32px, 6vw, 44px);
+  padding-block: clamp(28px, 5vw, 40px) clamp(32px, 6vw, 44px);
 }
 
-.hero-heading {
+.hero-identity {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: clamp(12px, 3vw, 24px);
-  margin-bottom: 10px;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.hero-identity-text {
+  min-width: 0;
+}
+
+.hero-avatar {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
 }
 
 .hero-name {
-  margin-bottom: 0;
+  margin: 0;
   font-size: clamp(2.25rem, 7vw, 3rem);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.035em;
 }
 
-.hero-avatar {
-  width: clamp(52px, 11vw, 72px);
-  height: auto;
-  flex: none;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-}
-
 .hero-role {
-  margin-bottom: 18px;
+  margin: 6px 0 0;
   font-size: 17px;
   letter-spacing: -0.005em;
   color: var(--ink);
 }
 
+.hero-bio,
+.hero-skills,
+.hero-status,
+.hero-meta {
+  max-width: 65ch;
+}
+
 .hero-bio {
-  max-width: 58ch;
+  margin-top: 22px;
   font-size: 15.5px;
   line-height: 1.7;
   color: var(--muted);
 }
 
 .hero-skills {
-  margin-top: 12px;
+  margin-top: 8px;
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.6;
@@ -314,7 +324,7 @@ button {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 8px;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--muted);
@@ -332,7 +342,7 @@ button {
 }
 
 .hero-meta {
-  margin-top: 20px;
+  margin-top: 8px;
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.12em;
@@ -1154,6 +1164,16 @@ button {
 /* Small screens */
 
 @media (max-width: 640px) {
+  .hero-identity {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .hero-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
   .section-shell {
     padding-block: 26px;
   }

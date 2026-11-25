@@ -106,7 +106,7 @@ const siteUrl = "https://gaurav-raut.pages.dev";
 export const profile: Profile = {
   name: "Gaurav Raut",
   handle: "[gvrv]",
-  role: "Learning Web Devlopment, Backend, AI.",
+  role: "Learning Web Development, Backend, AI.",
   description:
     "Backend and AI engineer building retrieval pipelines, agent runtimes, and the APIs around them.",
   bio: "I'm a developer learning by building things, exploring new technologies, and figuring out how software works under the hood. I work across web development, backend systems, and AI, with a focus on understanding the fundamentals rather than just making things work. Most of what I know comes from experimenting, solving problems, and being curious about what I don't know yet.",

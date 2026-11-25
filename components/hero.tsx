@@ -9,13 +9,15 @@ export function Hero() {
       aria-labelledby="intro-title"
       className="hero"
     >
-      <div className="hero-heading">
-        <h1 id="intro-title" className="hero-name">
-          {profile.name}
-        </h1>
+      <div className="hero-identity">
         <ProfileAvatar className="hero-avatar" />
+        <div className="hero-identity-text">
+          <h1 id="intro-title" className="hero-name">
+            {profile.name}
+          </h1>
+          <p className="hero-role">{profile.role}</p>
+        </div>
       </div>
-      <p className="hero-role">{profile.role}</p>
       <p className="hero-bio">{profile.bio}</p>
       <p className="hero-skills">{profile.skills}</p>
       <div className="hero-status">
