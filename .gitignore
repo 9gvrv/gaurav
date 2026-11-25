@@ -20,6 +20,9 @@
 # generated at build time from assets/resume by scripts/sync-resume.mjs
 /public/resume/
 
+# generated at build time from assets/coverimage/projects by scripts/sync-project-images.mjs
+/public/images/projects/
+
 # production
 /build
 

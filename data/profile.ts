@@ -43,6 +43,7 @@ export type ProjectLink = {
 };
 
 export type Project = {
+  slug: string;
   title: string;
   year: string;
   problem: string;
@@ -180,6 +181,7 @@ export const profile: Profile = {
   ],
   projects: [
     {
+      slug: "ragnest",
       title: "[RAGNEST] A Multi-Tenant RAG Application",
       year: "[2026]",
       problem: "Finding and extracting relevant information from multiple documents is time-consuming and inefficient.",
@@ -198,6 +200,7 @@ export const profile: Profile = {
       ],
     },
     {
+      slug: "plana",
       title: "[Plana] Application to plan your projects and stuff",
       year: "[2026]",
       problem: "Managing tasks and planning projects can become disorganized without a clear view of tasks, priorities, and progress.",
@@ -216,6 +219,7 @@ export const profile: Profile = {
       ],
     },
     {
+      slug: "uptime-monitor",
       title: "[UPTIME-MONITOR] Web vitals monitoring",
       year: "[2025]",
       problem: "Manually monitoring API availability and diagnosing downtime is unreliable and time-consuming.",
@@ -233,6 +237,7 @@ export const profile: Profile = {
       ],
     },
     {
+      slug: "research-agent",
       title: "[RESEARCH AGENT] Your fellow research assistant",
       year: "[2025]",
       problem: "Researching a topic requires manually searching multiple sources, extracting relevant information, and verifying where the information comes from.",

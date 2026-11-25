@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/sync-resume.mjs && next dev",
-    "build": "node scripts/sync-resume.mjs && next build",
+    "dev": "node scripts/sync-resume.mjs && node scripts/sync-project-images.mjs && next dev",
+    "build": "node scripts/sync-resume.mjs && node scripts/sync-project-images.mjs && next build",
     "start": "next start",
     "sync:resume": "node scripts/sync-resume.mjs",
+    "sync:images": "node scripts/sync-project-images.mjs",
     "lint": "eslint",
-    "test:e2e": "node scripts/sync-resume.mjs && node --test tests/portfolio.e2e.test.mjs"
+    "test:e2e": "node scripts/sync-resume.mjs && node scripts/sync-project-images.mjs && node --test tests/portfolio.e2e.test.mjs"
   },
   "dependencies": {
     "next": "16.2.7",

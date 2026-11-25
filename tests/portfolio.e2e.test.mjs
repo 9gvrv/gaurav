@@ -257,13 +257,18 @@ test("page has landmarks, a skip link and an accessible theme control", async ()
 });
 
 test("technology chips include recognisable icons, not just text", async () => {
-  const { context, page } = await openPage();
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+  });
   try {
+    const page = await context.newPage();
+    await page.goto(`${BASE_URL}/projects/ragnest`, { waitUntil: "load" });
+
     const icons = page.locator("[data-tech-icon] svg");
     const iconCount = await icons.count();
     assert.ok(
-      iconCount >= 8,
-      `expected at least 8 technology icons, found ${iconCount}`,
+      iconCount >= 4,
+      `expected at least 4 technology icons, found ${iconCount}`,
     );
 
     const decorative = await icons.evaluateAll((elements) =>
@@ -519,4 +524,57 @@ test("intro shows skills and availability, with socials kept at the bottom", asy
   } finally {
     await context.close();
   }
+});
+
+test("project cards use local thumbnails and open prerendered detail pages", async () => {
+  const { context, page } = await openPage();
+  try {
+    const cards = page.locator(".project-card");
+    assert.equal(await cards.count(), 4, "every project should have a card");
+
+    const ragnest = cards.first();
+    assert.match(
+      (await ragnest.locator("img").getAttribute("src")) ?? "",
+      /\/images\/projects\/ragnest\.png/,
+    );
+    assert.equal(
+      await ragnest.locator("a.project-card-main").getAttribute("href"),
+      "/projects/ragnest",
+    );
+    assert.equal(await ragnest.locator("a.project-link").count(), 2);
+
+    assert.match(
+      (await cards.nth(1).locator("img").getAttribute("src")) ?? "",
+      /project-fallback\.svg/,
+      "projects without a thumbnail should use the fallback",
+    );
+
+    const imageResponse = await fetch(`${BASE_URL}/images/projects/ragnest.png`);
+    assert.equal(imageResponse.status, 200);
+    const magic = Buffer.from(await imageResponse.arrayBuffer()).subarray(1, 4);
+    assert.equal(magic.toString("latin1"), "PNG");
+
+    await ragnest.locator("a.project-card-main").click();
+    await page.waitForURL("**/projects/ragnest");
+    assert.equal(
+      (await page.locator("h1").innerText()).trim(),
+      "[RAGNEST] A Multi-Tenant RAG Application",
+    );
+    assert.match(await page.locator(".project-brief").innerText(), /problem/i);
+    assert.match(await page.locator(".project-brief").innerText(), /outcome/i);
+    assert.ok((await page.locator(".tech-list li").count()) >= 4);
+  } finally {
+    await context.close();
+  }
+});
+
+test("all project detail pages are prerendered and listed in the sitemap", async () => {
+  for (const slug of ["ragnest", "plana", "uptime-monitor", "research-agent"]) {
+    const response = await fetch(`${BASE_URL}/projects/${slug}`);
+    assert.equal(response.status, 200, `${slug} should resolve`);
+    assert.match(await response.text(), /<h1/);
+  }
+
+  const sitemap = await fetch(`${BASE_URL}/sitemap.xml`);
+  assert.match(await sitemap.text(), /\/projects\/ragnest/);
 });
