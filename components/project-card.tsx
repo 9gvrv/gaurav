@@ -5,14 +5,12 @@ import type { Project } from "@/data/profile";
 import { projectImage } from "@/lib/project-images";
 
 export function ProjectCard({ project }: { project: Project }) {
-  const detailHref = `/projects/${project.slug}`;
-
   return (
     <article className="project-card">
       <Link
-        href={detailHref}
+        href={`/projects/${project.slug}`}
         className="project-card-main"
-        aria-label={`View details for ${project.title}`}
+        aria-label={`View details for ${project.cardTitle}`}
       >
         <span className="project-card-media">
           <Image
@@ -23,9 +21,12 @@ export function ProjectCard({ project }: { project: Project }) {
             sizes="(max-width: 640px) 100vw, 720px"
           />
         </span>
-        <span className="project-card-info">
-          <span className="project-card-title">{project.title}</span>
-          <span className="project-card-year mono">{project.year}</span>
+        <span className="project-card-body">
+          <span className="project-card-title">{project.cardTitle}</span>
+          <span className="project-card-stack mono">
+            {project.primaryStack.join(" | ")}
+          </span>
+          <span className="project-card-summary">{project.summary}</span>
         </span>
       </Link>
 
@@ -35,7 +36,7 @@ export function ProjectCard({ project }: { project: Project }) {
             key={link.label}
             href={link.href}
             className="project-link text-link mono"
-            aria-label={`${project.title}: ${link.label}`}
+            aria-label={`${project.cardTitle}: ${link.label}`}
           >
             {link.icon === "github" ? (
               <GitHubIcon className="project-link-icon" />

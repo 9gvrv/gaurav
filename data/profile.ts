@@ -45,6 +45,12 @@ export type ProjectLink = {
 export type Project = {
   slug: string;
   title: string;
+  /** Short name shown on the card. */
+  cardTitle: string;
+  /** One-line description shown on the card. */
+  summary: string;
+  /** Up to four primary technologies shown on the card. */
+  primaryStack: string[];
   year: string;
   problem: string;
   outcome: string;
@@ -183,6 +189,9 @@ export const profile: Profile = {
     {
       slug: "ragnest",
       title: "[RAGNEST] A Multi-Tenant RAG Application",
+      cardTitle: "Ragnest",
+      summary: "Multi-tenant RAG app that answers questions grounded in your own documents.",
+      primaryStack: ["Next.js", "FastAPI", "PostgreSQL"],
       year: "[2026]",
       problem: "Finding and extracting relevant information from multiple documents is time-consuming and inefficient.",
       outcome:
@@ -202,6 +211,9 @@ export const profile: Profile = {
     {
       slug: "plana",
       title: "[Plana] Application to plan your projects and stuff",
+      cardTitle: "Plana",
+      summary: "Plan projects with boards, lists and drag-and-drop workflows.",
+      primaryStack: ["Next.js", "Express.js", "PostgreSQL"],
       year: "[2026]",
       problem: "Managing tasks and planning projects can become disorganized without a clear view of tasks, priorities, and progress.",
       outcome:
@@ -221,6 +233,9 @@ export const profile: Profile = {
     {
       slug: "uptime-monitor",
       title: "[UPTIME-MONITOR] Web vitals monitoring",
+      cardTitle: "Uptime Monitor",
+      summary: "Track uptime, latency and failures for your URLs from one dashboard.",
+      primaryStack: ["Python", "FastAPI", "PostgreSQL"],
       year: "[2025]",
       problem: "Manually monitoring API availability and diagnosing downtime is unreliable and time-consuming.",
       outcome:
@@ -239,6 +254,9 @@ export const profile: Profile = {
     {
       slug: "research-agent",
       title: "[RESEARCH AGENT] Your fellow research assistant",
+      cardTitle: "Research Agent",
+      summary: "Researches the web, cites sources and returns structured answers.",
+      primaryStack: ["Python", "SearXNG", "OpenAI"],
       year: "[2025]",
       problem: "Researching a topic requires manually searching multiple sources, extracting relevant information, and verifying where the information comes from.",
       outcome:

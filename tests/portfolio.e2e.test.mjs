@@ -531,6 +531,18 @@ test("project cards use local thumbnails and open prerendered detail pages", asy
       await ragnest.locator("a.project-card-main").getAttribute("href"),
       "/projects/ragnest",
     );
+    assert.equal(
+      (await ragnest.locator(".project-card-title").innerText()).trim(),
+      "Ragnest",
+    );
+    assert.equal(
+      (await ragnest.locator(".project-card-stack").innerText()).trim(),
+      "Next.js | FastAPI | PostgreSQL",
+    );
+    assert.match(
+      await ragnest.locator(".project-card-summary").innerText(),
+      /grounded in your own documents/i,
+    );
     assert.equal(await ragnest.locator("a.project-link").count(), 2);
 
     assert.match(
@@ -582,7 +594,7 @@ test("small content fixes are reflected on the home page", async () => {
     );
 
     const ragnestLive = page.getByRole("link", {
-      name: "[RAGNEST] A Multi-Tenant RAG Application: Live site",
+      name: "Ragnest: Live site",
     });
     assert.equal(await ragnestLive.getAttribute("href"), "https://ragnest.vercel.app");
 
