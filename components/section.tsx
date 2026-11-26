@@ -48,8 +48,8 @@ export function Section({
           </div>
         </details>
       ) : (
-        <div className="section-grid">
-          <div className="section-rail">{heading}</div>
+        <div className="section-stack">
+          {heading}
           <div className="section-body">{children}</div>
         </div>
       )}

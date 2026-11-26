@@ -537,7 +537,7 @@ test("project cards use local thumbnails and open prerendered detail pages", asy
     );
     assert.equal(
       (await ragnest.locator(".project-card-stack").innerText()).trim(),
-      "Next.js | FastAPI | PostgreSQL",
+      "Next.js / FastAPI / PostgreSQL",
     );
     assert.match(
       await ragnest.locator(".project-card-summary").innerText(),
@@ -594,7 +594,7 @@ test("small content fixes are reflected on the home page", async () => {
     );
 
     const ragnestLive = page.getByRole("link", {
-      name: "Ragnest: Live site",
+      name: "Ragnest: Live Preview",
     });
     assert.equal(await ragnestLive.getAttribute("href"), "https://ragnest.vercel.app");
 
@@ -603,6 +603,50 @@ test("small content fixes are reflected on the home page", async () => {
       0,
       "the contact section should not repeat the résumé link",
     );
+  } finally {
+    await context.close();
+  }
+});
+
+test("sections stack the label above one full-width content column", async () => {
+  const { context, page } = await openPage();
+  try {
+    await page.setViewportSize({ width: 1280, height: 900 });
+
+    for (const id of ["now", "github-activity", "projects", "contact"]) {
+      const boxes = await page.evaluate((sectionId) => {
+        const section = document.querySelector(
+          `section[data-section="${sectionId}"]`,
+        );
+        const label = section?.querySelector(".section-label");
+        const body = section?.querySelector(".section-body");
+        if (!label || !body) return null;
+
+        const l = label.getBoundingClientRect();
+        const b = body.getBoundingClientRect();
+        return {
+          labelBottom: l.bottom,
+          bodyTop: b.top,
+          labelLeft: l.left,
+          bodyLeft: b.left,
+          bodyWidth: b.width,
+        };
+      }, id);
+
+      assert.ok(boxes, `${id} should have a label stacked above its content`);
+      assert.ok(
+        boxes.labelBottom <= boxes.bodyTop + 1,
+        `${id} label should sit above the content`,
+      );
+      assert.ok(
+        Math.abs(boxes.labelLeft - boxes.bodyLeft) <= 1,
+        `${id} label and content should share one left edge`,
+      );
+      assert.ok(
+        boxes.bodyWidth > 600,
+        `${id} content should use the full-width column, not a narrow rail`,
+      );
+    }
   } finally {
     await context.close();
   }

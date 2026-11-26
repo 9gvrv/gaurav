@@ -200,9 +200,9 @@ export const profile: Profile = {
       architecture:
         "FastAPI API / multi-tenant Postgres document store / Next.js client / Docker",
       links: [
-        { label: "Live site", href: "https://ragnest.vercel.app" },
+        { label: "Live Preview", href: "https://ragnest.vercel.app" },
         {
-          label: "Source",
+          label: "Repo Url",
           href: "https://github.com/9gvrv/ragnest",
           icon: "github",
         },
@@ -222,9 +222,9 @@ export const profile: Profile = {
       architecture:
         "Next.js drag-and-drop client / Express REST API / Postgres boards + tasks",
       links: [
-        { label: "Live site", href: "https://example.com" },
+        { label: "Live Preview", href: "https://example.com" },
         {
-          label: "Source",
+          label: "Repo Url",
           href: "https://github.com/9gvrv/plana",
           icon: "github",
         },
@@ -245,7 +245,7 @@ export const profile: Profile = {
         "FastAPI health-check service / SQLAlchemy on Postgres / latency + uptime history per target",
       links: [
         {
-          label: "Source",
+          label: "Repo Url",
           href: "https://github.com/9gvrv/uptime-monitor",
           icon: "github",
         },
@@ -265,9 +265,9 @@ export const profile: Profile = {
       architecture:
         "SearXNG metasearch / scraped-source pipeline / OpenAI synthesis with citations",
       links: [
-        { label: "Live site", href: "https://example.com" },
+        { label: "Live Preview", href: "https://example.com" },
         {
-          label: "Source",
+          label: "Repo Url",
           href: "https://github.com/9gvrv/research-agent",
           icon: "github",
         },

@@ -47,10 +47,10 @@ export function GithubCalendarActivity({
     <GitHubCalendar
       username={username}
       year="last"
-      blockSize={9}
+      blockSize={11}
       blockMargin={2}
       blockRadius={2}
-      fontSize={11}
+      fontSize={12}
       colorScheme={colorScheme}
       theme={calendarTheme}
       tooltips={{ activity: { text: describeDay } }}

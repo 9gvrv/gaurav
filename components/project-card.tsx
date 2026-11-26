@@ -24,7 +24,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <span className="project-card-body">
           <span className="project-card-title">{project.cardTitle}</span>
           <span className="project-card-stack mono">
-            {project.primaryStack.join(" | ")}
+            {project.primaryStack.join(" / ")}
           </span>
           <span className="project-card-summary">{project.summary}</span>
         </span>
