@@ -2,26 +2,6 @@ import Link from "next/link";
 import { ProfileAvatar } from "@/components/profile-avatar";
 import { profile } from "@/data/profile";
 
-const techNames = ["TypeScript", "Python", "Go"];
-const techPattern = new RegExp(`(${techNames.join("|")})`, "g");
-
-/** Brightens technology names inside the mono stack paragraph. */
-function StackParagraph({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(techPattern).map((part, index) =>
-        techNames.includes(part) ? (
-          <span className="bio-tech" key={index}>
-            {part}
-          </span>
-        ) : (
-          part
-        ),
-      )}
-    </>
-  );
-}
-
 export function Hero() {
   return (
     <section
@@ -39,15 +19,9 @@ export function Hero() {
         </div>
       </div>
       <div className="hero-bio">
-        {profile.bio.map((paragraph, index) =>
-          index === 1 ? (
-            <p className="bio-stack" key={paragraph}>
-              <StackParagraph text={paragraph} />
-            </p>
-          ) : (
-            <p key={paragraph}>{paragraph}</p>
-          ),
-        )}
+        {profile.bio.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
       </div>
       <div className="hero-status">
         <span className="hero-status-dot" aria-hidden="true" />

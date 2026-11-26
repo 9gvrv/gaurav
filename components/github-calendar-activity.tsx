@@ -47,7 +47,7 @@ export function GithubCalendarActivity({
     <GitHubCalendar
       username={username}
       year="last"
-      blockSize={11}
+      blockSize={12}
       blockMargin={2}
       blockRadius={2}
       fontSize={12}

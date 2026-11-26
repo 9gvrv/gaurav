@@ -496,9 +496,31 @@ test("intro shows the three bio paragraphs and availability, with socials kept a
       await paragraphs.nth(0).innerText(),
       /Developer interested in building products/,
     );
-    assert.match(await paragraphs.nth(1).innerText(), /TypeScript, Python, Go/);
     assert.match(await paragraphs.nth(2).innerText(), /rabbit holes/);
-    assert.equal(await page.locator(".hero-bio .bio-tech").count(), 3);
+
+    const bioStyles = await paragraphs.evaluateAll((elements) =>
+      elements.map((element) => {
+        const style = getComputedStyle(element);
+        return {
+          size: style.fontSize,
+          lineHeight: style.lineHeight,
+          color: style.color,
+          font: style.fontFamily,
+          topMargin: style.marginTop,
+        };
+      }),
+    );
+    assert.ok(
+      bioStyles.every(
+        (style) =>
+          style.size === "16px" &&
+          style.lineHeight === bioStyles[0].lineHeight &&
+          style.color === bioStyles[0].color &&
+          style.font === bioStyles[0].font &&
+          style.topMargin === "0px",
+      ),
+      "all three bio paragraphs share one style with no space between them",
+    );
     assert.equal(await page.locator(".hero-skills").count(), 0);
     assert.equal(await page.locator(".hero-meta").count(), 0);
 
@@ -509,7 +531,11 @@ test("intro shows the three bio paragraphs and availability, with socials kept a
       await paragraphs
         .nth(2)
         .evaluate((element) => getComputedStyle(element).color),
-      "status row should be a touch brighter than muted body text",
+      "status row should be brighter than muted body text",
+    );
+    assert.equal(
+      await status.evaluate((element) => getComputedStyle(element).fontWeight),
+      "600",
     );
     const resumeLink = status.getByRole("link", { name: /r\u00e9sum\u00e9/i });
     assert.equal(await resumeLink.getAttribute("href"), "/resume");
@@ -534,6 +560,15 @@ test("project cards use local thumbnails and open prerendered detail pages", asy
   try {
     const cards = page.locator(".project-card");
     assert.equal(await cards.count(), 4, "every project should have a card");
+
+    const cardHeights = await cards.evaluateAll((elements) =>
+      elements.map((element) => Math.round(element.getBoundingClientRect().height)),
+    );
+    assert.equal(
+      new Set(cardHeights).size,
+      1,
+      `all cards should share one height, got ${cardHeights.join(", ")}`,
+    );
 
     const ragnest = cards.first();
     assert.match(
@@ -617,7 +652,7 @@ test("sections stack the label above one full-width content column", async () =>
   try {
     await page.setViewportSize({ width: 1280, height: 900 });
 
-    for (const id of ["github-activity", "projects", "contact"]) {
+    for (const id of ["projects", "contact"]) {
       const boxes = await page.evaluate((sectionId) => {
         const section = document.querySelector(
           `section[data-section="${sectionId}"]`,
@@ -663,15 +698,48 @@ test("sections stack the label above one full-width content column", async () =>
     );
     assert.ok(
       sectionStyles.length >= 3 &&
-        sectionStyles.every((section) => section.borderTop === "0px"),
-      "sections should be separated by space, not rules",
+        sectionStyles.every((section) =>
+          ["projects", "contact"].includes(section.id ?? "")
+            ? section.borderTop === "1px"
+            : section.borderTop === "0px",
+        ),
+      "only projects and contact should have a divider",
     );
-    const projectsStyle = sectionStyles.find(
-      (section) => section.id === "projects",
+    assert.equal(
+      await page.getByRole("link", { name: /more on github/i }).count(),
+      0,
+      "the chart should stand alone without a trailing link",
+    );
+    assert.equal(
+      await page
+        .locator('section[data-section="github-activity"] .section-label')
+        .count(),
+      0,
+      "the chart should not have a section heading",
+    );
+
+    const gaps = await page.evaluate(() => {
+      const status = document.querySelector(".hero-status")?.getBoundingClientRect();
+      const github = document
+        .querySelector('section[data-section="github-activity"]')
+        ?.getBoundingClientRect();
+      const projects = document
+        .querySelector('section[data-section="projects"]')
+        ?.getBoundingClientRect();
+      return {
+        introToGithub:
+          status && github ? github.top - status.bottom : null,
+        githubToProjects:
+          github && projects ? projects.top - github.bottom : null,
+      };
+    });
+    assert.ok(
+      gaps.introToGithub !== null && gaps.introToGithub <= 16,
+      `intro-to-chart gap should be tight, got ${gaps.introToGithub}`,
     );
     assert.ok(
-      projectsStyle && projectsStyle.marginTop > 80,
-      "projects should sit a little lower than the other sections",
+      gaps.githubToProjects !== null && gaps.githubToProjects <= 32,
+      `chart-to-projects gap should be tight, got ${gaps.githubToProjects}`,
     );
 
     const projectsLabel = page.locator(
