@@ -3,7 +3,7 @@ import { Contact } from "@/components/contact";
 // import { Experience } from "@/components/experience"; // placeholder-only entries
 import { GithubActivity } from "@/components/github-activity";
 import { Hero } from "@/components/hero";
-import { Now } from "@/components/now";
+// import { Now } from "@/components/now"; // hidden for now
 import { OpenSource } from "@/components/open-source";
 import { Projects } from "@/components/projects";
 import { SiteFooter } from "@/components/site-footer";
@@ -29,7 +29,7 @@ export default function Home() {
       <SiteHeader />
       <main id="main-content" className="frame" tabIndex={-1}>
         <Hero />
-        <Now />
+        {/*<Now /> — hidden for now. */}
         {/*<Experience /> — placeholder-only entries; re-enable once real roles exist. */}
         <GithubActivity />
         <Projects />

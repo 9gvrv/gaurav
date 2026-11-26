@@ -357,7 +357,7 @@ button {
   margin-top: var(--space-3);
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--muted);
+  color: var(--muted-bright);
 }
 
 .hero-status-dot {
@@ -397,7 +397,11 @@ button {
 .section-shell {
   margin-top: var(--gap-half);
   padding-top: var(--gap-half);
-  border-top: 1px solid var(--line);
+}
+
+/* Projects start a little lower than the rest of the page. */
+section[data-section="projects"] {
+  margin-top: calc(var(--space-5) + var(--space-2));
 }
 
 /* One column: the label sits above the content it describes, so the body
@@ -1166,8 +1170,7 @@ button {
 /* Footer */
 
 .site-footer {
-  margin-top: 8px;
-  border-top: 1px solid var(--line);
+  margin-top: var(--space-3);
 }
 
 .footer-inner {

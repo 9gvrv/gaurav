@@ -106,7 +106,6 @@ test("renders one h1 and all sections in the approved order", async () => {
 
     assert.deepEqual(sections, [
       "intro",
-      "now",
       "github-activity",
       "projects",
       "contact",
@@ -505,6 +504,13 @@ test("intro shows the three bio paragraphs and availability, with socials kept a
 
     const status = page.locator(".hero-status");
     assert.match(await status.innerText(), /Open to work/i);
+    assert.notEqual(
+      await status.evaluate((element) => getComputedStyle(element).color),
+      await paragraphs
+        .nth(2)
+        .evaluate((element) => getComputedStyle(element).color),
+      "status row should be a touch brighter than muted body text",
+    );
     const resumeLink = status.getByRole("link", { name: /r\u00e9sum\u00e9/i });
     assert.equal(await resumeLink.getAttribute("href"), "/resume");
 
@@ -611,7 +617,7 @@ test("sections stack the label above one full-width content column", async () =>
   try {
     await page.setViewportSize({ width: 1280, height: 900 });
 
-    for (const id of ["now", "github-activity", "projects", "contact"]) {
+    for (const id of ["github-activity", "projects", "contact"]) {
       const boxes = await page.evaluate((sectionId) => {
         const section = document.querySelector(
           `section[data-section="${sectionId}"]`,
@@ -645,6 +651,28 @@ test("sections stack the label above one full-width content column", async () =>
         `${id} content should use the full-width column, not a narrow rail`,
       );
     }
+
+    const sectionStyles = await page.evaluate(() =>
+      [...document.querySelectorAll("main section.section-shell")].map(
+        (section) => ({
+          id: section.getAttribute("data-section"),
+          borderTop: getComputedStyle(section).borderTopWidth,
+          marginTop: parseFloat(getComputedStyle(section).marginTop),
+        }),
+      ),
+    );
+    assert.ok(
+      sectionStyles.length >= 3 &&
+        sectionStyles.every((section) => section.borderTop === "0px"),
+      "sections should be separated by space, not rules",
+    );
+    const projectsStyle = sectionStyles.find(
+      (section) => section.id === "projects",
+    );
+    assert.ok(
+      projectsStyle && projectsStyle.marginTop > 80,
+      "projects should sit a little lower than the other sections",
+    );
 
     const projectsLabel = page.locator(
       'section[data-section="projects"] .section-label',
