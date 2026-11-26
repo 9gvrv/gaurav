@@ -584,15 +584,6 @@ test("all project detail pages are prerendered and listed in the sitemap", async
 test("small content fixes are reflected on the home page", async () => {
   const { context, page } = await openPage();
   try {
-    assert.equal(
-      (
-        await page
-          .locator('section[data-section="github-activity"] .section-label')
-          .innerText()
-      ).trim().toLowerCase(),
-      "github",
-    );
-
     const ragnestLive = page.getByRole("link", {
       name: "Ragnest: Live Preview",
     });
@@ -613,7 +604,7 @@ test("sections stack the label above one full-width content column", async () =>
   try {
     await page.setViewportSize({ width: 1280, height: 900 });
 
-    for (const id of ["now", "github-activity", "projects", "contact"]) {
+    for (const id of ["projects", "contact"]) {
       const boxes = await page.evaluate((sectionId) => {
         const section = document.querySelector(
           `section[data-section="${sectionId}"]`,
@@ -647,6 +638,34 @@ test("sections stack the label above one full-width content column", async () =>
         `${id} content should use the full-width column, not a narrow rail`,
       );
     }
+
+    for (const id of ["now", "github-activity"]) {
+      const state = await page.evaluate((sectionId) => {
+        const section = document.querySelector(
+          `section[data-section="${sectionId}"]`,
+        );
+        if (!section) return null;
+        return {
+          hasLabel: Boolean(section.querySelector(".section-label")),
+          borderTop: getComputedStyle(section).borderTopWidth,
+        };
+      }, id);
+
+      assert.ok(state, `${id} section should exist`);
+      assert.equal(state.hasLabel, false, `${id} should not render a heading`);
+      assert.equal(state.borderTop, "0px", `${id} should not have a split line`);
+    }
+
+    const gap = await page.evaluate(() => {
+      const now = document
+        .querySelector('section[data-section="now"] .section-body')
+        ?.getBoundingClientRect();
+      const github = document
+        .querySelector('section[data-section="github-activity"] .section-body')
+        ?.getBoundingClientRect();
+      return now && github ? github.top - now.bottom : null;
+    });
+    assert.ok(gap !== null && gap > 0 && gap <= 24, `unexpected gap: ${gap}`);
   } finally {
     await context.close();
   }

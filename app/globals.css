@@ -260,7 +260,7 @@ button {
 /* Intro */
 
 .hero {
-  padding-block: clamp(28px, 5vw, 40px) clamp(32px, 6vw, 44px);
+  padding-block: clamp(28px, 5vw, 40px) clamp(20px, 4vw, 28px);
 }
 
 .hero-identity {
@@ -376,6 +376,20 @@ button {
 .section-shell {
   padding-block: 36px;
   border-top: 1px solid var(--line);
+}
+
+/* The now note and contribution graph flow directly out of the intro. */
+.section-shell.section-bare {
+  padding-block: 0;
+  border-top: 0;
+}
+
+.section-bare + .section-bare {
+  margin-top: 18px;
+}
+
+.section-bare .section-action {
+  margin-top: 12px;
 }
 
 /* One column: the label sits above the content it describes, so the body

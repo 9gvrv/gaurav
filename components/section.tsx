@@ -10,6 +10,8 @@ type SectionProps = {
   collapsible?: boolean;
   /** Initial disclosure state; content is visible by default. */
   defaultOpen?: boolean;
+  /** Flow the body with no label, no rule and no section padding. */
+  bare?: boolean;
 };
 
 export function Section({
@@ -19,6 +21,7 @@ export function Section({
   className = "",
   collapsible = false,
   defaultOpen = true,
+  bare = false,
 }: SectionProps) {
   const labelId = `${id}-label`;
   const heading = (
@@ -32,8 +35,8 @@ export function Section({
       id={id}
       data-section={id}
       data-collapsible={collapsible ? "true" : undefined}
-      aria-labelledby={labelId}
-      className={`section-shell ${className}`.trim()}
+      aria-labelledby={bare ? undefined : labelId}
+      className={`section-shell ${bare ? "section-bare" : ""} ${className}`.trim()}
     >
       {collapsible ? (
         <details className="section-details" open={defaultOpen}>
@@ -47,6 +50,8 @@ export function Section({
             <div className="section-body">{children}</div>
           </div>
         </details>
+      ) : bare ? (
+        <div className="section-body">{children}</div>
       ) : (
         <div className="section-stack">
           {heading}
