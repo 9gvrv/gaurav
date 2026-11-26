@@ -497,8 +497,9 @@ test("intro shows the three bio paragraphs and availability, with socials kept a
       await paragraphs.nth(0).innerText(),
       /Developer interested in building products/,
     );
-    assert.match(await paragraphs.nth(1).innerText(), /Typescript, Python, Go/);
+    assert.match(await paragraphs.nth(1).innerText(), /TypeScript, Python, Go/);
     assert.match(await paragraphs.nth(2).innerText(), /rabbit holes/);
+    assert.equal(await page.locator(".hero-bio .bio-tech").count(), 3);
     assert.equal(await page.locator(".hero-skills").count(), 0);
     assert.equal(await page.locator(".hero-meta").count(), 0);
 
@@ -610,7 +611,7 @@ test("sections stack the label above one full-width content column", async () =>
   try {
     await page.setViewportSize({ width: 1280, height: 900 });
 
-    for (const id of ["projects", "contact"]) {
+    for (const id of ["now", "github-activity", "projects", "contact"]) {
       const boxes = await page.evaluate((sectionId) => {
         const section = document.querySelector(
           `section[data-section="${sectionId}"]`,
@@ -645,33 +646,16 @@ test("sections stack the label above one full-width content column", async () =>
       );
     }
 
-    for (const id of ["now", "github-activity"]) {
-      const state = await page.evaluate((sectionId) => {
-        const section = document.querySelector(
-          `section[data-section="${sectionId}"]`,
-        );
-        if (!section) return null;
-        return {
-          hasLabel: Boolean(section.querySelector(".section-label")),
-          borderTop: getComputedStyle(section).borderTopWidth,
-        };
-      }, id);
-
-      assert.ok(state, `${id} section should exist`);
-      assert.equal(state.hasLabel, false, `${id} should not render a heading`);
-      assert.equal(state.borderTop, "0px", `${id} should not have a split line`);
-    }
-
-    const gap = await page.evaluate(() => {
-      const now = document
-        .querySelector('section[data-section="now"] .section-body')
-        ?.getBoundingClientRect();
-      const github = document
-        .querySelector('section[data-section="github-activity"] .section-body')
-        ?.getBoundingClientRect();
-      return now && github ? github.top - now.bottom : null;
-    });
-    assert.ok(gap !== null && gap > 0 && gap <= 24, `unexpected gap: ${gap}`);
+    const projectsLabel = page.locator(
+      'section[data-section="projects"] .section-label',
+    );
+    assert.equal((await projectsLabel.innerText()).trim(), "PROJECTS");
+    assert.equal(
+      await projectsLabel.evaluate(
+        (element) => getComputedStyle(element, "::before").content,
+      ),
+      '"— "',
+    );
   } finally {
     await context.close();
   }

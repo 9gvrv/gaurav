@@ -3,7 +3,7 @@ import { Section } from "@/components/section";
 
 export function Now() {
   return (
-    <Section id="now" label="now" bare>
+    <Section id="now" label="now">
       <div className="now-card">
         <p>{profile.now}</p>
       </div>

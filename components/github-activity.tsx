@@ -23,7 +23,7 @@ export function GithubActivity() {
   const username = githubUsername(githubUrl);
 
   return (
-    <Section id="github-activity" label="github" bare>
+    <Section id="github-activity" label="github">
       {username && (
         <div className="github-calendar">
           <GithubCalendar username={username} />

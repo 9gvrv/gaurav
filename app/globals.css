@@ -32,6 +32,17 @@
 :root {
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-fragment), ui-monospace, "SFMono-Regular", monospace;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 32px;
+  --space-4: 48px;
+  --space-5: 80px;
+  --space-label: calc(var(--space-2) + var(--space-1));
+  --gap-half: calc(var(--space-5) / 2);
+
+  --ink-soft: color-mix(in srgb, var(--ink) 78%, var(--muted));
+  --muted-bright: color-mix(in srgb, var(--muted) 70%, var(--ink));
 }
 
 *,
@@ -260,7 +271,7 @@ button {
 /* Intro */
 
 .hero {
-  padding-block: clamp(28px, 5vw, 40px) clamp(20px, 4vw, 28px);
+  padding-block: clamp(28px, 5vw, 40px) 0;
 }
 
 .hero-identity {
@@ -299,30 +310,51 @@ button {
 
 .hero-bio,
 .hero-status {
-  max-width: 65ch;
+  max-width: 62ch;
 }
 
 .hero-bio {
-  margin-top: 22px;
+  margin-top: var(--space-3);
 }
 
 .hero-bio p {
   margin: 0;
-  font-size: 15.5px;
-  line-height: 1.7;
+  max-width: 62ch;
+}
+
+.hero-bio p:first-child {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.hero-bio .bio-stack {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-bright);
+}
+
+.hero-bio .bio-tech {
+  color: var(--ink-soft);
+}
+
+.hero-bio p:last-child {
+  font-size: 16px;
+  line-height: 1.65;
   color: var(--muted);
 }
 
 .hero-bio p + p {
-  margin-top: 12px;
+  margin-top: var(--space-2);
 }
 
 .hero-status {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--muted);
@@ -363,36 +395,23 @@ button {
 /* Sections */
 
 .section-shell {
-  padding-block: 36px;
+  margin-top: var(--gap-half);
+  padding-top: var(--gap-half);
   border-top: 1px solid var(--line);
-}
-
-/* The now note and contribution graph flow directly out of the intro. */
-.section-shell.section-bare {
-  padding-block: 0;
-  border-top: 0;
-}
-
-.section-bare + .section-bare {
-  margin-top: 18px;
-}
-
-.section-bare .section-action {
-  margin-top: 12px;
 }
 
 /* One column: the label sits above the content it describes, so the body
    gets the full width of the frame instead of a narrow right-hand rail. */
 .section-stack {
   display: grid;
-  gap: 18px;
+  gap: var(--space-label);
 }
 
 .section-summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-1);
   cursor: pointer;
   list-style: none;
 }
@@ -422,27 +441,22 @@ button {
 }
 
 .section-collapsible-content {
-  margin-top: 18px;
+  margin-top: var(--space-label);
 }
 
 .section-label {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 400;
   line-height: 1.45;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .section-label::before {
-  content: "";
-  display: inline-block;
-  width: 14px;
-  height: 1px;
-  margin-right: 8px;
-  background-color: var(--line-strong);
-  vertical-align: middle;
+  content: "— ";
+  color: var(--muted);
 }
 
 .section-body {
@@ -452,7 +466,7 @@ button {
 /* Now */
 
 .now-card {
-  padding-left: 16px;
+  padding-left: var(--space-2);
   border-left: 2px solid var(--accent);
 }
 
@@ -917,8 +931,8 @@ button {
 .section-action {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 20px;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.02em;
@@ -1188,14 +1202,6 @@ button {
   .hero-avatar {
     width: 48px;
     height: 48px;
-  }
-
-  .section-shell {
-    padding-block: 26px;
-  }
-
-  .section-stack {
-    gap: 15px;
   }
 
   .project-links {

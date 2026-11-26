@@ -115,8 +115,8 @@ export const profile: Profile = {
     "Backend and AI engineer building retrieval pipelines, agent runtimes, and the APIs around them.",
   bio: [
     "Developer interested in building products, designing thoughtful systems, and using AI to make development workflows faster and smarter. Always exploring, learning, and building.",
-    "I generally work with Typescript, Python, Go to get things done. I love experimenting with new tools, tech as they emerge.",
-    "Beyond that, I'm usually exploring some random idea, rabbit holes, configuring my linux setup for optimization that i probably don't need and all of it has lead me to interesting places.",
+    "I generally work with TypeScript, Python, Go to get things done. I love experimenting with new tools and tech as they emerge.",
+    "Beyond that, I'm usually exploring some random idea, rabbit holes, configuring my linux setup for optimization that I probably don't need and all of it has led me to interesting places.",
   ],
   resume: {
     pageUrl: "/resume",
