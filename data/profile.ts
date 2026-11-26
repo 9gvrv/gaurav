@@ -78,14 +78,12 @@ export type Profile = {
   handle: string;
   role: string;
   description: string;
-  bio: string;
-  location: string;
+  /** Intro paragraphs, rendered one per line. */
+  bio: string[];
   resume: ResumeInfo;
   email: string;
   siteUrl: string;
   now: string;
-  /** One-line skill summary shown in the intro. */
-  skills: string;
   /** Short availability line shown in the intro. */
   availability: string;
   socials: SocialLink[];
@@ -115,8 +113,11 @@ export const profile: Profile = {
   role: "Learning Web Development, Backend, AI.",
   description:
     "Backend and AI engineer building retrieval pipelines, agent runtimes, and the APIs around them.",
-  bio: "I'm a developer learning by building things, exploring new technologies, and figuring out how software works under the hood. I work across web development, backend systems, and AI, with a focus on understanding the fundamentals rather than just making things work. Most of what I know comes from experimenting, solving problems, and being curious about what I don't know yet.",
-  location: "[Mumbai, India]",
+  bio: [
+    "Developer interested in building products, designing thoughtful systems, and using AI to make development workflows faster and smarter. Always exploring, learning, and building.",
+    "I generally work with Typescript, Python, Go to get things done. I love experimenting with new tools, tech as they emerge.",
+    "Beyond that, I'm usually exploring some random idea, rabbit holes, configuring my linux setup for optimization that i probably don't need and all of it has lead me to interesting places.",
+  ],
   resume: {
     pageUrl: "/resume",
     url: "/resume/cv.pdf",
@@ -126,7 +127,6 @@ export const profile: Profile = {
   email,
   siteUrl: siteUrl.replace(/\/+$/, ""),
   now: "Currently building Ragnest, and spending most of my time on adding features that probably nobody use.",
-  skills: "TypeScript, Python, C, C++, Next.js, FastAPI",
   availability: "Open to work",
   socials: [
     {

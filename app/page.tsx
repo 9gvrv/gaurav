@@ -18,14 +18,10 @@ export default function Home() {
     url: profile.siteUrl,
     email: `mailto:${profile.email}`,
     jobTitle: profile.role,
-    description: profile.bio,
+    description: profile.bio.join(" "),
     sameAs: profile.socials
       .filter((link) => link.href.startsWith("http"))
       .map((link) => link.href),
-    knowsAbout: profile.skills
-      .split(", ")
-      .map((skill) => skill.trim())
-      .filter(Boolean),
   };
 
   return (

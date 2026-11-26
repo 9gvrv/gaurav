@@ -298,25 +298,23 @@ button {
 }
 
 .hero-bio,
-.hero-skills,
-.hero-status,
-.hero-meta {
+.hero-status {
   max-width: 65ch;
 }
 
 .hero-bio {
   margin-top: 22px;
+}
+
+.hero-bio p {
+  margin: 0;
   font-size: 15.5px;
   line-height: 1.7;
   color: var(--muted);
 }
 
-.hero-skills {
-  margin-top: 8px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--ink);
+.hero-bio p + p {
+  margin-top: 12px;
 }
 
 .hero-status {
@@ -339,15 +337,6 @@ button {
 
 .hero-status-divider {
   color: var(--line-strong);
-}
-
-.hero-meta {
-  margin-top: 8px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 
 .social-links {

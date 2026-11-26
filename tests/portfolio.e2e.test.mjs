@@ -488,13 +488,19 @@ test("projects render as a normal section with visible cards", async () => {
   }
 });
 
-test("intro shows skills and availability, with socials kept at the bottom", async () => {
+test("intro shows the three bio paragraphs and availability, with socials kept at the bottom", async () => {
   const { context, page } = await openPage();
   try {
+    const paragraphs = page.locator(".hero-bio p");
+    assert.equal(await paragraphs.count(), 3);
     assert.match(
-      await page.locator(".hero-skills").innerText(),
-      /TypeScript.*Python.*C\+\+/,
+      await paragraphs.nth(0).innerText(),
+      /Developer interested in building products/,
     );
+    assert.match(await paragraphs.nth(1).innerText(), /Typescript, Python, Go/);
+    assert.match(await paragraphs.nth(2).innerText(), /rabbit holes/);
+    assert.equal(await page.locator(".hero-skills").count(), 0);
+    assert.equal(await page.locator(".hero-meta").count(), 0);
 
     const status = page.locator(".hero-status");
     assert.match(await status.innerText(), /Open to work/i);
