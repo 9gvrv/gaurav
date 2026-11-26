@@ -472,34 +472,17 @@ test("a pixel-art avatar sits beside the name", async () => {
   }
 });
 
-test("projects collapse by keyboard and click", async () => {
+test("projects render as a normal section with visible cards", async () => {
   const { context, page } = await openPage();
   try {
-    for (const id of ["projects"]) {
-      const details = page.locator(`section[data-section="${id}"] details`);
-      assert.equal(await details.count(), 1, `${id} should be collapsible`);
-      assert.equal(
-        await details.evaluate((element) => element.open),
-        true,
-        `${id} should start expanded`,
-      );
-
-      const summary = details.locator("summary");
-      await summary.focus();
-      await page.keyboard.press("Enter");
-      assert.equal(
-        await details.evaluate((element) => element.open),
-        false,
-        `${id} should collapse with Enter`,
-      );
-
-      await summary.click();
-      assert.equal(
-        await details.evaluate((element) => element.open),
-        true,
-        `${id} should expand again on click`,
-      );
-    }
+    const section = page.locator('section[data-section="projects"]');
+    assert.equal(
+      await section.locator("details").count(),
+      0,
+      "projects should not be collapsible",
+    );
+    assert.equal(await section.locator(".project-card").count(), 4);
+    assert.ok(await section.locator(".project-card").first().isVisible());
   } finally {
     await context.close();
   }

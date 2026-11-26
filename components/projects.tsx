@@ -4,7 +4,7 @@ import { profile } from "@/data/profile";
 
 export function Projects() {
   return (
-    <Section id="projects" label="projects" collapsible>
+    <Section id="projects" label="projects">
       <div className="project-grid">
         {profile.projects.map((project) => (
           <ProjectCard key={project.slug} project={project} />

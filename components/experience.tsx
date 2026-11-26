@@ -3,7 +3,7 @@ import { Section } from "@/components/section";
 
 export function Experience() {
   return (
-    <Section id="experience" label="experience" collapsible>
+    <Section id="experience" label="experience">
       <ol className="timeline">
         {profile.experience.map((entry) => (
           <li
