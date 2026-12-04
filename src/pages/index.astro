@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+import SubLabel from '../components/SubLabel.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Button from '../components/Button.astro';
+import { projects } from '../data/projects';
+---
+<BaseLayout
+  title="Gaurav Raut — Design System Shell"
+  description="Design system and page shell for Gaurav Raut's portfolio."
+>
+  <Container>
+    <Header />
+    <main id="main" tabindex="-1">
+      <Section title="Shell" description="Design system preview. Placeholder content only.">
+        <p class="max-w-[60ch] font-sans text-[16px] leading-[1.7] text-muted">
+          The page shell is in place. Sections, cards, frames, and controls below are placeholders
+          used to verify the design system before content is added.
+        </p>
+      </Section>
+
+      <Section
+        id="projects"
+        title="Projects"
+        description="Placeholder cards showing both thumbnail variants."
+      >
+        <SubLabel label="Selected work">
+          <Button slot="action" href="#">View all</Button>
+        </SubLabel>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {projects.map((project) => <ProjectCard {...project} />)}
+        </div>
+      </Section>
+
+      <Section id="contact" title="Contact" description="Placeholder for the contact shell.">
+        <p class="max-w-[60ch] font-mono text-[13px] leading-relaxed text-muted">
+          Contact form or email CTA goes here.
+        </p>
+      </Section>
+    </main>
+    <Footer />
+  </Container>
+</BaseLayout>

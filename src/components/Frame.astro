@@ -1,0 +1,22 @@
+---
+interface Props {
+  src?: string;
+  alt?: string;
+  ratio?: string;
+  corners?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  alt = '',
+  ratio = '16 / 10',
+  corners = false,
+  class: className,
+} = Astro.props;
+---
+<div class:list={['frame', corners && 'frame-corners', className]}>
+  <div class="frame-inner" style={{ aspectRatio: ratio }}>
+    {src ? <img src={src} alt={alt} loading="lazy" decoding="async" /> : <slot />}
+  </div>
+</div>

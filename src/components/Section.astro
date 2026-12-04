@@ -1,0 +1,23 @@
+---
+interface Props {
+  id?: string;
+  title?: string;
+  description?: string;
+  class?: string;
+}
+
+const { id, title, description, class: className } = Astro.props;
+---
+<section id={id} class:list={['section', className]}>
+  {
+    title && (
+      <header class="mb-8 border-b border-line pb-4">
+        <h2 class="font-serif text-[28px] leading-tight tracking-tight">{title}</h2>
+        {description && (
+          <p class="mt-2 font-mono text-[13px] leading-relaxed text-muted">{description}</p>
+        )}
+      </header>
+    )
+  }
+  <slot />
+</section>

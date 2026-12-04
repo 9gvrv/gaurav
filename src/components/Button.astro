@@ -1,0 +1,24 @@
+---
+interface Props {
+  href?: string;
+  font?: 'mono' | 'sans';
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+}
+
+const { href, font = 'mono', type = 'button', class: className } = Astro.props;
+const classes = ['btn', font === 'sans' ? 'font-sans' : 'font-mono', className]
+  .filter(Boolean)
+  .join(' ');
+---
+{
+  href ? (
+    <a href={href} class={classes}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes}>
+      <slot />
+    </button>
+  )
+}
