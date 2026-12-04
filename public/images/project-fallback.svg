@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Project preview placeholder">
-  <rect width="1200" height="630" fill="#131510" />
-  <g stroke="#252820" stroke-width="2">
-    <path d="M0 157.5h1200M0 315h1200M0 472.5h1200M300 0v630M600 0v630M900 0v630" />
-  </g>
-  <rect x="524" y="238" width="152" height="120" rx="4" fill="none" stroke="#3a3e33" stroke-width="3" />
-  <path d="m550 278 18 18-18 18M590 314h60" fill="none" stroke="#9b9e91" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-  <text x="600" y="430" text-anchor="middle" font-family="monospace" font-size="22" letter-spacing="4" fill="#9b9e91">PROJECT PREVIEW</text>
-</svg>
