@@ -1,0 +1,14 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  live?: string;
+  repo?: string;
+}
+
+const { live, repo } = Astro.props;
+---
+<div class="flex flex-wrap gap-3">
+  {live && <Button href={live} target="_blank" rel="noopener noreferrer">Live site</Button>}
+  {repo && <Button href={repo} target="_blank" rel="noopener noreferrer">Repository</Button>}
+</div>

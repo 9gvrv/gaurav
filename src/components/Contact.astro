@@ -1,0 +1,75 @@
+---
+import Section from './Section.astro';
+import Button from './Button.astro';
+import { siteConfig } from '../config';
+---
+<Section id="contact" class="py-16 md:py-20">
+  <div class="mx-auto max-w-[600px] text-center">
+    <h2 class="font-serif text-[28px] font-normal italic leading-tight tracking-tight">
+      Let's build something useful.
+    </h2>
+    <p class="mx-auto mt-4 max-w-[52ch] font-sans text-[15px] leading-[1.7] text-muted">
+      I'm open to opportunities, collaborations, open-source contributions, and interesting ideas.
+      If you're working on something thoughtful, I'd like to hear about it.
+    </p>
+
+    <div
+      class="mt-7 inline-flex max-w-full flex-wrap items-center justify-center gap-3 border border-line px-3 py-2"
+    >
+      <span class="break-all font-mono text-[12px] text-muted">{siteConfig.email}</span>
+      <button
+        type="button"
+        class="btn font-mono"
+        data-copy-button
+        data-email={siteConfig.email}
+        aria-label="Copy email address"
+      >
+        <span data-copy-label aria-live="polite">Copy</span>
+      </button>
+    </div>
+
+    <div class="mt-5">
+      <Button href={`mailto:${siteConfig.email}`} variant="primary">Email me</Button>
+    </div>
+  </div>
+</Section>
+
+<script is:inline>
+  (() => {
+    const button = document.querySelector('[data-copy-button]');
+    const label = document.querySelector('[data-copy-label]');
+    if (!button || !label) return;
+
+    const reset = () => {
+      label.textContent = 'Copy';
+    };
+
+    button.addEventListener('click', async () => {
+      const email = button.getAttribute('data-email') || '';
+
+      try {
+        await navigator.clipboard.writeText(email);
+        label.textContent = 'Copied';
+        setTimeout(reset, 2000);
+      } catch {
+        const input = document.createElement('textarea');
+        input.value = email;
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+
+        try {
+          document.execCommand('copy');
+          label.textContent = 'Copied';
+          setTimeout(reset, 2000);
+        } catch {
+          label.textContent = 'Select email';
+        }
+
+        input.remove();
+      }
+    });
+  })();
+</script>

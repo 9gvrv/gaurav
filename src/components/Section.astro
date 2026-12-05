@@ -3,12 +3,13 @@ interface Props {
   id?: string;
   title?: string;
   description?: string;
+  compact?: boolean;
   class?: string;
 }
 
-const { id, title, description, class: className } = Astro.props;
+const { id, title, description, compact = false, class: className } = Astro.props;
 ---
-<section id={id} class:list={['section', className]}>
+<section id={id} class:list={['section', compact && 'section-compact', className]}>
   {
     title && (
       <header class="mb-8 border-b border-line pb-4">

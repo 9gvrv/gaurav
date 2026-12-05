@@ -1,10 +1,12 @@
 ---
 interface Props {
   label: string;
+  as?: 'div' | 'h2';
+  id?: string;
   class?: string;
 }
 
-const { label, class: className } = Astro.props;
+const { label, as: Tag = 'div', id, class: className } = Astro.props;
 ---
 <div
   class:list={[
@@ -16,7 +18,9 @@ const { label, class: className } = Astro.props;
     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
       <path d="M5 0v10M0 5h10" stroke="currentColor" stroke-width="1"></path>
     </svg>
-    <span>{label}</span>
+    <Tag id={id} class="m-0 font-mono text-[12px] font-normal uppercase tracking-[0.14em]">
+      {label}
+    </Tag>
   </div>
   <div class="shrink-0">
     <slot name="action" />

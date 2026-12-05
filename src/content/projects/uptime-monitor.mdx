@@ -1,0 +1,54 @@
+---
+title: Uptime Monitor
+slug: uptime-monitor
+description: A small service that watches endpoints and tells me when they stop answering.
+stack:
+  - TypeScript
+  - Postgres
+  - Docker
+year: 2026
+status: Live
+thumbnail: ./images/uptime-monitor.jpg
+accent: accent
+featured: true
+order: 1
+role: Design and build
+---
+
+{/* TODO: replace this placeholder write-up, screenshot, diagram, and links. */}
+
+## Problem
+
+I wanted a simple way to know when a handful of personal services stopped responding, without
+paying for a full observability suite. The tools I tried were either too heavy for five endpoints or
+too tied to a vendor to be useful for a weekend project.
+
+## Key decisions and trade-offs
+
+- Poll from one small worker instead of a distributed fleet. It is a single point of failure, but the
+  services it watches are small and the operational cost stays close to zero.
+- Store raw checks in Postgres and compute uptime windows on read. This keeps writes simple and
+  makes backfills possible, at the cost of a little query work.
+- Send alerts through email first. It is boring, reliable, and already part of my day.
+
+## Architecture
+
+<DiagramSlot label="Uptime Monitor architecture" />
+
+A scheduled worker writes check results to Postgres. A small read API turns those rows into status
+pages and alert decisions. The UI is server-rendered and reads from the same API.
+
+## Stack
+
+- TypeScript for the worker and API
+- Postgres for check history
+- Docker for the local development setup
+
+## Links
+
+<ProjectLinks live="https://example.com" repo="https://github.com/gauravraut/uptime-monitor" />
+
+## What I'd do differently
+
+I would add a second worker and a dead-man's switch earlier. The first version could not tell me when
+the monitor itself was down.

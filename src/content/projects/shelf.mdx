@@ -1,0 +1,48 @@
+---
+title: Shelf
+slug: shelf
+description: A command-line reading log that stays out of the way.
+stack:
+  - Go
+  - SQLite
+year: 2024
+status: Shipped
+thumbnail: ./images/shelf.jpg
+accent: accent
+featured: false
+order: 6
+role: Personal project
+---
+
+{/* TODO: replace this placeholder write-up and links. */}
+
+## Problem
+
+I wanted to remember what I read and when, without opening another web app. A text file was too
+easy to leave inconsistent; a full reading service was more than I needed.
+
+## Key decisions and trade-offs
+
+- Keep the interface in the terminal. Adding a book should take one command.
+- Store everything in SQLite. It is a single file, easy to back up, and easy to query later.
+- Export to plain text. The data should outlive the tool.
+
+## Architecture
+
+<DiagramSlot label="Shelf command flow" />
+
+A small Go CLI reads commands, writes to SQLite, and renders lists to stdout. Export is a separate
+command that writes a plain-text snapshot.
+
+## Stack
+
+- Go for the CLI
+- SQLite for storage
+
+## Links
+
+<ProjectLinks repo="https://github.com/gauravraut/shelf" />
+
+## What I'd do differently
+
+I would add a sync path earlier. The local file is reliable, but I read on more than one machine.

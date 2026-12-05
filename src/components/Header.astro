@@ -1,13 +1,39 @@
 ---
-import Button from './Button.astro';
+import { siteConfig } from '../config';
+import { profile } from '../data/profile';
 
-// TODO: point the Resume button at the real resume file.
+const path = Astro.url.pathname;
+const writingEnabled = siteConfig.writing.enabled;
 ---
-<header class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line py-4">
-  <a href="/" class="font-serif text-[15px] leading-none tracking-tight">Gaurav Raut</a>
+<header
+  class="header-bar flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4"
+>
+  <a
+    href="/"
+    class="font-mono text-[13px] leading-none tracking-[0.04em]"
+    aria-label={`${profile.handle} — ${siteConfig.name}, home`}
+  >
+    {profile.handle}
+  </a>
   <nav aria-label="Primary" class="flex items-center gap-5 font-sans text-[13px] text-muted">
-    <a href="/#projects" class="link">Projects</a>
+    <a
+      href="/projects/"
+      class="link"
+      aria-current={path.startsWith('/projects') ? 'page' : undefined}
+    >
+      Projects
+    </a>
+    {
+      writingEnabled && (
+        <a
+          href="/writing/"
+          class="link"
+          aria-current={path.startsWith('/writing') ? 'page' : undefined}
+        >
+          Writing
+        </a>
+      )
+    }
     <a href="/#contact" class="link">Contact</a>
-    <Button href="/resume.pdf">Resume</Button>
   </nav>
 </header>

@@ -1,0 +1,39 @@
+---
+title: Boring infrastructure, on purpose
+description: Why the least interesting part of the stack is often the part worth protecting.
+date: 2026-10-03
+readTime: 5
+draft: false
+---
+
+{/* TODO: replace this placeholder post with a real one, or delete it. */}
+
+There is a point in a small project where the infrastructure starts asking for attention. A queue
+needs a dashboard. A cache needs an eviction policy. A deployment needs a rollback story. None of
+these things are the product, but they can quietly become the work.
+
+## The cost of a clever choice
+
+A clever tool is often a good fit for the problem that inspired it. The cost appears later, when the
+problem changes and the tool does not. The new person has to learn the clever parts before they can
+change the boring parts.
+
+I have started to ask a simpler question: if this breaks at 2 a.m., who can fix it? If the answer is
+"only me, and only after reading the docs again", the choice needs a very good reason.
+
+## Choose the failure mode first
+
+Reliability is not a property you add at the end. It comes from choosing failure modes you can
+understand. A single worker that retries is easier to reason about than a distributed system that
+usually works. A file on disk is easier to recover than a stateful service with a complicated
+backup plan.
+
+That does not mean avoiding scale. It means being honest about when scale is the problem.
+
+## Make the boring parts visible
+
+Boring infrastructure still needs to be observed. A small health check, a log line with a request
+id, and a clear error message go a long way. The goal is not a wall of dashboards. The goal is being
+able to answer "is it working?" without opening five tabs.
+
+The best infrastructure is the kind I forget about until it quietly does its job.

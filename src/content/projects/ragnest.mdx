@@ -1,0 +1,55 @@
+---
+title: RAGNest
+slug: ragnest
+description: A retrieval pipeline that keeps sources, chunks, and answers traceable.
+stack:
+  - Python
+  - FastAPI
+  - pgvector
+year: 2025
+status: Shipped
+thumbnail: ./images/ragnest.jpg
+accent: accent
+featured: true
+order: 3
+role: Backend and evaluation
+---
+
+{/* TODO: replace this placeholder write-up, screenshot, diagram, and links. */}
+
+## Problem
+
+A lot of retrieval demos can produce a convincing answer without showing where it came from. I
+wanted a pipeline where every answer could be traced back to a source, a page, and the exact chunk
+that was retrieved.
+
+## Key decisions and trade-offs
+
+- Store source offsets alongside every chunk. It costs a little space, but it makes citations
+  verifiable instead of decorative.
+- Use hybrid search instead of embeddings alone. Keyword search catches names and error strings that
+  vector search tends to blur.
+- Build a small evaluation set before tuning the UI. The interface can hide a weak retrieval layer,
+  and that is the wrong thing to optimize first.
+
+## Architecture
+
+<DiagramSlot label="RAGNest retrieval pipeline" />
+
+Documents are parsed into chunks with source metadata, embedded into pgvector, and indexed for
+keyword search. A retrieval service merges both result sets and returns passages with citation data.
+
+## Stack
+
+- Python for ingestion and evaluation
+- FastAPI for the retrieval service
+- pgvector for embeddings
+
+## Links
+
+<ProjectLinks live="https://example.com" repo="https://github.com/gauravraut/ragnest" />
+
+## What I'd do differently
+
+I would version the evaluation set and run it in CI from the first week. Without that, every
+retrieval change was a guess.

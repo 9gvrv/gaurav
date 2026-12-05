@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/Container.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Section from '../../components/Section.astro';
+import SubLabel from '../../components/SubLabel.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import { getProjects } from '../../lib/content';
+import { siteConfig } from '../../config';
+
+const projects = await getProjects();
+const selected = projects.filter((project) => project.data.featured);
+const experiments = projects.filter((project) => !project.data.featured);
+---
+<BaseLayout
+  title={`Projects — ${siteConfig.name}`}
+  description="Selected projects and smaller experiments by Gaurav Raut."
+>
+  <Container>
+    <Header />
+    <main id="main" tabindex="-1">
+      <Section class="pt-12 md:pt-16">
+        <header class="mb-10 border-b border-line pb-6">
+          <h1 class="font-serif text-[clamp(30px,4vw,36px)] font-normal leading-tight tracking-tight">
+            Projects
+          </h1>
+          <p class="mt-3 max-w-[58ch] font-sans text-[15px] leading-[1.7] text-muted">
+            A compact index of selected work and smaller experiments. Each entry links to the
+            decisions, architecture, and trade-offs behind it.
+          </p>
+        </header>
+
+        {
+          projects.length === 0 ? (
+            <p class="font-mono text-[13px] text-muted">No projects yet.</p>
+          ) : (
+            <>
+              {selected.length > 0 && (
+                <>
+                  <SubLabel as="h2" label="Selected">
+                    <span slot="action" class="font-mono text-[12px] text-muted">
+                      {selected.length}
+                    </span>
+                  </SubLabel>
+                  <ul class="border-t border-line">
+                    {selected.map((project) => <ProjectRow project={project} />)}
+                  </ul>
+                </>
+              )}
+
+              {experiments.length > 0 && (
+                <>
+                  <SubLabel as="h2" label="Experiments" class="mt-12" />
+                  <ul class="border-t border-line">
+                    {experiments.map((project) => <ProjectRow project={project} />)}
+                  </ul>
+                </>
+              )}
+            </>
+          )
+        }
+      </Section>
+    </main>
+  </Container>
+  <Footer />
+</BaseLayout>

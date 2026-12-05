@@ -1,0 +1,54 @@
+---
+title: Plana
+slug: plana
+description: A calm weekly planner for people who think in weeks, not sprints.
+stack:
+  - Astro
+  - SQLite
+  - Tailwind
+year: 2026
+status: In progress
+thumbnail: ./images/plana.jpg
+accent: accent
+featured: true
+order: 2
+role: Product and engineering
+---
+
+{/* TODO: replace this placeholder write-up, screenshot, diagram, and links. */}
+
+## Problem
+
+Most planning tools assume a team, a sprint, and a ceremony. I wanted something closer to a paper
+week: a small set of intentions, a place to move them when the week changes, and no notification
+noise.
+
+## Key decisions and trade-offs
+
+- Make the week the primary object. Days are a view, not a separate database record. This keeps the
+  model small, but it makes drag-and-drop between days a UI concern.
+- Use SQLite locally and keep the first version single-user. It avoids account setup and makes the
+  data portable. Multi-user support will need a real migration path.
+- Skip notifications entirely. The tool should be opened on purpose, not pinged.
+
+## Architecture
+
+<DiagramSlot label="Plana data model" />
+
+The Astro app renders the week view on the server and uses a small set of form actions for edits.
+SQLite holds weeks, items, and a simple ordering field.
+
+## Stack
+
+- Astro for the page shell and server actions
+- SQLite for local storage
+- Tailwind for the interface
+
+## Links
+
+<ProjectLinks live="https://example.com" repo="https://github.com/gauravraut/plana" />
+
+## What I'd do differently
+
+I would build import and export before the drag-and-drop polish. The data is the valuable part, and
+it should be easy to leave.

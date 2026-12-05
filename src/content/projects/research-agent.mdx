@@ -1,0 +1,55 @@
+---
+title: Research Agent
+slug: research-agent
+description: An agent that reads a folder of papers and writes a cited brief.
+stack:
+  - TypeScript
+  - Node
+  - SQLite
+year: 2025
+status: In progress
+thumbnail: ./images/research-agent.jpg
+accent: accent
+featured: true
+order: 4
+role: Design and build
+---
+
+{/* TODO: replace this placeholder write-up, screenshot, diagram, and links. */}
+
+## Problem
+
+I keep a folder of papers for each topic I'm reading about, and I keep forgetting which one made a
+particular point. I wanted a tool that could read the folder, produce a short brief, and attach a
+citation to every claim.
+
+## Key decisions and trade-offs
+
+- Start with local files instead of a web crawler. It keeps the scope honest and makes the input
+  reproducible.
+- Treat citations as structured data, not text appended at the end. The brief is rendered from the
+  same records that point back to the source.
+- Keep a human review step. The agent can draft, but it should not be the final word on what a paper
+  says.
+
+## Architecture
+
+<DiagramSlot label="Research Agent pipeline" />
+
+A small queue feeds files through a parser, then an agent that writes notes with source references.
+SQLite stores documents, notes, and citations. The brief is a separate rendering step.
+
+## Stack
+
+- TypeScript for the queue and agent
+- Node for the local runtime
+- SQLite for documents and citations
+
+## Links
+
+<ProjectLinks live="https://example.com" repo="https://github.com/gauravraut/research-agent" />
+
+## What I'd do differently
+
+I would constrain the first version to a single folder and a single output format. The general
+version is more useful in theory and slower to finish in practice.

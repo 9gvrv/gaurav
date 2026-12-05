@@ -1,0 +1,23 @@
+---
+import Section from './Section.astro';
+import WritingRow from './WritingRow.astro';
+import type { WritingEntry } from '../lib/content';
+
+interface Props {
+  posts: WritingEntry[];
+}
+
+const { posts } = Astro.props;
+---
+<Section
+  id="writing"
+  title="Writing"
+  description="Notes on building software, tools, and the occasional detour."
+>
+  <ul class="divide-y divide-line border-y border-line">
+    {posts.map((post) => <WritingRow post={post} />)}
+  </ul>
+  <div class="mt-5">
+    <a href="/writing/" class="link font-mono text-[12px] text-muted">All writing</a>
+  </div>
+</Section>

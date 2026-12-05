@@ -1,28 +1,37 @@
 ---
+import { Image } from 'astro:assets';
 import Frame from './Frame.astro';
-import type { Project } from '../data/projects';
+import { accentValue, type ProjectEntry } from '../lib/content';
 
-interface Props extends Project {
+interface Props {
+  project: ProjectEntry;
   class?: string;
 }
 
-const { title, description, tags, status, year, href, image, class: className } = Astro.props;
+const { project, class: className } = Astro.props;
+const { title, slug, description, stack, status, year, thumbnail, accent } = project.data;
 ---
 <a
-  href={href}
+  href={`/projects/${slug}/`}
   class:list={[
     'group flex h-full flex-col rounded-[2px] border border-line bg-surface transition-colors duration-150 hover:border-line-hover',
     className,
   ]}
 >
   <div class="p-3">
-    {
-      image ? (
-        <Frame src={image} alt="" ratio="16 / 10" corners />
-      ) : (
-        <div class="hatch h-24 w-full border border-line" aria-hidden="true" />
-      )
-    }
+    <Frame corners accent={accentValue(accent)}>
+      <Image
+        src={thumbnail}
+        alt=""
+        width={1200}
+        height={750}
+        widths={[400, 800]}
+        sizes="(max-width: 767px) calc(100vw - 64px), 420px"
+        format="webp"
+        loading="lazy"
+        decoding="async"
+      />
+    </Frame>
   </div>
   <div class="border-t border-line px-4 py-4">
     <h3 class="font-serif text-[16px] leading-snug">{title}</h3>
@@ -32,8 +41,8 @@ const { title, description, tags, status, year, href, image, class: className } 
   </div>
   <div class="mt-auto flex items-center justify-between gap-4 border-t border-line px-4 py-3">
     <ul class="flex min-w-0 flex-wrap gap-x-3 gap-y-1 font-mono text-[12px] text-muted">
-      {tags.map((tag) => <li class="break-words">{tag}</li>)}
+      {stack.map((item) => <li class="break-words">{item}</li>)}
     </ul>
-    <p class="shrink-0 font-mono text-[12px] text-dim">{status} · {year}</p>
+    <p class="shrink-0 font-mono text-[12px] text-muted">{status} · {year}</p>
   </div>
 </a>

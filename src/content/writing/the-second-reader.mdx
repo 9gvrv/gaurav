@@ -1,0 +1,34 @@
+---
+title: The second reader
+description: Code is read more often than it is written. A few habits for the person who comes next.
+date: 2026-11-12
+readTime: 4
+draft: false
+---
+
+{/* TODO: replace this placeholder post with a real one, or delete it. */}
+
+The first reader of a piece of code is the person writing it. The second reader is someone with less
+context, less time, and a different problem. Most of the habits I care about come from taking that
+second reader seriously.
+
+## Names are the cheapest documentation
+
+A good name removes a comment. A bad name creates a small tax every time someone reads the file. I
+try to name things after what they do in the domain, not after the mechanism that makes them work.
+`retryWindow` is easier to reason about than `attemptDelayMs` when the reason for the delay is the
+important part.
+
+## Small diffs are easier to trust
+
+A change that does one thing is easier to review, easier to revert, and easier to explain. When a
+diff starts to mix a refactor with a behavior change, I split it. The extra commit is cheaper than
+the conversation about which line caused the regression.
+
+## Comments should explain the decision
+
+The code already says what it does. A comment is useful when it records why the obvious alternative
+was rejected, or which constraint shaped the implementation. Those are the details that disappear
+from a diff and reappear as a bug six months later.
+
+None of this is original advice. It is just the advice I keep needing.

@@ -3,7 +3,8 @@
 Source of truth for the portfolio UI. Read this before any UI work. Its rules
 override generic defaults and skill suggestions.
 
-**Scope:** design system and page shell only. No page content yet.
+**Scope:** design system, page shell, homepage, project and writing routes. All
+copy is placeholder and marked with TODOs.
 
 ## Direction
 
@@ -33,8 +34,9 @@ Avoid gradients (other than the background grid), glassmorphism, purple/blue
 | `--dim`        | `#565c66`                 | Decorative marks and meta only           |
 | `--accent`     | `#86c79b`                 | See the color rule below                 |
 
-Color is allowed ONLY for: tiny accent squares in card thumbnails, link hover
-states, and the "Open to work" status dot. Everything else is monochrome.
+Color is allowed ONLY for: the "Open to work" status dot, link hover states,
+and per-project accent squares on project thumbnails. The portrait frame uses
+neutral corner squares, not green. Everything else is monochrome.
 
 ## Typography
 
@@ -47,7 +49,8 @@ All weights are 400. No bold anywhere.
 
 Sizes:
 
-- Hero heading: `clamp(32px, 5vw, 44px)`
+- Hero heading: ~36px (clamp, never below 32px)
+- Hero tagline: 15px mono, `--muted`, one line on desktop
 - Section title: ~28px
 - Card title: 16–17px
 - Short description: 15px mono
@@ -58,26 +61,35 @@ Hierarchy comes from family and gray level, never font-weight.
 
 ## Container and layout
 
-- Centered container, max-width 960px, horizontal padding 40px desktop /
-  20px mobile.
+- One CSS variable, `--container: 1000px`, is the outer max-width including
+  padding. At desktop padding is 40px, so the content column is ~920px.
+- Centered container with horizontal padding 40px desktop / 20px mobile.
 - Container has 1px dashed vertical hairlines on both sides (low opacity) and
   a `--surface` background. Gutters outside use `--bg`.
-- Sections are separated by full-width 1px hairlines inside the container,
-  with ~64px vertical padding.
-- Section header pattern: serif title + muted mono description, then a
+- Sections use ~64px vertical padding.
+- Section header pattern: serif title + muted mono description, then an inset
   hairline.
 - Sub-section label pattern: small icon + UPPERCASE mono label on the left,
   a small bordered button on the right.
 
+## Hairlines
+
+- **Boundary hairlines** are full-bleed to the container edges and carry 5px
+  square end markers. They mark the header bottom, every section boundary,
+  and the footer top.
+- **Inset hairlines** stay inside the content column. Use them only for
+  dividers inside a section, such as under a section title, a SubLabel, card
+  internals, or pagination.
+- Boundary markers are hidden below 1024px, where the container fills the
+  viewport and would overflow.
+
 ## Background pattern
 
-- Outside the container: a very faint grid (48px cells, ~3–4% white lines),
+- Outside the container: a very faint grid (48px cells, ~2.3% white lines),
   masked so it fades out downward.
 - Outer frame: two vertical hairlines ~48px in from the viewport edges
-  (hidden below 1024px).
-- Small + crosshair or 5px square markers where container edges meet section
-  hairlines. Built into the reusable `<Section>` component using
-  pseudo-elements.
+  (hidden below 1100px, where the gutters get narrower than the inset).
+- 5px square markers where container edges meet boundary hairlines.
 - Subtle only. If the pattern is noticeable at first glance, reduce the
   opacity.
 
@@ -91,24 +103,80 @@ layer above the pattern.
 
 ### Container
 
-Centered 960px column, `--surface` background, dashed side hairlines, and the
-shared horizontal padding token (`--container-pad`).
+Centered `--container` column (1000px including padding), `--surface`
+background, dashed side hairlines, and the shared horizontal padding token
+(`--container-pad`).
 
 ### Section
 
-Full-width hairline separator, 64px vertical padding, optional serif title and
+Full-width boundary hairline, 64px vertical padding, optional serif title and
 mono description. Renders 5px square markers on the left and right container
-edges wherever a separator hairline meets them.
+edges wherever a boundary hairline meets them.
 
 ### Header
 
-Name/monogram on the left; Projects and Contact links, plus a small bordered
-Resume button on the right. Hairline underneath.
+`gvrv` monogram in mono on the left; Projects and Contact text links on the
+right. No Resume button here. Full-bleed bottom hairline with square end
+markers.
 
-### Footer (shell only)
+### Footer
 
-Hairline above. Monospace meta line: copyright on the left, "Open to work"
-status with the single accent dot on the right.
+Full-bleed top hairline with square end markers. Monospace meta line:
+copyright and small nav links. Below it, a full-bleed ~160px blueprint SVG
+strip at ~6% opacity that runs past the container into the gutters.
+
+### Hero
+
+Two-column layout: copy and actions on the left, portrait in a `Frame` on the
+right. Serif name, one-line 15px mono tagline in `--muted`, then three intro
+paragraphs (first `--text`, next two `--muted`) totaling ~90–110 words. The
+portrait is 240–260px wide and matches the paragraph block height with
+`object-fit: cover`. Below 900px the portrait moves under the stack and
+actions and becomes a 16:9 band.
+
+Below the paragraphs, a `STACK` row: small uppercase mono label in `--dim`,
+then 1px-bordered chips (mono 12px, `--muted`, 24px tall, square corners, 8px
+horizontal padding). One row on desktop, wrapping on mobile. No logos, icons,
+or skills grid.
+
+The actions row sits below the stack: a 32px "Open to work" chip, a 32px
+Resume button, and 18px social icons, all vertically centered. The status dot
+is the only solid accent mark in the hero. Portrait corner squares are
+neutral `rgba(255,255,255,0.35)`.
+
+### SocialLinks
+
+Bare inline SVG icons for LinkedIn, GitHub, and X. Mono label or icon-only
+variant. No filled buttons, no repeated links in Contact.
+
+### ProjectCard / ProjectRow
+
+`ProjectCard` is the homepage 2×2 grid card. `ProjectRow` is the compact
+archive row used by `/projects`: title, description, stack, status, year, all
+inside one link.
+
+### WritingSection / WritingRow
+
+Section is flag-controlled in `src/config.ts` and also guards on at least one
+published post. Latest three posts render as plain text rows with date and
+read time.
+
+### GitHubActivity
+
+Build-time GraphQL fetch of the contribution calendar. Monochrome 10px squares
+on an opacity scale, profile link, no client JS. Renders nothing when disabled,
+when `GITHUB_TOKEN` is missing, or when the request fails.
+
+### Contact
+
+Centered italic serif heading, short invitation, mono email row with an
+inline-JS Copy button, and a primary mailto CTA. No repeated social links.
+
+### DiagramSlot / ProjectLinks
+
+Slots used inside project MDX bodies. `DiagramSlot` is a labeled 16:9
+placeholder for an architecture diagram. `ProjectLinks` renders live/repo
+links in mono.
 
 ### Button
 
@@ -119,8 +187,9 @@ transition. Visible focus ring. Renders `<a>` when given `href`, otherwise
 ### Frame (portrait and thumbnails)
 
 Image inside a 1px bordered box with an inset frame (8px inset, 1px border)
-and 8px accent squares in the corners (optional via prop). Slightly
-desaturated images. `ratio` prop defaults to `16 / 10`.
+and 8px corner squares. Squares default to neutral
+`rgba(255,255,255,0.35)`; project thumbnails pass their per-project accent
+token. Slightly desaturated images. `ratio` prop defaults to `16 / 10`.
 
 ### ProjectCard
 
@@ -129,7 +198,7 @@ desaturated images. `ratio` prop defaults to `16 / 10`.
 - Top: `Frame` with a 16:10 thumbnail.
 - Divider, then serif title (16px) and mono muted description clamped to
   2 lines.
-- Footer row: tech tags in mono 12px on the left; status + year in `--dim` on
+- Footer row: stack tags in mono 12px on the left; status + year in `--dim` on
   the right.
 - The whole card is one link. No nested links. Visible focus ring.
 - Variant without image: thin diagonal-hatched band instead of a thumbnail.
@@ -154,16 +223,36 @@ left, optional action (usually a `Button`) on the right, hairline below.
 
 ```
 src/
+  config.ts                  Site metadata, links, feature flags
+  data/profile.ts            Display handle and hero stack list
+  content.config.ts          Project and writing collection schemas
+  lib/content.ts             Collection sorting, date and accent helpers
   layouts/BaseLayout.astro
   components/Container.astro
   components/Section.astro
   components/SubLabel.astro
   components/Header.astro
   components/Footer.astro
+  components/BlueprintStrip.astro
   components/Button.astro
   components/Frame.astro
   components/ProjectCard.astro
-  data/projects.ts
+  components/ProjectRow.astro
+  components/Hero.astro
+  components/SocialLinks.astro
+  components/Contact.astro
+  components/GitHubActivity.astro
+  components/WritingSection.astro
+  components/WritingRow.astro
+  components/DiagramSlot.astro
+  components/ProjectLinks.astro
+  content/projects/*.mdx
+  content/writing/*.mdx
   pages/index.astro
+  pages/projects/index.astro
+  pages/projects/[slug].astro
+  pages/writing/index.astro
+  pages/writing/[slug].astro
+  pages/404.astro
   styles/global.css
 ```
