@@ -56,7 +56,10 @@ role: Design and build
 
 ## Links
 
-<ProjectLinks live="https://example.com" repo="https://github.com/you/my-project" />
+<ProjectLinks
+  live="https://example.com"
+  repo="https://github.com/you/my-project"
+/>
 
 ## What I'd do differently
 
@@ -70,9 +73,9 @@ and reference it relative to the MDX file. Astro optimizes it at build time.
 - `featured: false` keeps an entry in the `/projects` archive as an experiment.
 - `accent` must be one of the design tokens. It is only used for the tiny 8px
   corner squares on the thumbnail frame.
-- The hero `STACK` row comes from `src/data/profile.ts` (`profile.stack`, max
-  8 items). The build warns if an item does not appear in any project's
-  `stack` frontmatter.
+- The hero has no stack-chip row. The optional icon experiment is controlled
+  by `profile.flags.showStackIcons` in `src/data/profile.ts` and is off by
+  default; its curated Simple Icons slugs live in `profile.stackIcons`.
 - The detail template provides `DiagramSlot` and `ProjectLinks` to the MDX body,
   so no imports are needed in the entry itself.
 - Add the real screenshot, diagram, live URL, and repository URL before
@@ -110,41 +113,55 @@ The `/writing` and `/writing/[slug]` routes exist regardless of the flag.
 The three sample posts are placeholders. Replace them or delete them before
 launch.
 
-## Configuring the GitHub contribution strip
+## GitHub contribution chart
 
-The strip is fetched at build time from the GitHub GraphQL API. Create a local
-`.env` file (it is gitignored) from `.env.example`:
+The homepage chart is fetched at build time from GitHub's GraphQL API using
+`user.contributionsCollection.contributionCalendar` for
+`profile.githubUsername` in `src/data/profile.ts`. Copy `.env.example` to `.env`
+for a local build and add a GitHub personal access token:
 
 ```bash
 GITHUB_TOKEN=github_pat_...
 ```
 
-Use a fine-grained token with read access to your public profile. The token is
-only read during the static build and is never sent to the browser.
+The token is used only by the static build and is never sent to the browser.
+The last successful calendar response is written to
+`src/data/github-activity.json`; commit that file so future builds have a
+fallback. If a request fails, the build uses the cached calendar. If there is
+no valid cache, the section is hidden and a warning is printed without failing
+the build. Set `profile.flags.showGithubActivity` to `false` to disable it.
+`profile.githubChartStyle` selects `mono` (default) or `green`.
 
-- If the token is missing or the request fails, the strip is omitted and the
-  build still succeeds.
-- Set `github.enabled` to `false` in `src/config.ts` to disable the strip
-  entirely.
-- Update `github.username` and the social URLs in `src/config.ts`.
+### Rebuild daily
 
-Contribution data goes stale after a build, so rebuild on a daily schedule. A
-GitHub Actions cron job is enough:
+Contribution data changes over time. Configure a scheduled GitHub Action to
+call your host's deploy hook, then configure `GITHUB_TOKEN` in the host's build
+environment. Store the deploy URL as the repository secret
+`DEPLOY_HOOK_URL`:
 
 ```yaml
+name: Refresh portfolio deployment
 on:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger deployment
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
+        run: curl --fail --silent --show-error --request POST "$DEPLOY_HOOK_URL"
 ```
 
-Map a personal access token secret to the build environment as `GITHUB_TOKEN`.
-The automatic Actions `GITHUB_TOKEN` is repository-scoped and is not a
-replacement for a user token here. A deploy hook on Vercel, Netlify, or a
-similar host works too.
+The scheduled workflow triggers a new build; it does not commit generated cache
+changes. The hosted build must have `GITHUB_TOKEN` configured so it can fetch
+fresh data, with the committed JSON serving as fallback.
 
 ## Placeholders to replace
 
-- `src/config.ts`: email, social URLs, GitHub handle, and resume path.
+- `src/config.ts`: email, social URLs, and resume path; `src/data/profile.ts`: GitHub handle.
 - `src/components/Hero.astro`: tagline and the three intro paragraphs.
 - `src/assets/portrait-placeholder.jpg`: replace with a real portrait.
 - `src/content/projects/images/*.jpg`: replace with real screenshots.

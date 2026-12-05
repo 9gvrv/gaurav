@@ -11,12 +11,11 @@ import Button from '../components/Button.astro';
 import WritingSection from '../components/WritingSection.astro';
 import GitHubActivity from '../components/GitHubActivity.astro';
 import Contact from '../components/Contact.astro';
-import { getFeaturedProjects, getWritingPosts, warnOnUnlistedStack } from '../lib/content';
+import { getFeaturedProjects, getWritingPosts } from '../lib/content';
 import { siteConfig } from '../config';
 
 const featured = (await getFeaturedProjects()).slice(0, 4);
 const latestPosts = siteConfig.writing.enabled ? (await getWritingPosts()).slice(0, 3) : [];
-await warnOnUnlistedStack();
 ---
 <BaseLayout title={siteConfig.title} description={siteConfig.description}>
   <Container>
@@ -33,9 +32,9 @@ await warnOnUnlistedStack();
         </div>
       </Section>
 
-      {siteConfig.writing.enabled && latestPosts.length > 0 && <WritingSection posts={latestPosts} />}
-
       <GitHubActivity />
+
+      {siteConfig.writing.enabled && latestPosts.length > 0 && <WritingSection posts={latestPosts} />}
       <Contact />
     </main>
   </Container>

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Frame from './Frame.astro';
 import Button from './Button.astro';
 import SocialLinks from './SocialLinks.astro';
+import StackIcons from './StackIcons.astro';
 import { siteConfig } from '../config';
 import { profile } from '../data/profile';
 import portrait from '../assets/portrait-placeholder.jpg'; // TODO: replace with a real portrait.
@@ -21,7 +22,7 @@ import portrait from '../assets/portrait-placeholder.jpg'; // TODO: replace with
     </p>
   </div>
 
-  <div class="hero-grid mt-8">
+  <div class:list={['hero-grid mt-8', profile.flags.showStackIcons && 'hero-grid-with-icons']}>
     <div class="hero-copy">
       <p class="font-sans text-[16px] leading-[1.7] text-text">
         I build web products end to end: the interface, the API, and the parts that keep them
@@ -39,23 +40,7 @@ import portrait from '../assets/portrait-placeholder.jpg'; // TODO: replace with
       </p>
     </div>
 
-    <div class="hero-stack flex flex-wrap items-center gap-x-3 gap-y-2">
-      <span
-        id="hero-stack-label"
-        class="font-mono text-[10px] uppercase tracking-[0.14em] text-dim"
-      >
-        Stack
-      </span>
-      <ul aria-labelledby="hero-stack-label" class="flex flex-wrap items-center gap-2">
-        {
-          profile.stack.map((item) => (
-            <li class="inline-flex h-6 items-center border border-line px-2 font-mono text-[12px] leading-none text-muted">
-              {item}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    {profile.flags.showStackIcons && <StackIcons />}
 
     <div class="hero-actions flex flex-wrap items-center gap-x-4 gap-y-3">
       <span

@@ -1,13 +1,24 @@
 import { z } from 'astro/zod';
 
-// Profile-level content that is too small for a collection.
-// TODO: replace the placeholder handle and stack before launch.
+// Profile-level settings and content that are too small for a collection.
 const profileSchema = z.object({
   handle: z.string().min(1),
-  stack: z.array(z.string().min(1)).min(1).max(8),
+  githubUsername: z.string().min(1),
+  flags: z.object({
+    showStackIcons: z.boolean(),
+    showGithubActivity: z.boolean(),
+  }),
+  stackIcons: z.array(z.string().min(1)).max(8),
+  githubChartStyle: z.enum(['mono', 'green']),
 });
 
 export const profile = profileSchema.parse({
   handle: 'gvrv',
-  stack: ['TypeScript', 'Astro', 'Postgres', 'Python', 'Go', 'SQLite', 'Docker', 'Nix'],
+  githubUsername: '9gvrv',
+  flags: {
+    showStackIcons: false,
+    showGithubActivity: true,
+  },
+  stackIcons: ['typescript', 'astro', 'postgresql', 'python', 'go', 'sqlite', 'docker', 'nixos'],
+  githubChartStyle: 'mono',
 });

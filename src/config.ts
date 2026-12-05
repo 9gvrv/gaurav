@@ -1,7 +1,9 @@
+import { profile } from './data/profile';
+
 // Single place for the content that is still placeholder.
 // Every TODO below should be replaced before the site goes live.
 
-const githubUsername = 'gauravraut'; // TODO: replace with your GitHub handle.
+const githubUsername = profile.githubUsername;
 
 export const siteConfig = {
   name: 'Gaurav Raut',
@@ -24,12 +26,4 @@ export const siteConfig = {
     enabled: false,
   },
 
-  // Contribution data is fetched at build time. Without GITHUB_TOKEN the strip
-  // is omitted entirely. Rebuild on a daily schedule (cron or deploy hook) so
-  // the grid stays current.
-  github: {
-    enabled: true,
-    username: githubUsername,
-    weeks: 52,
-  },
 } as const;
