@@ -5,6 +5,7 @@
     --color-surface: var(--surface);
     --color-surface-hover: var(--surface-hover);
     --color-line: var(--line);
+    --color-line-card: var(--line-card);
     --color-line-hover: var(--line-hover);
     --color-text: var(--text);
     --color-muted: var(--muted);
@@ -23,6 +24,7 @@
         --surface: #111111;
         --surface-hover: #151515;
         --line: rgba(255, 255, 255, 0.08);
+        --line-card: rgba(255, 255, 255, 0.1);
         --line-hover: rgba(255, 255, 255, 0.16);
         --text: #ededed;
         --muted: #a1a1a1;
@@ -445,9 +447,9 @@
         position: relative;
         display: flex;
         flex-direction: column;
-        border: 1px solid var(--line);
+        border: 1px solid var(--line-card);
         border-radius: var(--radius);
-        background-color: var(--surface);
+        background-color: transparent;
         padding: 6px;
         transition:
             border-color 150ms ease,
@@ -457,7 +459,7 @@
     .project-card:hover,
     .project-card:focus-within {
         border-color: var(--line-hover);
-        background-color: var(--surface-hover);
+        background-color: var(--surface);
     }
 
     .project-card-thumb {
