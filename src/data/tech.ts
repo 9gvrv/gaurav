@@ -1,7 +1,9 @@
 import {
   siAstro,
+  siCloudflare,
   siDocker,
   siFastapi,
+  siGooglegemini,
   siGnubash,
   siGo,
   siNextdotjs,
@@ -32,8 +34,10 @@ interface CustomIcon {
 
 const icons: Record<string, SimpleIcon> = {
   astro: siAstro,
+  cloudflare: siCloudflare,
   docker: siDocker,
   fastapi: siFastapi,
+  googlegemini: siGooglegemini,
   gnubash: siGnubash,
   go: siGo,
   nextdotjs: siNextdotjs,
@@ -50,8 +54,11 @@ const icons: Record<string, SimpleIcon> = {
 const slugs: Record<string, string> = {
   astro: 'astro',
   bash: 'gnubash',
+  cloudflare: 'cloudflare',
   docker: 'docker',
   fastapi: 'fastapi',
+  gemini: 'googlegemini',
+  'gemini models': 'googlegemini',
   go: 'go',
   golang: 'go',
   gnubash: 'gnubash',
@@ -76,7 +83,10 @@ const slugs: Record<string, string> = {
 
 // Normalized name -> inline path for technology Simple Icons does not ship.
 const customIcons: Record<string, CustomIcon> = {
-  // Add a 24x24 path here when a warning names a technology you want to show.
+  pgvector: {
+    name: 'pgvector',
+    path: 'M5 4.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm0 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm0 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm3-5.25h7.67l-2.59-2.59L14.5 7l5 5-5 5-1.42-1.41 2.59-2.59H8v-1.75Z',
+  },
 };
 
 const SURFACE_HEX = '111111';

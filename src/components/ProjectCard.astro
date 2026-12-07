@@ -17,6 +17,7 @@ interface Props {
 const { project, class: className, priority = false } = Astro.props;
 const {
     title,
+    cardTitle,
     slug,
     description,
     stack,
@@ -28,6 +29,8 @@ const {
     live,
 } = project.data;
 
+const displayTitle = cardTitle ?? title;
+
 const githubUrl =
     github && !github.toLowerCase().includes("example.com")
         ? github
@@ -38,7 +41,7 @@ const liveUrl =
 const tech = stack
     .map((name) => getTechIcon(name))
     .filter((icon): icon is ResolvedTech => icon !== null);
-const shownTech = tech.slice(0, 5);
+const shownTech = tech.slice(0, 6);
 const moreTech = tech.length - shownTech.length;
 
 const illustrations = {
@@ -46,7 +49,7 @@ const illustrations = {
     pipeline: PipelineIllustration,
 };
 const Illustration = illustration ? illustrations[illustration] : null;
-const illustrationLabel = thumbnailAlt ?? `${title} illustration`;
+const illustrationLabel = thumbnailAlt ?? `${displayTitle} illustration`;
 ---
 
 <article class:list={["project-card", className]}>
@@ -67,14 +70,14 @@ const illustrationLabel = thumbnailAlt ?? `${title} illustration`;
         ) : Illustration ? (
             <Illustration label={illustrationLabel} />
         ) : (
-            <FallbackArt title={title} />
+            <FallbackArt title={displayTitle} />
         )}
     </div>
 
     <div class="project-card-body">
         <div class="project-card-head">
             <h3 class="project-card-title">
-                <a href={`/projects/${slug}/`}>{title}</a>
+                <a href={`/projects/${slug}/`}>{displayTitle}</a>
             </h3>
 
             <div class="project-card-actions">
@@ -84,8 +87,8 @@ const illustrationLabel = thumbnailAlt ?? `${title} illustration`;
                         class="icon-link"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${title} on GitHub`}
-                        title={`${title} on GitHub`}
+                        aria-label={`${displayTitle} on GitHub`}
+                        title={`${displayTitle} on GitHub`}
                     >
                         <svg
                             width="16"
@@ -105,8 +108,8 @@ const illustrationLabel = thumbnailAlt ?? `${title} illustration`;
                         class="icon-link"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${title} live preview (opens in a new tab)`}
-                        title={`${title} live preview (opens in a new tab)`}
+                        aria-label={`${displayTitle} live preview (opens in a new tab)`}
+                        title={`${displayTitle} live preview (opens in a new tab)`}
                     >
                         <svg
                             width="16"
