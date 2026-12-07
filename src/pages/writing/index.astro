@@ -3,50 +3,42 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../../components/Container.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import Section from '../../components/Section.astro';
-import SubLabel from '../../components/SubLabel.astro';
 import WritingRow from '../../components/WritingRow.astro';
 import { getWritingPosts } from '../../lib/content';
 import { siteConfig } from '../../config';
 
 const posts = await getWritingPosts();
 ---
-<BaseLayout
-  title={`Writing — ${siteConfig.name}`}
-  description="Notes on building software, tools, and the occasional detour."
->
-  <Container>
-    <Header />
-    <main id="main" tabindex="-1">
-      <Section class="pt-12 md:pt-16">
-        <header class="mb-10 border-b border-line pb-6">
-          <h1 class="font-serif text-[clamp(30px,4vw,36px)] font-normal leading-tight tracking-tight">
-            Writing
-          </h1>
-          <p class="mt-3 max-w-[58ch] font-sans text-[15px] leading-[1.7] text-muted">
-            Notes on building software, tools, and the occasional detour.
-          </p>
-        </header>
 
-        {
-          posts.length === 0 ? (
-            <p class="max-w-[52ch] font-sans text-[15px] leading-[1.7] text-muted">
-              No posts yet. The route is ready; add a Markdown or MDX file to the writing
-              collection to publish the first one.
-            </p>
-          ) : (
-            <>
-              <SubLabel as="h2" label="All posts">
-                <span slot="action" class="font-mono text-[12px] text-muted">{posts.length}</span>
-              </SubLabel>
-              <ul class="divide-y divide-line border-y border-line">
-                {posts.map((post) => <WritingRow post={post} />)}
-              </ul>
-            </>
-          )
-        }
-      </Section>
-    </main>
-  </Container>
-  <Footer />
+<BaseLayout
+    title={`Writing — ${siteConfig.name}`}
+    description="Notes on building software, tools, and the occasional detour."
+>
+    <Container>
+        <Header />
+        <main id="main" tabindex="-1">
+            <section class="section pt-10">
+                <h1 class="page-title">Writing</h1>
+                <p class="page-lede">
+                    Notes on building software, tools, and the occasional detour.
+                </p>
+
+                {
+                    posts.length === 0 ? (
+                        <p class="page-lede mt-8">
+                            No posts yet. The route is ready; add a Markdown or MDX file to the
+                            writing collection to publish the first one.
+                        </p>
+                    ) : (
+                        <ul class="archive-list">
+                            {posts.map((post) => (
+                                <WritingRow post={post} />
+                            ))}
+                        </ul>
+                    )
+                }
+            </section>
+        </main>
+        <Footer />
+    </Container>
 </BaseLayout>

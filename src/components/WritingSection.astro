@@ -1,23 +1,25 @@
 ---
-import Section from './Section.astro';
 import WritingRow from './WritingRow.astro';
 import type { WritingEntry } from '../lib/content';
 
 interface Props {
-  posts: WritingEntry[];
+    posts: WritingEntry[];
 }
 
 const { posts } = Astro.props;
 ---
-<Section
-  id="writing"
-  title="Writing"
-  description="Notes on building software, tools, and the occasional detour."
->
-  <ul class="divide-y divide-line border-y border-line">
-    {posts.map((post) => <WritingRow post={post} />)}
-  </ul>
-  <div class="mt-5">
-    <a href="/writing/" class="link font-mono text-[12px] text-muted">All writing</a>
-  </div>
-</Section>
+
+<section id="blog" class="section" tabindex="-1" aria-labelledby="blog-heading">
+    <h2 id="blog-heading" class="section-title">Blog</h2>
+    {
+        posts.length === 0 ? (
+            <p class="section-note">Coming soon.</p>
+        ) : (
+            <ul class="archive-list">
+                {posts.map((post) => (
+                    <WritingRow post={post} compact />
+                ))}
+            </ul>
+        )
+    }
+</section>
