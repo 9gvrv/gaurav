@@ -1,11 +1,12 @@
 ---
 title: Uptime Monitor
 slug: uptime-monitor
-description: A small service that watches endpoints and tells me when they stop answering.
+description: "Track uptime, latency, and failures for your URLs from one dashboard."
 stack:
   - TypeScript
-  - Postgres
-  - Docker
+  - PostgreSQL
+  - Next.js
+  - Cloudflare
 year: 2026
 github: "https://github.com/gauravraut/uptime-monitor"
 thumbnail: ./images/uptime-monitor-home.png
@@ -32,16 +33,19 @@ too tied to a vendor to be useful for a weekend project.
 
 ## Architecture
 
-<ArchitectureFlow nodes={["Scheduled worker", "Postgres", "Read API", "Status page"]} />
+<ArchitectureFlow
+  nodes={["Scheduled worker", "Postgres", "Read API", "Status page"]}
+/>
 
 A scheduled worker writes check results to Postgres. A small read API turns those rows into status
 pages and alert decisions. The UI is server-rendered and reads from the same API.
 
 ## Stack
 
-- TypeScript for the worker and API
-- Postgres for check history
-- Docker for the local development setup
+- TypeScript
+- PostgreSQL
+- Next.js
+- Cloudflare
 
 ## What I'd do differently
 

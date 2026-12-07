@@ -1,17 +1,17 @@
 ---
 title: Plana
 slug: plana
-description: A calm weekly planner for people who think in weeks, not sprints.
+description: "Plan projects with boards, lists, and drag-and-drop workflows."
 stack:
-  - Astro
-  - SQLite
-  - Tailwind
+  - TypeScript
+  - Next.js
+  - PostgreSQL
 year: 2026
 github: "https://github.com/gauravraut/plana"
 illustration: board
 thumbnailAlt: "Line diagram of a three-column planning board with one card moving from todo to doing"
 featured: true
-order: 2
+order: 3
 role: Product and engineering
 ---
 
@@ -27,22 +27,22 @@ noise.
 
 - Make the week the primary object. Days are a view, not a separate database record. This keeps the
   model small, but it makes drag-and-drop between days a UI concern.
-- Use SQLite locally and keep the first version single-user. It avoids account setup and makes the
-  data portable. Multi-user support will need a real migration path.
+- Keep the first version single-user. It avoids account setup, and multi-user support will need a
+  real migration path.
 - Skip notifications entirely. The tool should be opened on purpose, not pinged.
 
 ## Architecture
 
-<ArchitectureFlow nodes={["Astro week view", "Form actions", "SQLite"]} />
+<ArchitectureFlow nodes={["Next.js week view", "Form actions", "PostgreSQL"]} />
 
-The Astro app renders the week view on the server and uses a small set of form actions for edits.
-SQLite holds weeks, items, and a simple ordering field.
+The Next.js app renders the week view on the server and uses a small set of form actions for edits.
+PostgreSQL holds weeks, items, and a simple ordering field.
 
 ## Stack
 
-- Astro for the page shell and server actions
-- SQLite for local storage
-- Tailwind for the interface
+- TypeScript
+- Next.js
+- PostgreSQL
 
 ## What I'd do differently
 

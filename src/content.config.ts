@@ -13,6 +13,7 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      cardTitle: z.string().optional(),
       slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
       description: z.string(),
       stack: z.array(z.string()).min(1).max(12),

@@ -1,16 +1,18 @@
 ---
 title: RAGNest
 slug: ragnest
-description: A retrieval pipeline that keeps sources, chunks, and answers traceable.
+description: "A multi-tenant RAG application that answers questions grounded in your own documents."
 stack:
   - Python
   - FastAPI
+  - PostgreSQL
   - pgvector
+  - Gemini
 year: 2025
 github: "https://github.com/gauravraut/ragnest"
 thumbnail: ./images/ragnest-home.png
 featured: true
-order: 3
+order: 2
 role: Backend and evaluation
 ---
 
@@ -49,9 +51,11 @@ keyword search. A retrieval service merges both result sets and returns passages
 
 ## Stack
 
-- Python for ingestion and evaluation
-- FastAPI for the retrieval service
-- pgvector for embeddings
+- Python
+- FastAPI
+- PostgreSQL
+- pgvector
+- Gemini
 
 ## What I'd do differently
 
