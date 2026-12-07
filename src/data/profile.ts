@@ -54,7 +54,6 @@ const profileSchema = z.object({
     x: z.string().min(1),
     github: z.string().min(1),
     linkedin: z.string().min(1),
-    medium: z.string().min(1),
   }),
   flags: z.object({
     showWriting: z.boolean(),
@@ -74,7 +73,7 @@ export const profile = profileSchema.parse({
   portrait: '/profile.jpeg', // TODO: replace the placeholder portrait with a real photo.
   availability: 'Open to work',
   bio: [
-    'I build web products end to end: the interface, the API, and the parts that keep them running. I like small systems with clear boundaries, boring infrastructure where it counts, and code someone else can pick up without a map.',
+    'Building stuff that gets things done. Focusing mainly on web and terminal applications that make life easier. Currently exploring ways to integrate AI into my workflow and automate repetitive tasks.',
     "Lately that's meant TypeScript, Postgres, and small Go services, but I'll pick up whatever the problem needs. I care about tools that change how a team works, not just how a demo looks.",
     'Outside the editor, I read science fiction, take long walks with a camera, and occasionally break my Linux setup on purpose. That curiosity usually finds its way back into the work.',
   ],
@@ -93,7 +92,6 @@ export const profile = profileSchema.parse({
     x: 'https://x.com/sudogaurav', // TODO: replace.
     github: 'https://github.com/9gvrv', // TODO: verify.
     linkedin: 'https://www.linkedin.com/in/gaurav111', // TODO: replace.
-    medium: 'https://medium.com/@gauravraut9124',
   },
   flags: {
     showWriting: false,

@@ -1,6 +1,6 @@
 ---
-import WritingRow from './WritingRow.astro';
-import type { WritingEntry } from '../lib/content';
+import WritingRow from "./WritingRow.astro";
+import type { WritingEntry } from "../lib/content";
 
 interface Props {
     posts: WritingEntry[];
@@ -10,16 +10,16 @@ const { posts } = Astro.props;
 ---
 
 <section id="blog" class="section" tabindex="-1" aria-labelledby="blog-heading">
-    <h2 id="blog-heading" class="section-title">Blog</h2>
-    {
-        posts.length === 0 ? (
-            <p class="section-note">Coming soon.</p>
-        ) : (
-            <ul class="archive-list">
-                {posts.map((post) => (
-                    <WritingRow post={post} compact />
-                ))}
-            </ul>
-        )
-    }
+    <h2 id="blog-heading" class="section-title">
+        Blog
+    </h2>
+    {posts.length === 0 ? (
+        <p class="section-note">soon :)</p>
+    ) : (
+        <ul class="archive-list">
+            {posts.map((post) => (
+                <WritingRow post={post} compact />
+            ))}
+        </ul>
+    )}
 </section>
