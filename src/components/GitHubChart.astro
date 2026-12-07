@@ -35,6 +35,7 @@ function formatDay(date: string): string {
 }
 
 function chartFor(chartWeeks: GitHubWeek[], mobile: boolean) {
+    const viewWidth = Math.max(1, chartWeeks.length * 13 - 2);
     let previousMonth = "";
     const months = chartWeeks.flatMap((week, index) => {
         const firstDate = week.contributionDays[0]?.date;
@@ -47,14 +48,16 @@ function chartFor(chartWeeks: GitHubWeek[], mobile: boolean) {
 
         if (month === previousMonth) return [];
         previousMonth = month;
-        return [{ label: month, x: index * 13 }];
+        const x = index * 13;
+        if (x > viewWidth - 20) return [];
+        return [{ label: month, x }];
     });
 
     return {
         weeks: chartWeeks,
         months,
         mobile,
-        viewWidth: Math.max(1, chartWeeks.length * 13 - 3),
+        viewWidth,
     };
 }
 
@@ -69,8 +72,7 @@ const charts = [
     chartFor(paddedWeeks, false),
     chartFor(paddedWeeks.slice(-26), true),
 ];
-const fillColor =
-    variant === "green" ? "var(--color-accent)" : "var(--color-text)";
+const fillColor = variant === "green" ? "var(--green)" : "var(--text)";
 const legendLevels = opacityLevels.map((opacity) => ({
     opacity,
     color: fillColor,
@@ -81,7 +83,7 @@ const legendLevels = opacityLevels.map((opacity) => ({
     {charts.map((chart) => (
         <svg
             class:list={[
-                "github-chart block h-auto w-full overflow-visible",
+                "github-chart",
                 chart.mobile ? "github-chart-mobile" : "github-chart-desktop",
             ]}
             viewBox={`0 0 ${chart.viewWidth} 107`}
@@ -93,7 +95,7 @@ const legendLevels = opacityLevels.map((opacity) => ({
                 <text
                     x={month.x}
                     y="11"
-                    fill="var(--color-dim)"
+                    fill="var(--dim)"
                     font-family="var(--font-mono)"
                     font-size="11"
                 >
@@ -107,9 +109,9 @@ const legendLevels = opacityLevels.map((opacity) => ({
                         <rect
                             x={weekIndex * 13}
                             y={16 + dayIndex * 13}
-                            width="10"
-                            height="10"
-                            rx="2"
+                            width="11"
+                            height="11"
+                            rx="0"
                             fill={fillColor}
                             fill-opacity={
                                 opacityLevels[levelFor(day.contributionCount)]
@@ -121,15 +123,12 @@ const legendLevels = opacityLevels.map((opacity) => ({
         </svg>
     ))}
 
-    <div
-        class="mt-2 flex items-center justify-end gap-2 font-mono text-[11px] text-dim"
-        aria-hidden="true"
-    >
+    <div class="github-legend" aria-hidden="true">
         <span>Less</span>
-        <span class="flex items-center gap-0.75">
+        <span class="github-legend-cells">
             {legendLevels.map((level) => (
                 <span
-                    class="size-2.5 rounded-xs"
+                    class="github-legend-cell"
                     style={{
                         backgroundColor: level.color,
                         opacity: level.opacity,
@@ -140,19 +139,3 @@ const legendLevels = opacityLevels.map((opacity) => ({
         <span>More</span>
     </div>
 </div>
-
-<style>
-    .github-chart-mobile {
-        display: none;
-    }
-
-    @media (max-width: 767px) {
-        .github-chart-desktop {
-            display: none;
-        }
-
-        .github-chart-mobile {
-            display: block;
-        }
-    }
-</style>

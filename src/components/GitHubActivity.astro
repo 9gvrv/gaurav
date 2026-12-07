@@ -1,39 +1,34 @@
 ---
-import Button from "./Button.astro";
-import GitHubChart from "./GitHubChart.astro";
-import SubLabel from "./SubLabel.astro";
-import { siteConfig } from "../config";
-import { profile } from "../data/profile";
-import { getGithubActivity } from "../lib/github-activity";
+import GitHubChart from './GitHubChart.astro';
+import { profile } from '../data/profile';
+import { getGithubActivity } from '../lib/github-activity';
 
-const calendar = await getGithubActivity(
-    profile.flags.showGithubActivity,
-    import.meta.env.GITHUB_TOKEN,
-);
+const calendar = await getGithubActivity(profile.flags.showGithubActivity);
 ---
 
-{calendar && (
-    <section class="section section-compact" aria-labelledby="github-heading">
-        <SubLabel as="h2" id="github-heading" label="GitHub">
-            <Button
-                slot="action"
-                href={siteConfig.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="h-8"
-            >
-                View profile
-            </Button>
-        </SubLabel>
-        <p class="mb-0 mt-3 font-mono text-[12px] text-muted">
-            {calendar.totalContributions} contributions in the last year
-        </p>
-        <div class="mt-4">
-            <GitHubChart
-                weeks={calendar.weeks}
-                totalContributions={calendar.totalContributions}
-                variant={profile.githubChartStyle}
-            />
-        </div>
-    </section>
-)}
+{
+    calendar && (
+        <section
+            id="github"
+            class="section"
+            tabindex="-1"
+            aria-labelledby="github-heading"
+        >
+            <div class="github-head">
+                <h2 id="github-heading" class="section-title">
+                    GitHub
+                </h2>
+                <p class="github-summary">
+                    {calendar.totalContributions} contributions in the last year
+                </p>
+            </div>
+            <div class="github-chart-wrap">
+                <GitHubChart
+                    weeks={calendar.weeks}
+                    totalContributions={calendar.totalContributions}
+                    variant={profile.githubChartStyle}
+                />
+            </div>
+        </section>
+    )
+}
