@@ -15,7 +15,9 @@ import { profile } from "../data/profile";
 import { siteConfig } from "../config";
 
 const projects = await getProjects();
-const homepageProjects = projects.slice(0, 4);
+const homepageProjects = projects
+    .filter((project) => project.data.featured)
+    .slice(0, 4);
 const latestPosts = profile.flags.showWriting
     ? (await getWritingPosts()).slice(0, 3)
     : [];
@@ -34,13 +36,11 @@ const latestPosts = profile.flags.showWriting
                         <ProjectCard project={project} priority={index === 0} />
                     ))}
                 </div>
-                {projects.length > 4 && (
-                    <div class="projects-more">
-                        <a class="projects-more-link" href="/projects/">
-                            View all projects
-                        </a>
-                    </div>
-                )}
+                <div class="projects-more">
+                    <a class="projects-more-link" href="/projects/">
+                        View all projects
+                    </a>
+                </div>
             </Section>
 
             <GitHubActivity />

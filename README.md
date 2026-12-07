@@ -64,7 +64,14 @@ Put a thumbnail in `src/content/projects/images/` (1200×750 is a good size)
 and reference it relative to the MDX file. Astro converts it to WebP and emits a
 responsive `srcset`.
 
-- The homepage shows the first four projects by `order`; `/projects` shows every project.
+- Every valid Markdown or MDX entry is included in `/projects` automatically.
+  Each project needs `title`, `slug`, `description`, a non-empty `stack`, `year`,
+  and `order` in its frontmatter.
+- The homepage shows up to four projects with `featured: true`, ordered by
+  ascending `order`. `featured` defaults to `false`; set it to `true` to include
+  a project among the homepage cards. Unfeatured projects still appear in the
+  archive.
+- The homepage's “View all projects” link always points to `/projects`.
 - `github` and `live` are optional URLs; omit either when it is unavailable.
   Links containing `example.com` are never rendered and fail
   `pnpm check:content` and the build.

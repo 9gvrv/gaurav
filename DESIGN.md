@@ -175,26 +175,19 @@ The portrait is pixel art, so render it with `image-rendering: pixelated`.
 
 Heading "Projects". 2-column grid, 12px gap, 1 column below 560px.
 
-The homepage shows exactly the first four projects by ascending `order`:
-Uptime Monitor, RAGNest, Plana, and Relay. Uptime Monitor and RAGNest use
-screenshots; Plana and Relay use illustrations. Do not filter by `featured` or
-draft status.
+The homepage displays up to four projects with `featured: true`, ordered by
+ascending `order`. Set `featured` in each project's frontmatter to choose the
+homepage cards; adjust `order` to control their order. Every project entry appears
+in `/projects`, whether or not it is featured. New Markdown or MDX files in the
+project collection are included automatically. Project titles, descriptions,
+stacks, links, and thumbnails come from their content entries, not the page
+component.
 
-Their exact stack order and descriptions are:
-
-- `uptime-monitor`: TypeScript, PostgreSQL, Next.js, Cloudflare — “Track uptime,
-  latency, and failures for your URLs from one dashboard.”
-- `ragnest`: Python, FastAPI, PostgreSQL, pgvector, Gemini — “A multi-tenant RAG
-  application that answers questions grounded in your own documents.”
-- `plana`: TypeScript, Next.js, PostgreSQL — “Plan projects with boards, lists,
-  and drag-and-drop workflows.”
-- `relay`: Python — “A minimal workflow execution engine, like Zapier but small.”
-
-Below the grid, a right-aligned text link "View all projects" points to
-`/projects`. It appears only when the collection has more than the 4 homepage
-projects. Style it at 14px in `--muted`, with a 1px underline at 40% opacity and
-3px offset; hover uses `--text` and a full-opacity underline. Give it 6px vertical
-padding and keep its normal focus ring. No border, background, or arrow.
+Below the grid, a right-aligned text link "View all projects" always points to
+`/projects`, even when the homepage shows four or fewer projects. Style it at
+14px in `--muted`, with a 1px underline at 40% opacity and 3px offset; hover uses
+`--text` and a full-opacity underline. Give it 6px vertical padding and keep its
+normal focus ring. No border, background, or arrow.
 `pnpm check:content` fails with a clear error if there are no project entries, so
 an empty homepage cannot build.
 
