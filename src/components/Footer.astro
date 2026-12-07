@@ -1,6 +1,11 @@
 ---
+import { profile } from "../data/profile";
+
+const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-    <p class="footer-copy">© 2026 Gaurav Raut</p>
+    <p class="footer-copy">
+        © {year} {profile.name}
+    </p>
 </footer>

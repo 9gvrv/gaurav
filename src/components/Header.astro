@@ -28,7 +28,9 @@ const isHome = path === "/" || path === "/index.html";
             const hashIndex = item.href.indexOf("#");
             const sectionId =
                 hashIndex === -1 ? undefined : item.href.slice(hashIndex + 1);
-            const isSoon = item.key === "b" && !profile.flags.showWriting;
+            const isSoon =
+                item.key === profile.shortcuts.blog &&
+                !profile.flags.showWriting;
 
             return (
                 <a
