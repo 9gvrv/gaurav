@@ -10,7 +10,7 @@ year: 2025
 github: "https://github.com/gauravraut/ragnest"
 thumbnail: ./images/ragnest-home.png
 featured: true
-order: 2
+order: 3
 role: Backend and evaluation
 ---
 
@@ -33,7 +33,14 @@ that was retrieved.
 
 ## Architecture
 
-<ArchitectureFlow nodes={["Document parser", "pgvector + keyword index", "Retrieval service", "Citations"]} />
+<ArchitectureFlow
+  nodes={[
+    "Document parser",
+    "pgvector + keyword index",
+    "Retrieval service",
+    "Citations",
+  ]}
+/>
 
 Documents are parsed into chunks with source metadata, embedded into pgvector, and indexed for
 keyword search. A retrieval service merges both result sets and returns passages with citation data.
