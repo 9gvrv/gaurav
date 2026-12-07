@@ -6,9 +6,7 @@ stack:
   - Nix
   - Shell
 year: 2025
-status: Live
-thumbnail: ./images/dotfiles.jpg
-accent: accent
+github: "https://github.com/gauravraut/dotfiles"
 featured: false
 order: 5
 role: Personal tooling
@@ -30,7 +28,7 @@ install. Every new machine turned into an afternoon of small fixes and missing d
 
 ## Architecture
 
-<DiagramSlot label="Dotfiles layout" />
+<ArchitectureFlow nodes={["Nix flake", "home-manager profile", "New machine"]} />
 
 The flake exposes a home-manager profile. Modules are split by concern: shell, editor, terminal, and
 desktop. A single command applies the profile to a new machine.
@@ -39,10 +37,6 @@ desktop. A single command applies the profile to a new machine.
 
 - Nix for package and configuration management
 - Shell for the bootstrap script
-
-## Links
-
-<ProjectLinks repo="https://github.com/gauravraut/dotfiles" />
 
 ## What I'd do differently
 

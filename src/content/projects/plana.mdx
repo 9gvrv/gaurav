@@ -7,11 +7,11 @@ stack:
   - SQLite
   - Tailwind
 year: 2026
-status: In progress
-thumbnail: ./images/plana.jpg
-accent: accent
+github: "https://github.com/gauravraut/plana"
+illustration: board
+thumbnailAlt: "Line diagram of a three-column planning board with one card moving from todo to doing"
 featured: true
-order: 2
+order: 3
 role: Product and engineering
 ---
 
@@ -33,7 +33,7 @@ noise.
 
 ## Architecture
 
-<DiagramSlot label="Plana data model" />
+<ArchitectureFlow nodes={["Astro week view", "Form actions", "SQLite"]} />
 
 The Astro app renders the week view on the server and uses a small set of form actions for edits.
 SQLite holds weeks, items, and a simple ordering field.
@@ -43,10 +43,6 @@ SQLite holds weeks, items, and a simple ordering field.
 - Astro for the page shell and server actions
 - SQLite for local storage
 - Tailwind for the interface
-
-## Links
-
-<ProjectLinks live="https://example.com" repo="https://github.com/gauravraut/plana" />
 
 ## What I'd do differently
 

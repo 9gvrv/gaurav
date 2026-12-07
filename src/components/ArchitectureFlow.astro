@@ -1,0 +1,9 @@
+---
+interface Props {
+    nodes: string[];
+}
+
+const { nodes } = Astro.props;
+---
+
+<p class="architecture-flow">{nodes.join(' → ')}</p>

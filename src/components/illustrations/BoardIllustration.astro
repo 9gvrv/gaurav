@@ -1,0 +1,116 @@
+---
+interface Props {
+    label: string;
+}
+
+const { label } = Astro.props;
+
+const columns = [
+    { x: 56, name: "todo" },
+    { x: 248, name: "doing" },
+    { x: 440, name: "done" },
+];
+
+const cards = [
+    { x: 72, y: 104 },
+    { x: 72, y: 180 },
+    { x: 264, y: 104 },
+    { x: 264, y: 252 },
+    { x: 456, y: 104 },
+    { x: 456, y: 180 },
+];
+---
+
+<svg
+    class="project-illustration"
+    viewBox="0 0 640 400"
+    role="img"
+    aria-label={label}
+    preserveAspectRatio="xMidYMid slice"
+>
+    <rect width="640" height="400" fill="#0d0d0d"></rect>
+
+    <g
+        fill="rgba(255,255,255,0.02)"
+        stroke="rgba(255,255,255,0.14)"
+        stroke-width="1"
+        vector-effect="non-scaling-stroke"
+    >
+        {columns.map((column) => (
+            <rect x={column.x} y="84" width="144" height="264"></rect>
+        ))}
+    </g>
+
+    <g
+        fill="rgba(255,255,255,0.4)"
+        font-family="var(--font-mono)"
+        font-size="10"
+        letter-spacing="0.08em"
+    >
+        {columns.map((column) => (
+            <text x={column.x} y="72">
+                {column.name}
+            </text>
+        ))}
+    </g>
+
+    <g
+        fill="rgba(255,255,255,0.03)"
+        stroke="rgba(255,255,255,0.2)"
+        stroke-width="1"
+        vector-effect="non-scaling-stroke"
+    >
+        {cards.map((card) => (
+            <rect x={card.x} y={card.y} width="112" height="52"></rect>
+        ))}
+    </g>
+
+    <g
+        stroke="rgba(255,255,255,0.24)"
+        stroke-width="1"
+        vector-effect="non-scaling-stroke"
+    >
+        {cards.map((card) => (
+            <g>
+                <line
+                    x1={card.x + 12}
+                    y1={card.y + 17}
+                    x2={card.x + 76}
+                    y2={card.y + 17}
+                />
+                <line
+                    x1={card.x + 12}
+                    y1={card.y + 31}
+                    x2={card.x + 48}
+                    y2={card.y + 31}
+                />
+            </g>
+        ))}
+    </g>
+
+    {/* Card lifted out of todo, shifted toward doing. */}
+    <g
+        fill="rgba(255,255,255,0.03)"
+        stroke="rgba(255,255,255,0.5)"
+        stroke-width="1"
+        vector-effect="non-scaling-stroke"
+    >
+        <rect x="188" y="168" width="112" height="52"></rect>
+        <line
+            x1="200"
+            y1="185"
+            x2="264"
+            y2="185"
+            stroke="rgba(255,255,255,0.45)"
+            vector-effect="non-scaling-stroke"
+        ></line>
+        <line
+            x1="200"
+            y1="199"
+            x2="236"
+            y2="199"
+            stroke="rgba(255,255,255,0.45)"
+            vector-effect="non-scaling-stroke"
+        ></line>
+    </g>
+</svg>

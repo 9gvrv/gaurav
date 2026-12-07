@@ -7,9 +7,9 @@ stack:
   - Node
   - SQLite
 year: 2025
-status: In progress
-thumbnail: ./images/research-agent.jpg
-accent: accent
+github: "https://github.com/gauravraut/research-agent"
+illustration: pipeline
+thumbnailAlt: "Line diagram of a research pipeline from query to cited answer"
 featured: true
 order: 4
 role: Design and build
@@ -34,7 +34,7 @@ citation to every claim.
 
 ## Architecture
 
-<DiagramSlot label="Research Agent pipeline" />
+<ArchitectureFlow nodes={["File queue", "Parser", "Agent notes", "SQLite citations"]} />
 
 A small queue feeds files through a parser, then an agent that writes notes with source references.
 SQLite stores documents, notes, and citations. The brief is a separate rendering step.
@@ -44,10 +44,6 @@ SQLite stores documents, notes, and citations. The brief is a separate rendering
 - TypeScript for the queue and agent
 - Node for the local runtime
 - SQLite for documents and citations
-
-## Links
-
-<ProjectLinks live="https://example.com" repo="https://github.com/gauravraut/research-agent" />
 
 ## What I'd do differently
 

@@ -2,6 +2,12 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const projectUrl = z
+  .url()
+  .refine((url) => !url.toLowerCase().includes('example.com'), {
+    message: 'Project URLs must not use example.com placeholders',
+  });
+
 const projects = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/projects' }),
   schema: ({ image }) =>
@@ -9,13 +15,14 @@ const projects = defineCollection({
       title: z.string(),
       slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
       description: z.string(),
-      stack: z.array(z.string()).min(2).max(3),
+      stack: z.array(z.string()).min(1).max(12),
       year: z.number().int().min(2000).max(2100),
-      status: z.enum(['Live', 'In progress', 'Shipped']),
-      thumbnail: image(),
-      // Only design-system tokens are allowed. The value is used for the tiny
-      // 8px corner squares on the thumbnail frame, nowhere else.
-      accent: z.enum(['accent', 'text', 'muted', 'dim']).default('accent'),
+
+      thumbnail: image().optional(),
+      thumbnailAlt: z.string().min(1).optional(),
+      illustration: z.enum(['board', 'pipeline']).optional(),
+      github: projectUrl.optional(),
+      live: projectUrl.optional(),
       featured: z.boolean().default(false),
       order: z.number().int(),
       role: z.string().optional(),

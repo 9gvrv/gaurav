@@ -7,9 +7,8 @@ stack:
   - Postgres
   - Docker
 year: 2026
-status: Live
-thumbnail: ./images/uptime-monitor.jpg
-accent: accent
+github: "https://github.com/gauravraut/uptime-monitor"
+thumbnail: ./images/uptime-monitor-home.png
 featured: true
 order: 1
 role: Design and build
@@ -33,7 +32,7 @@ too tied to a vendor to be useful for a weekend project.
 
 ## Architecture
 
-<DiagramSlot label="Uptime Monitor architecture" />
+<ArchitectureFlow nodes={["Scheduled worker", "Postgres", "Read API", "Status page"]} />
 
 A scheduled worker writes check results to Postgres. A small read API turns those rows into status
 pages and alert decisions. The UI is server-rendered and reads from the same API.
@@ -43,10 +42,6 @@ pages and alert decisions. The UI is server-rendered and reads from the same API
 - TypeScript for the worker and API
 - Postgres for check history
 - Docker for the local development setup
-
-## Links
-
-<ProjectLinks live="https://example.com" repo="https://github.com/gauravraut/uptime-monitor" />
 
 ## What I'd do differently
 

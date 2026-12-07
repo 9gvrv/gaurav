@@ -6,9 +6,7 @@ stack:
   - Go
   - SQLite
 year: 2024
-status: Shipped
-thumbnail: ./images/shelf.jpg
-accent: accent
+github: "https://github.com/gauravraut/shelf"
 featured: false
 order: 6
 role: Personal project
@@ -29,7 +27,7 @@ easy to leave inconsistent; a full reading service was more than I needed.
 
 ## Architecture
 
-<DiagramSlot label="Shelf command flow" />
+<ArchitectureFlow nodes={["CLI command", "SQLite", "Plain-text export"]} />
 
 A small Go CLI reads commands, writes to SQLite, and renders lists to stdout. Export is a separate
 command that writes a plain-text snapshot.
@@ -38,10 +36,6 @@ command that writes a plain-text snapshot.
 
 - Go for the CLI
 - SQLite for storage
-
-## Links
-
-<ProjectLinks repo="https://github.com/gauravraut/shelf" />
 
 ## What I'd do differently
 

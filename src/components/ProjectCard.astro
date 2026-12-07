@@ -1,48 +1,167 @@
 ---
-import { Image } from 'astro:assets';
-import Frame from './Frame.astro';
-import { accentValue, type ProjectEntry } from '../lib/content';
+import { Image } from "astro:assets";
+import { siGithub } from "simple-icons";
+import type { ProjectEntry } from "../lib/content";
+import { getTechIcon, type ResolvedTech } from "../data/tech";
+import { profile } from "../data/profile";
+import BoardIllustration from "./illustrations/BoardIllustration.astro";
+import PipelineIllustration from "./illustrations/PipelineIllustration.astro";
+import FallbackArt from "./illustrations/FallbackArt.astro";
 
 interface Props {
-  project: ProjectEntry;
-  class?: string;
+    project: ProjectEntry;
+    class?: string;
+    priority?: boolean;
 }
 
-const { project, class: className } = Astro.props;
-const { title, slug, description, stack, status, year, thumbnail, accent } = project.data;
+const { project, class: className, priority = false } = Astro.props;
+const {
+    title,
+    slug,
+    description,
+    stack,
+    year,
+    thumbnail,
+    thumbnailAlt,
+    illustration,
+    github,
+    live,
+} = project.data;
+
+const githubUrl =
+    github && !github.toLowerCase().includes("example.com")
+        ? github
+        : undefined;
+const liveUrl =
+    live && !live.toLowerCase().includes("example.com") ? live : undefined;
+
+const tech = stack
+    .map((name) => getTechIcon(name))
+    .filter((icon): icon is ResolvedTech => icon !== null);
+const shownTech = tech.slice(0, 5);
+const moreTech = tech.length - shownTech.length;
+
+const illustrations = {
+    board: BoardIllustration,
+    pipeline: PipelineIllustration,
+};
+const Illustration = illustration ? illustrations[illustration] : null;
+const illustrationLabel = thumbnailAlt ?? `${title} illustration`;
 ---
-<a
-  href={`/projects/${slug}/`}
-  class:list={[
-    'group flex h-full flex-col rounded-[2px] border border-line bg-surface transition-colors duration-150 hover:border-line-hover',
-    className,
-  ]}
->
-  <div class="p-3">
-    <Frame corners accent={accentValue(accent)}>
-      <Image
-        src={thumbnail}
-        alt=""
-        width={1200}
-        height={750}
-        widths={[400, 800]}
-        sizes="(max-width: 767px) calc(100vw - 64px), 420px"
-        format="webp"
-        loading="lazy"
-        decoding="async"
-      />
-    </Frame>
-  </div>
-  <div class="border-t border-line px-4 py-4">
-    <h3 class="font-serif text-[16px] leading-snug">{title}</h3>
-    <p class="mt-1.5 line-clamp-2 font-mono text-[15px] leading-snug text-muted">
-      {description}
-    </p>
-  </div>
-  <div class="mt-auto flex items-center justify-between gap-4 border-t border-line px-4 py-3">
-    <ul class="flex min-w-0 flex-wrap gap-x-3 gap-y-1 font-mono text-[12px] text-muted">
-      {stack.map((item) => <li class="break-words">{item}</li>)}
-    </ul>
-    <p class="shrink-0 font-mono text-[12px] text-muted">{status} · {year}</p>
-  </div>
-</a>
+
+<article class:list={["project-card", className]}>
+    <div class="project-card-thumb">
+        {thumbnail ? (
+            <Image
+                src={thumbnail}
+                alt={thumbnailAlt ?? ""}
+                width={1200}
+                height={750}
+                widths={[320, 560, 760]}
+                sizes="(max-width: 560px) calc(100vw - 52px), 278px"
+                format="webp"
+                loading={priority ? "eager" : "lazy"}
+                fetchpriority={priority ? "high" : "auto"}
+                decoding="async"
+            />
+        ) : Illustration ? (
+            <Illustration label={illustrationLabel} />
+        ) : (
+            <FallbackArt title={title} />
+        )}
+    </div>
+
+    <div class="project-card-body">
+        <div class="project-card-head">
+            <h3 class="project-card-title">
+                <a href={`/projects/${slug}/`}>{title}</a>
+            </h3>
+
+            <div class="project-card-actions">
+                {githubUrl && (
+                    <a
+                        href={githubUrl}
+                        class="icon-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${title} on GitHub`}
+                        title={`${title} on GitHub`}
+                    >
+                        <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                            focusable="false"
+                        >
+                            <path d={siGithub.path} />
+                        </svg>
+                    </a>
+                )}
+                {liveUrl && (
+                    <a
+                        href={liveUrl}
+                        class="icon-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${title} live preview (opens in a new tab)`}
+                        title={`${title} live preview (opens in a new tab)`}
+                    >
+                        <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                            focusable="false"
+                        >
+                            <path
+                                d="M7 17 17 7M7 7h10v10"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                    </a>
+                )}
+            </div>
+        </div>
+
+        <p class="project-card-desc">{description}</p>
+
+        <div class="project-card-foot">
+            {shownTech.length > 0 && (
+                <ul
+                    class:list={[
+                        "tech-row",
+                        `tech-row-${profile.techIconStyle}`,
+                    ]}
+                    aria-label="Tech stack"
+                >
+                    {shownTech.map((techIcon) => (
+                        <li class="tech-item">
+                            <svg
+                                class="tech-icon"
+                                style={`--tech-color: ${techIcon.color}`}
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                role="img"
+                                aria-label={techIcon.name}
+                            >
+                                <title>{techIcon.name}</title>
+                                <path d={techIcon.path} />
+                            </svg>
+                        </li>
+                    ))}
+                    {moreTech > 0 && <li class="tech-more">+{moreTech}</li>}
+                </ul>
+            )}
+
+            <span class="project-card-year">{year}</span>
+        </div>
+    </div>
+</article>

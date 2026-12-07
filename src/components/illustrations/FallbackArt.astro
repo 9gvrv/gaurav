@@ -1,0 +1,52 @@
+---
+interface Props {
+    title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<svg
+    class="project-illustration"
+    viewBox="0 0 640 400"
+    role="img"
+    aria-label={`${title} illustration`}
+    preserveAspectRatio="xMidYMid slice"
+>
+    <defs>
+        <pattern
+            id="fallback-hatch"
+            width="12"
+            height="12"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(45)"
+        >
+            <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="12"
+                stroke="rgba(255,255,255,0.16)"
+                stroke-width="1"></line>
+        </pattern>
+    </defs>
+
+    <rect width="640" height="400" fill="#0d0d0d"></rect>
+    <rect
+        x="40"
+        y="132"
+        width="560"
+        height="136"
+        fill="url(#fallback-hatch)"
+        stroke="rgba(255,255,255,0.14)"
+        stroke-width="1"
+        vector-effect="non-scaling-stroke"></rect>
+
+    <text
+        x="40"
+        y="316"
+        fill="rgba(255,255,255,0.4)"
+        font-family="var(--font-mono)"
+        font-size="12"
+        letter-spacing="0.08em">{title}</text>
+</svg>

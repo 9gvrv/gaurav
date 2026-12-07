@@ -7,11 +7,10 @@ stack:
   - FastAPI
   - pgvector
 year: 2025
-status: Shipped
-thumbnail: ./images/ragnest.jpg
-accent: accent
+github: "https://github.com/gauravraut/ragnest"
+thumbnail: ./images/ragnest-home.png
 featured: true
-order: 3
+order: 2
 role: Backend and evaluation
 ---
 
@@ -34,20 +33,18 @@ that was retrieved.
 
 ## Architecture
 
-<DiagramSlot label="RAGNest retrieval pipeline" />
+<ArchitectureFlow nodes={["Document parser", "pgvector + keyword index", "Retrieval service", "Citations"]} />
 
 Documents are parsed into chunks with source metadata, embedded into pgvector, and indexed for
 keyword search. A retrieval service merges both result sets and returns passages with citation data.
+
+![RAGNest chat interface](/ragnest-chat2.png)
 
 ## Stack
 
 - Python for ingestion and evaluation
 - FastAPI for the retrieval service
 - pgvector for embeddings
-
-## Links
-
-<ProjectLinks live="https://example.com" repo="https://github.com/gauravraut/ragnest" />
 
 ## What I'd do differently
 
