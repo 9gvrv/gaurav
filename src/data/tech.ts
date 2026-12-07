@@ -24,30 +24,37 @@ export interface ResolvedTech {
   /** Brand color, or `var(--text)` when the brand color fails 3:1 on --surface. */
   color: string;
   slug: string | null;
+  optical?: number;
 }
 
 interface CustomIcon {
   name: string;
   path: string;
   color?: string;
+  optical?: number;
 }
 
-const icons: Record<string, SimpleIcon> = {
-  astro: siAstro,
-  cloudflare: siCloudflare,
-  docker: siDocker,
-  fastapi: siFastapi,
-  googlegemini: siGooglegemini,
-  gnubash: siGnubash,
-  go: siGo,
-  nextdotjs: siNextdotjs,
-  nixos: siNixos,
-  nodedotjs: siNodedotjs,
-  postgresql: siPostgresql,
-  python: siPython,
-  sqlite: siSqlite,
-  tailwindcss: siTailwindcss,
-  typescript: siTypescript,
+type IconEntry = {
+  icon: SimpleIcon;
+  optical?: number;
+};
+
+const icons: Record<string, IconEntry> = {
+  astro: { icon: siAstro },
+  cloudflare: { icon: siCloudflare },
+  docker: { icon: siDocker },
+  fastapi: { icon: siFastapi },
+  googlegemini: { icon: siGooglegemini },
+  gnubash: { icon: siGnubash },
+  go: { icon: siGo },
+  nextdotjs: { icon: siNextdotjs, optical: 0.9 },
+  nixos: { icon: siNixos },
+  nodedotjs: { icon: siNodedotjs },
+  postgresql: { icon: siPostgresql },
+  python: { icon: siPython },
+  sqlite: { icon: siSqlite },
+  tailwindcss: { icon: siTailwindcss },
+  typescript: { icon: siTypescript, optical: 0.9 },
 };
 
 // Normalized name -> Simple Icons slug.
@@ -130,23 +137,25 @@ export function getTechIcon(name: string): ResolvedTech | null {
       path: custom.path,
       color: custom.color ?? 'var(--text)',
       slug: null,
+      optical: custom.optical,
     };
     cache.set(key, resolved);
     return resolved;
   }
 
   const slug = slugs[key];
-  const icon = slug ? icons[slug] : undefined;
-  if (!icon) {
+  const entry = slug ? icons[slug] : undefined;
+  if (!entry) {
     cache.set(key, null);
     return null;
   }
 
   const resolved: ResolvedTech = {
-    name: icon.title,
-    path: icon.path,
-    color: brandColorOnSurface(icon.hex),
+    name: entry.icon.title,
+    path: entry.icon.path,
+    color: brandColorOnSurface(entry.icon.hex),
     slug,
+    optical: entry.optical,
   };
   cache.set(key, resolved);
   return resolved;
