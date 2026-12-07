@@ -17,8 +17,8 @@ pnpm check:content
 
 ## Adding a project
 
-Projects are MDX entries in `src/content/projects/`. Copy an existing file or
-start a new one:
+Projects are Markdown or MDX entries in `src/content/projects/`. Copy an existing
+file or start a new one:
 
 ```mdx
 ---
@@ -152,7 +152,7 @@ committed JSON serving as fallback.
 
 - `src/data/profile.ts`: email, resume, portrait, social URLs, and GitHub handle.
 - `src/content/projects/images/*.jpg`: replace with real screenshots.
-- `src/content/projects/*.mdx`: project write-ups and links.
+- `src/content/projects/*.{md,mdx}`: project write-ups and links.
 - `src/content/writing/*.mdx`: sample posts.
 - `public/resume.pdf`: replace with the real resume.
 - `astro.config.mjs`: production `site` URL.

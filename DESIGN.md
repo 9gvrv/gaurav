@@ -34,9 +34,10 @@ color transitions and smooth anchor scrolling.
 | Token             | Value                    | Use                                |
 | ----------------- | ------------------------ | ---------------------------------- |
 | `--bg`            | `#0a0a0a`                | Page, sticky header                |
-| `--surface`       | `#111111`                | Project cards                      |
-| `--surface-hover` | `#151515`                | Project card hover                 |
+| `--surface`       | `#111111`                | Project card hover                 |
+| `--surface-hover` | `#151515`                | Button hover backgrounds           |
 | `--line`          | `rgba(255,255,255,0.08)` | Borders, rules                     |
+| `--line-card`     | `rgba(255,255,255,0.10)` | Project card borders at rest       |
 | `--line-hover`    | `rgba(255,255,255,0.16)` | Border hover                       |
 | `--text`          | `#ededed`                | Primary text                       |
 | `--muted`         | `#a1a1a1`                | Secondary text                     |
@@ -171,9 +172,19 @@ The portrait is pixel art, so render it with `image-rendering: pixelated`.
 Heading "Projects". 2-column grid, 12px gap, 1 column below 560px.
 
 The homepage shows exactly the first four projects by ascending `order`:
-Uptime Monitor, Plana, RAGNest, and Research Agent. Uptime Monitor and RAGNest
-use screenshots; Plana and Research Agent use their illustrations. Do not filter
-by `featured` or draft status.
+Uptime Monitor, RAGNest, Plana, and Relay. Uptime Monitor and RAGNest use
+screenshots; Plana and Relay use illustrations. Do not filter by `featured` or
+draft status.
+
+Their exact stack order and descriptions are:
+
+- `uptime-monitor`: TypeScript, PostgreSQL, Next.js, Cloudflare — “Track uptime,
+  latency, and failures for your URLs from one dashboard.”
+- `ragnest`: Python, FastAPI, PostgreSQL, pgvector, Gemini — “A multi-tenant RAG
+  application that answers questions grounded in your own documents.”
+- `plana`: TypeScript, Next.js, PostgreSQL — “Plan projects with boards, lists,
+  and drag-and-drop workflows.”
+- `relay`: Python — “A minimal workflow execution engine, like Zapier but small.”
 
 Below the grid, a centered bordered "Show all projects" button linking to
 `/projects` (36px tall, square, 14px text), rendered only when the collection
@@ -182,16 +193,17 @@ error if there are no project entries, so an empty homepage cannot build.
 
 ### ProjectCard
 
-- `<article>` with a 1px `--line` border, `--surface` background, no radius,
-  and 6px padding
-- Hover and focus-within: `--line-hover` border and `--surface-hover`
-  background over 150ms. No movement.
+- `<article>` with a 1px `--line-card` border, transparent (`--bg`) background,
+  no radius, and 6px padding
+- Hover and focus-within: `--line-hover` border and `--surface` background over
+  150ms. No movement.
 - Thumbnail frame: 16/10 aspect ratio, no radius, overflow hidden, 1px inner
   border `rgba(255,255,255,0.06)`, `object-fit: cover`, `object-position: top`
 - Thumbnail source order: `thumbnail` if present, else the `illustration`
   component, else the generic hatched fallback
 - Text area: padding `10px 8px 8px`, target height 115–120px
-  - Row 1: title at 15px / weight 500 on the left; GitHub and Live icon links
+  - Row 1: `cardTitle` (falling back to `title`) at 15px / weight 500 on the left;
+    GitHub and Live icon links
     on the right
   - Row 2: description at 14px / 1.5 in `--muted`, clamped to 2 lines, 4px
     below row 1
@@ -217,10 +229,13 @@ error if there are no project entries, so an empty homepage cannot build.
 `src/data/tech.ts` is a build-time registry, no client JS:
 
 - Normalizes names case-insensitively, with aliases (`Postgres` /
-  `PostgreSQL`, `Next.js` / `nextjs`)
+  `PostgreSQL`, `Next.js` / `Nextjs`, `Gemini models` / `Gemini`)
 - Maps names to a Simple Icons slug, with an optional `custom` inline SVG path
-  for anything Simple Icons lacks
-- Cards show the first 5 entries of `stack` that resolve, then `+N` at 11px
+  for anything Simple Icons lacks. Required icons include TypeScript,
+  PostgreSQL, Next.js, Cloudflare, Python, FastAPI, and Google Gemini.
+- `pgvector` uses a custom 16px vector-arrow glyph with a few dots, `currentColor`,
+  no brand color, and the accessible name `pgvector`.
+- Cards show the first 6 entries of `stack` that resolve, then `+N` at 11px
   mono `--dim` when more resolve
 - Unresolved names are skipped on cards; the build prints a warning listing
   them so a custom icon can be added
@@ -253,9 +268,9 @@ background `#0d0d0d`:
 rectangles built from short bars. One card lifts out of todo toward doing,
 offset slightly with a brighter outline.
 
-`pipeline` (Research Agent): square nodes joined by 1px lines with small
-arrowheads: query → search → scrape → synthesize → answer, with a small stack
-of source rectangles beneath, linked to the answer by `[1] [2]` citation marks.
+`pipeline` (Relay): square nodes joined by 1px lines with small arrowheads:
+trigger → fetch → transform → action → done. Beneath the final node, a small
+three-row run log (`ok`, `ok`, `retry`) connects to `done`.
 
 No "PLACEHOLDER" or "TODO · SCREENSHOT" labels anywhere. `thumbnailAlt`
 describes the illustration. The build prints a warning naming projects still
@@ -377,7 +392,7 @@ src/
   components/illustrations/BoardIllustration.astro
   components/illustrations/PipelineIllustration.astro
   components/illustrations/FallbackArt.astro
-  content/projects/*.mdx
+  content/projects/*.{md,mdx}
   content/writing/*.mdx
   pages/index.astro
   pages/projects/index.astro
