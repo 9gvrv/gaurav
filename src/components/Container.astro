@@ -1,15 +1,11 @@
 ---
 interface Props {
-  class?: string;
+    class?: string;
 }
 
 const { class: className } = Astro.props;
 ---
-<div
-  class:list={[
-    'relative mx-auto w-full max-w-[var(--container)] border-x border-dashed border-line bg-surface px-[var(--container-pad)]',
-    className,
-  ]}
->
-  <slot />
+
+<div class:list={["page-container", className]}>
+    <slot />
 </div>

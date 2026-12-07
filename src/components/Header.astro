@@ -1,39 +1,183 @@
 ---
-import { siteConfig } from '../config';
 import { profile } from '../data/profile';
 
 const path = Astro.url.pathname;
-const writingEnabled = siteConfig.writing.enabled;
+const isHome = path === '/' || path === '/index.html';
 ---
-<header
-  class="header-bar flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4"
->
-  <a
-    href="/"
-    class="font-mono text-[13px] leading-none tracking-[0.04em]"
-    aria-label={`${profile.handle} — ${siteConfig.name}, home`}
-  >
-    {profile.handle}
-  </a>
-  <nav aria-label="Primary" class="flex items-center gap-5 font-sans text-[13px] text-muted">
-    <a
-      href="/projects/"
-      class="link"
-      aria-current={path.startsWith('/projects') ? 'page' : undefined}
-    >
-      Projects
-    </a>
-    {
-      writingEnabled && (
-        <a
-          href="/writing/"
-          class="link"
-          aria-current={path.startsWith('/writing') ? 'page' : undefined}
-        >
-          Writing
-        </a>
-      )
-    }
-    <a href="/#contact" class="link">Contact</a>
-  </nav>
+
+<div class="header-sentinel" data-header-sentinel aria-hidden="true"></div>
+<header class="site-header" data-site-header>
+    <nav class="site-nav" aria-label="Primary">
+        {
+            profile.nav.map((item) => {
+                const rest = item.label.slice(item.key.length);
+                const hashIndex = item.href.indexOf('#');
+                const sectionId =
+                    hashIndex === -1 ? undefined : item.href.slice(hashIndex + 1);
+                const isSoon = item.key === 'b' && !profile.flags.showWriting;
+
+                return (
+                    <a
+                        href={item.href}
+                        class:list={['nav-link', isSoon && 'is-soon']}
+                        data-nav-key={item.key}
+                        data-section={sectionId}
+                        aria-keyshortcuts={item.key}
+                        aria-label={item.label}
+                        aria-current={
+                            isHome && sectionId === 'whoami' ? 'location' : undefined
+                        }
+                        title={isSoon ? 'Coming soon' : undefined}
+                        target={item.external ? '_blank' : undefined}
+                        rel={item.external ? 'noopener noreferrer' : undefined}
+                    >
+                        <span class="nav-bracket" aria-hidden="true">[</span><span class="nav-key">{item.key}</span><span class="nav-bracket" aria-hidden="true">]</span><span class="nav-rest">{rest}</span>
+                    </a>
+                );
+            })
+        }
+    </nav>
 </header>
+
+<script is:inline>
+    (() => {
+        const header = document.querySelector('[data-site-header]');
+        const sentinel = document.querySelector('[data-header-sentinel]');
+
+        if (header && sentinel && 'IntersectionObserver' in window) {
+            new IntersectionObserver(([entry]) => {
+                header.classList.toggle('is-scrolled', !entry.isIntersecting);
+            }, { threshold: 0 }).observe(sentinel);
+        }
+
+        const init = () => {
+            const navLinks = Array.from(document.querySelectorAll('[data-nav-key]'));
+            if (navLinks.length === 0) return;
+
+            const path = window.location.pathname.replace(/index\.html$/, '');
+            const isHome = path === '/';
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const scrollBehavior = () => (reduceMotion.matches ? 'auto' : 'smooth');
+
+            if (isHome && 'IntersectionObserver' in window) {
+                const sectionLinks = new Map();
+                for (const link of navLinks) {
+                    const id = link.dataset.section;
+                    if (id) sectionLinks.set(id, link);
+                }
+
+                const sections = Array.from(sectionLinks.keys())
+                    .map((id) => document.getElementById(id))
+                    .filter(Boolean);
+
+                const setCurrent = (id) => {
+                    for (const [key, link] of sectionLinks) {
+                        if (key === id) {
+                            link.setAttribute('aria-current', 'location');
+                        } else {
+                            link.removeAttribute('aria-current');
+                        }
+                    }
+                };
+
+                let atTop = true;
+
+                const pickAtReadingLine = () => {
+                    const y = window.innerHeight * 0.425;
+                    for (const section of sections) {
+                        const rect = section.getBoundingClientRect();
+                        if (rect.top <= y && rect.bottom > y) return section.id;
+                    }
+                    return null;
+                };
+
+                if (sections.length > 0) {
+                    const sectionObserver = new IntersectionObserver(
+                        (entries) => {
+                            for (const entry of entries) {
+                                if (entry.isIntersecting && !atTop) {
+                                    setCurrent(entry.target.id);
+                                }
+                            }
+                        },
+                        { rootMargin: '-40% 0px -55% 0px' },
+                    );
+
+                    sections.forEach((section) => sectionObserver.observe(section));
+
+                    if (sentinel) {
+                        new IntersectionObserver(([entry]) => {
+                            atTop = entry.isIntersecting;
+                            if (atTop) {
+                                setCurrent('whoami');
+                            } else {
+                                const id = pickAtReadingLine();
+                                if (id) setCurrent(id);
+                            }
+                        }, { threshold: 0 }).observe(sentinel);
+                    }
+                }
+            }
+
+            const isTyping = (target) => {
+                if (!(target instanceof Element)) return false;
+                if (target.closest('input, textarea, select, [role="textbox"]')) {
+                    return true;
+                }
+                const editable = target.closest('[contenteditable]');
+                return Boolean(
+                    editable &&
+                        editable.getAttribute('contenteditable') !== 'false',
+                );
+            };
+
+            document.addEventListener('keydown', (event) => {
+                if (event.ctrlKey || event.metaKey || event.altKey) return;
+                if (event.repeat || event.isComposing) return;
+                if (isTyping(event.target)) return;
+
+                const key = event.key.toLowerCase();
+                const link = navLinks.find((item) => item.dataset.navKey === key);
+                if (!link) return;
+
+                const href = link.getAttribute('href');
+                if (!href) return;
+
+                const hashIndex = href.indexOf('#');
+
+                if (hashIndex === -1) {
+                    link.click();
+                    return;
+                }
+
+                if (!isHome) {
+                    window.location.assign(href);
+                    return;
+                }
+
+                event.preventDefault();
+                const id = href.slice(hashIndex + 1);
+                const section = document.getElementById(id);
+                window.history.replaceState(null, '', href);
+                if (!section) return;
+
+                if (id === 'whoami') {
+                    window.scrollTo({ top: 0, behavior: scrollBehavior() });
+                } else {
+                    section.scrollIntoView({
+                        behavior: scrollBehavior(),
+                        block: 'start',
+                    });
+                }
+
+                section.focus({ preventScroll: true });
+            });
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+</script>

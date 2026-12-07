@@ -1,43 +1,33 @@
 ---
 interface Props {
-  href?: string;
-  font?: 'mono' | 'sans';
-  type?: 'button' | 'submit' | 'reset';
-  variant?: 'default' | 'primary';
-  target?: string;
-  rel?: string;
-  download?: boolean;
-  class?: string;
+    href?: string;
+    type?: 'button' | 'submit' | 'reset';
+    target?: string;
+    rel?: string;
+    download?: boolean;
+    class?: string;
 }
 
 const {
-  href,
-  font = 'mono',
-  type = 'button',
-  variant = 'default',
-  target,
-  rel,
-  download,
-  class: className,
+    href,
+    type = 'button',
+    target,
+    rel,
+    download,
+    class: className,
 } = Astro.props;
 
-const classes = [
-  'btn',
-  font === 'sans' ? 'font-sans' : 'font-mono',
-  variant === 'primary' && 'btn-primary',
-  className,
-]
-  .filter(Boolean)
-  .join(' ');
+const classes = ['btn', className].filter(Boolean).join(' ');
 ---
+
 {
-  href ? (
-    <a href={href} class={classes} target={target} rel={rel} download={download}>
-      <slot />
-    </a>
-  ) : (
-    <button type={type} class={classes}>
-      <slot />
-    </button>
-  )
+    href ? (
+        <a href={href} class={classes} target={target} rel={rel} download={download}>
+            <slot />
+        </a>
+    ) : (
+        <button type={type} class={classes}>
+            <slot />
+        </button>
+    )
 }

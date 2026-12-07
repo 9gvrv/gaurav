@@ -1,24 +1,13 @@
 ---
 interface Props {
-  id?: string;
-  title?: string;
-  description?: string;
-  compact?: boolean;
-  class?: string;
+    id?: string;
+    class?: string;
+    tabindex?: number | string;
 }
 
-const { id, title, description, compact = false, class: className } = Astro.props;
+const { id, class: className, tabindex = -1 } = Astro.props;
 ---
-<section id={id} class:list={['section', compact && 'section-compact', className]}>
-  {
-    title && (
-      <header class="mb-8 border-b border-line pb-4">
-        <h2 class="font-serif text-[28px] leading-tight tracking-tight">{title}</h2>
-        {description && (
-          <p class="mt-2 font-mono text-[13px] leading-relaxed text-muted">{description}</p>
-        )}
-      </header>
-    )
-  }
-  <slot />
+
+<section id={id} tabindex={tabindex} class:list={["section", className]}>
+    <slot />
 </section>
