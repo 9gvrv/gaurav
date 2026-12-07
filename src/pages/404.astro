@@ -7,25 +7,29 @@ import { siteConfig } from '../config';
 ---
 
 <BaseLayout
-    title={`Page not found — ${siteConfig.name}`}
-    description="This page could not be found."
+  title={`Page not found — ${siteConfig.name}`}
+  description="This page could not be found."
 >
-    <Container>
-        <Header />
-        <main id="main" tabindex="-1">
-            <section class="section not-found">
-                <p class="not-found-code">404</p>
-                <h1 class="not-found-title">This page isn't here.</h1>
-                <p class="not-found-copy">
-                    The link may be out of date, or the page may have moved. Try the homepage or
-                    the project archive.
-                </p>
-                <div class="not-found-links">
-                    <a href="/" class="text-link">Go home</a>
-                    <a href="/projects/" class="text-link">Browse projects</a>
-                </div>
-            </section>
-        </main>
-        <Footer />
-    </Container>
+  <Container>
+    <Header />
+    <main id="main" tabindex="-1">
+      <section class="section not-found">
+        <p class="not-found-code">404</p>
+        <h1 class="not-found-title">This page isn't here.</h1>
+        <p class="not-found-copy">
+          The link may be out of date, or the page may have moved. Try the homepage or the project
+          archive.
+        </p>
+        <div class="not-found-links">
+          <a href="/" class="text-link">
+            Go home
+          </a>
+          <a href="/projects/" class="text-link">
+            Browse projects
+          </a>
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </Container>
 </BaseLayout>

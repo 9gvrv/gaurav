@@ -103,9 +103,7 @@ function luminance(hex: string): number {
     .replace('#', '')
     .match(/.{2}/g)!
     .map((pair) => Number.parseInt(pair, 16) / 255)
-    .map((value) =>
-      value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4,
-    );
+    .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
 
   return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
 }
@@ -113,8 +111,7 @@ function luminance(hex: string): number {
 function brandColorOnSurface(hex: string): string {
   const brand = luminance(hex);
   const surface = luminance(SURFACE_HEX);
-  const ratio =
-    (Math.max(brand, surface) + 0.05) / (Math.min(brand, surface) + 0.05);
+  const ratio = (Math.max(brand, surface) + 0.05) / (Math.min(brand, surface) + 0.05);
 
   return ratio >= 3 ? `#${hex.replace('#', '')}` : 'var(--text)';
 }

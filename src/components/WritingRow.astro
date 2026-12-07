@@ -2,21 +2,21 @@
 import { formatDate, type WritingEntry } from '../lib/content';
 
 interface Props {
-    post: WritingEntry;
-    compact?: boolean;
+  post: WritingEntry;
+  compact?: boolean;
 }
 
 const { post, compact = false } = Astro.props;
 ---
 
 <li>
-    <a href={`/writing/${post.id}/`} class="archive-row">
-        <span class="archive-main">
-            <span class="archive-title">{post.data.title}</span>
-            {!compact && <span class="archive-desc">{post.data.description}</span>}
-        </span>
-        <span class="archive-year">
-            {formatDate(post.data.date)} · {post.data.readTime} min
-        </span>
-    </a>
+  <a href={`/writing/${post.id}/`} class="archive-row">
+    <span class="archive-main">
+      <span class="archive-title">{post.data.title}</span>
+      {!compact && <span class="archive-desc">{post.data.description}</span>}
+    </span>
+    <span class="archive-year">
+      {formatDate(post.data.date)} · {post.data.readTime} min
+    </span>
+  </a>
 </li>

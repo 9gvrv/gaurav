@@ -1,116 +1,111 @@
 ---
-import { profile } from "../data/profile";
-import Icon from "./Icon.astro";
+import { profile } from '../data/profile';
+import Icon from './Icon.astro';
 
 const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(profile.contact.subject)}`;
 ---
 
-<section
-    id="contact"
-    class="section"
-    tabindex="-1"
-    aria-labelledby="contact-heading"
->
-    <h2 id="contact-heading" class="section-title">
-        Contact
-    </h2>
-    <p class="contact-lede">{profile.contact.lede}</p>
-    <p class="contact-copy">{profile.contact.copy}</p>
-    <div class="contact-actions">
-        <a class="btn contact-button" href={mailto}>
-            Email me
-        </a>
-        <div class="contact-email">
-            <span class="contact-email-address">{profile.email}</span>
-            <button
-                type="button"
-                class="copy-button"
-                data-copy-button
-                data-email={profile.email}
-                aria-label="Copy email address"
-                title="Copy email address"
-            >
-                <Icon
-                    dataCopyIcon
-                    path="M8 8h13v13H8zM16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
-                    size={14}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.5}
-                    strokeLinecap="round"
-                />
-                <Icon
-                    dataCheckIcon
-                    class="hidden"
-                    path="m5 12 4.5 4.5L19 7"
-                    size={14}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.5}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                />
-            </button>
-        </div>
+<section id="contact" class="section" tabindex="-1" aria-labelledby="contact-heading">
+  <h2 id="contact-heading" class="section-title">
+    Contact
+  </h2>
+  <p class="contact-lede">{profile.contact.lede}</p>
+  <p class="contact-copy">{profile.contact.copy}</p>
+  <div class="contact-actions">
+    <a class="btn contact-button" href={mailto}>
+      Email me
+    </a>
+    <div class="contact-email">
+      <span class="contact-email-address">{profile.email}</span>
+      <button
+        type="button"
+        class="copy-button"
+        data-copy-button
+        data-email={profile.email}
+        aria-label="Copy email address"
+        title="Copy email address"
+      >
+        <Icon
+          dataCopyIcon
+          path="M8 8h13v13H8zM16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+          size={14}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.5}
+          strokeLinecap="round"
+        />
+        <Icon
+          dataCheckIcon
+          class="hidden"
+          path="m5 12 4.5 4.5L19 7"
+          size={14}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </button>
     </div>
-    <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+  </div>
+  <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
 </section>
 
 <script is:inline>
-    (() => {
-        const button = document.querySelector("[data-copy-button]");
-        if (!button) return;
+  (() => {
+    const button = document.querySelector('[data-copy-button]');
+    if (!button) return;
 
-        const copyIcon = button.querySelector("[data-copy-icon]");
-        const checkIcon = button.querySelector("[data-check-icon]");
-        const status = document.querySelector("[data-copy-status]");
-        let resetTimer;
+    const copyIcon = button.querySelector('[data-copy-icon]');
+    const checkIcon = button.querySelector('[data-check-icon]');
+    const status = document.querySelector('[data-copy-status]');
+    let resetTimer;
 
-        const announceCopied = () => {
-            if (copyIcon) copyIcon.classList.add("hidden");
-            if (checkIcon) checkIcon.classList.remove("hidden");
-            if (status) status.textContent = "Copied";
+    const announceCopied = () => {
+      if (copyIcon) copyIcon.classList.add('hidden');
+      if (checkIcon) checkIcon.classList.remove('hidden');
+      if (status) status.textContent = 'Copied';
 
-            window.clearTimeout(resetTimer);
-            resetTimer = window.setTimeout(() => {
-                if (copyIcon) copyIcon.classList.remove("hidden");
-                if (checkIcon) checkIcon.classList.add("hidden");
-                if (status) status.textContent = "";
-            }, 1500);
-        };
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        if (copyIcon) copyIcon.classList.remove('hidden');
+        if (checkIcon) checkIcon.classList.add('hidden');
+        if (status) status.textContent = '';
+      }, 1500);
+    };
 
-        const fallbackCopy = (text) => {
-            const input = document.createElement("textarea");
-            input.value = text;
-            input.setAttribute("readonly", "");
-            input.style.position = "fixed";
-            input.style.opacity = "0";
-            document.body.appendChild(input);
-            input.select();
+    const fallbackCopy = (text) => {
+      const input = document.createElement('textarea');
+      input.value = text;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.select();
 
-            try {
-                document.execCommand("copy");
-                announceCopied();
-            } catch {
-                if (status) status.textContent = "Copy failed";
-            }
+      try {
+        document.execCommand('copy');
+        announceCopied();
+      } catch {
+        if (status) status.textContent = 'Copy failed';
+      }
 
-            input.remove();
-        };
+      input.remove();
+    };
 
-        button.addEventListener("click", async () => {
-            const email = button.getAttribute("data-email") || "";
+    button.addEventListener('click', async () => {
+      const email = button.getAttribute('data-email') || '';
 
-            try {
-                if (navigator.clipboard && window.isSecureContext) {
-                    await navigator.clipboard.writeText(email);
-                    announceCopied();
-                } else {
-                    fallbackCopy(email);
-                }
-            } catch {
-                fallbackCopy(email);
-            }
-        });
-    })();
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+          announceCopied();
+        } else {
+          fallbackCopy(email);
+        }
+      } catch {
+        fallbackCopy(email);
+      }
+    });
+  })();
 </script>

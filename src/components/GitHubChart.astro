@@ -1,141 +1,125 @@
 ---
-import type { GitHubWeek } from "../lib/github-activity";
+import type { GitHubWeek } from '../lib/github-activity';
 
 interface Props {
-    weeks: GitHubWeek[];
-    totalContributions: number;
-    variant?: "mono" | "green";
+  weeks: GitHubWeek[];
+  totalContributions: number;
+  variant?: 'mono' | 'green';
 }
 
-const { weeks, totalContributions, variant = "mono" } = Astro.props;
+const { weeks, totalContributions, variant = 'mono' } = Astro.props;
 const opacityLevels = [0.04, 0.14, 0.28, 0.48, 0.8];
 const maxCount = Math.max(
-    1,
-    ...weeks.flatMap((week) =>
-        week.contributionDays.map((day) => day.contributionCount),
-    ),
+  1,
+  ...weeks.flatMap((week) => week.contributionDays.map((day) => day.contributionCount)),
 );
 
 function levelFor(count: number): number {
-    if (count === 0) return 0;
-    const ratio = count / maxCount;
-    if (ratio <= 0.25) return 1;
-    if (ratio <= 0.5) return 2;
-    if (ratio <= 0.75) return 3;
-    return 4;
+  if (count === 0) return 0;
+  const ratio = count / maxCount;
+  if (ratio <= 0.25) return 1;
+  if (ratio <= 0.5) return 2;
+  if (ratio <= 0.75) return 3;
+  return 4;
 }
 
 function formatDay(date: string): string {
-    return new Intl.DateTimeFormat("en", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-        timeZone: "UTC",
-    }).format(new Date(`${date}T00:00:00Z`));
+  return new Intl.DateTimeFormat('en', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${date}T00:00:00Z`));
 }
 
 function chartFor(chartWeeks: GitHubWeek[], mobile: boolean) {
-    const viewWidth = Math.max(1, chartWeeks.length * 13 - 2);
-    let previousMonth = "";
-    const months = chartWeeks.flatMap((week, index) => {
-        const firstDate = week.contributionDays[0]?.date;
-        if (!firstDate) return [];
+  const viewWidth = Math.max(1, chartWeeks.length * 13 - 2);
+  let previousMonth = '';
+  const months = chartWeeks.flatMap((week, index) => {
+    const firstDate = week.contributionDays[0]?.date;
+    if (!firstDate) return [];
 
-        const month = new Intl.DateTimeFormat("en", {
-            month: "short",
-            timeZone: "UTC",
-        }).format(new Date(`${firstDate}T00:00:00Z`));
+    const month = new Intl.DateTimeFormat('en', {
+      month: 'short',
+      timeZone: 'UTC',
+    }).format(new Date(`${firstDate}T00:00:00Z`));
 
-        if (month === previousMonth) return [];
-        previousMonth = month;
-        const x = index * 13;
-        if (x > viewWidth - 20) return [];
-        return [{ label: month, x }];
-    });
+    if (month === previousMonth) return [];
+    previousMonth = month;
+    const x = index * 13;
+    if (x > viewWidth - 20) return [];
+    return [{ label: month, x }];
+  });
 
-    return {
-        weeks: chartWeeks,
-        months,
-        mobile,
-        viewWidth,
-    };
+  return {
+    weeks: chartWeeks,
+    months,
+    mobile,
+    viewWidth,
+  };
 }
 
 const desktopWeeks = weeks.slice(-53);
 const paddedWeeks = [
-    ...Array.from({ length: Math.max(0, 53 - desktopWeeks.length) }, () => ({
-        contributionDays: [],
-    })),
-    ...desktopWeeks,
+  ...Array.from({ length: Math.max(0, 53 - desktopWeeks.length) }, () => ({
+    contributionDays: [],
+  })),
+  ...desktopWeeks,
 ];
-const charts = [
-    chartFor(paddedWeeks, false),
-    chartFor(paddedWeeks.slice(-26), true),
-];
-const fillColor = variant === "green" ? "var(--green)" : "var(--text)";
+const charts = [chartFor(paddedWeeks, false), chartFor(paddedWeeks.slice(-26), true)];
+const fillColor = variant === 'green' ? 'var(--green)' : 'var(--text)';
 const legendLevels = opacityLevels.map((opacity) => ({
-    opacity,
-    color: fillColor,
+  opacity,
+  color: fillColor,
 }));
 ---
 
 <div class="w-full">
-    {charts.map((chart) => (
-        <svg
-            class:list={[
-                "github-chart",
-                chart.mobile ? "github-chart-mobile" : "github-chart-desktop",
-            ]}
-            viewBox={`0 0 ${chart.viewWidth} 107`}
-            role="img"
-            aria-label={`Contribution calendar: ${totalContributions} contributions in the last year`}
-            focusable="false"
-        >
-            {chart.months.map((month) => (
-                <text
-                    x={month.x}
-                    y="11"
-                    fill="var(--dim)"
-                    font-family="var(--font-mono)"
-                    font-size="11"
-                >
-                    {month.label}
-                </text>
-            ))}
-            {chart.weeks.map((week, weekIndex) =>
-                week.contributionDays.map((day, dayIndex) => (
-                    <g>
-                        <title>{`${day.contributionCount} contribution${day.contributionCount === 1 ? '' : 's'} on ${formatDay(day.date)}`}</title>
-                        <rect
-                            x={weekIndex * 13}
-                            y={16 + dayIndex * 13}
-                            width="11"
-                            height="11"
-                            rx="0"
-                            fill={fillColor}
-                            fill-opacity={
-                                opacityLevels[levelFor(day.contributionCount)]
-                            }
-                        />
-                    </g>
-                )),
-            )}
-        </svg>
-    ))}
+  {charts.map((chart) => (
+    <svg
+      class:list={['github-chart', chart.mobile ? 'github-chart-mobile' : 'github-chart-desktop']}
+      viewBox={`0 0 ${chart.viewWidth} 107`}
+      role="img"
+      aria-label={`Contribution calendar: ${totalContributions} contributions in the last year`}
+      focusable="false"
+    >
+      {chart.months.map((month) => (
+        <text x={month.x} y="11" fill="var(--dim)" font-family="var(--font-mono)" font-size="11">
+          {month.label}
+        </text>
+      ))}
+      {chart.weeks.map((week, weekIndex) =>
+        week.contributionDays.map((day, dayIndex) => (
+          <g>
+            <title>{`${day.contributionCount} contribution${day.contributionCount === 1 ? '' : 's'} on ${formatDay(day.date)}`}</title>
+            <rect
+              x={weekIndex * 13}
+              y={16 + dayIndex * 13}
+              width="11"
+              height="11"
+              rx="0"
+              fill={fillColor}
+              fill-opacity={opacityLevels[levelFor(day.contributionCount)]}
+            />
+          </g>
+        )),
+      )}
+    </svg>
+  ))}
 
-    <div class="github-legend" aria-hidden="true">
-        <span>Less</span>
-        <span class="github-legend-cells">
-            {legendLevels.map((level) => (
-                <span
-                    class="github-legend-cell"
-                    style={{
-                        backgroundColor: level.color,
-                        opacity: level.opacity,
-                    }}
-                />
-            ))}
-        </span>
-        <span>More</span>
-    </div>
+  <div class="github-legend" aria-hidden="true">
+    <span>Less</span>
+    <span class="github-legend-cells">
+      {legendLevels.map((level) => (
+        <span
+          class="github-legend-cell"
+          style={{
+            backgroundColor: level.color,
+            opacity: level.opacity,
+          }}
+        />
+      ))}
+    </span>
+    <span>More</span>
+  </div>
 </div>

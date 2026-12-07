@@ -1,7 +1,7 @@
 ---
 title: Uptime Monitor
 slug: uptime-monitor
-description: "Monitor website uptime, response times, incidents, and TLS certificate health from one dashboard."
+description: 'Monitor website uptime, response times, incidents, and TLS certificate health from one dashboard.'
 stack:
   - TypeScript
   - Hono
@@ -10,7 +10,7 @@ stack:
   - Next.js
   - Cloudflare Workers
 year: 2026
-github: "https://github.com/9gvrv/uptime-monitor"
+github: 'https://github.com/9gvrv/uptime-monitor'
 thumbnail: ./images/uptime-monitor-home.png
 featured: true
 order: 1
@@ -29,9 +29,7 @@ I wanted a lightweight way to monitor personal services without relying on a ful
 
 ## Architecture
 
-<ArchitectureFlow
-  nodes={["Cloudflare Worker", "PostgreSQL", "Next.js Dashboard"]}
-/>
+<ArchitectureFlow nodes={['Cloudflare Worker', 'PostgreSQL', 'Next.js Dashboard']} />
 
 A Hono API runs on Cloudflare Workers and uses scheduled triggers to process due monitors. Check results, incidents, and monitor data are stored in PostgreSQL through Drizzle ORM. A separate service handles TLS certificate checks, while the Next.js dashboard communicates with the API.
 

@@ -1,13 +1,13 @@
 ---
 interface Props {
-    id?: string;
-    class?: string;
-    tabindex?: number | string;
+  id?: string;
+  class?: string;
+  tabindex?: number | string;
 }
 
 const { id, class: className, tabindex = -1 } = Astro.props;
 ---
 
-<section id={id} tabindex={tabindex} class:list={["section", className]}>
-    <slot />
+<section id={id} tabindex={tabindex} class:list={['section', className]}>
+  <slot />
 </section>

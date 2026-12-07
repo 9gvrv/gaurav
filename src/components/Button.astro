@@ -1,33 +1,24 @@
 ---
 interface Props {
-    href?: string;
-    type?: 'button' | 'submit' | 'reset';
-    target?: string;
-    rel?: string;
-    download?: boolean;
-    class?: string;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  target?: string;
+  rel?: string;
+  download?: boolean;
+  class?: string;
 }
 
-const {
-    href,
-    type = 'button',
-    target,
-    rel,
-    download,
-    class: className,
-} = Astro.props;
+const { href, type = 'button', target, rel, download, class: className } = Astro.props;
 
 const classes = ['btn', className].filter(Boolean).join(' ');
 ---
 
-{
-    href ? (
-        <a href={href} class={classes} target={target} rel={rel} download={download}>
-            <slot />
-        </a>
-    ) : (
-        <button type={type} class={classes}>
-            <slot />
-        </button>
-    )
-}
+{href ? (
+  <a href={href} class={classes} target={target} rel={rel} download={download}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes}>
+    <slot />
+  </button>
+)}

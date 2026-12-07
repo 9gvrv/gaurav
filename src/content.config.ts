@@ -2,11 +2,9 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const projectUrl = z
-  .url()
-  .refine((url) => !url.toLowerCase().includes('example.com'), {
-    message: 'Project URLs must not use example.com placeholders',
-  });
+const projectUrl = z.url().refine((url) => !url.toLowerCase().includes('example.com'), {
+  message: 'Project URLs must not use example.com placeholders',
+});
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/projects' }),

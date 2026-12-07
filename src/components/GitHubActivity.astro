@@ -6,29 +6,20 @@ import { getGithubActivity } from '../lib/github-activity';
 const calendar = await getGithubActivity(profile.flags.showGithubActivity);
 ---
 
-{
-    calendar && (
-        <section
-            id="github"
-            class="section"
-            tabindex="-1"
-            aria-labelledby="github-heading"
-        >
-            <div class="github-head">
-                <h2 id="github-heading" class="section-title">
-                    GitHub
-                </h2>
-                <p class="github-summary">
-                    {calendar.totalContributions} contributions in the last year
-                </p>
-            </div>
-            <div class="github-chart-wrap">
-                <GitHubChart
-                    weeks={calendar.weeks}
-                    totalContributions={calendar.totalContributions}
-                    variant={profile.githubChartStyle}
-                />
-            </div>
-        </section>
-    )
-}
+{calendar && (
+  <section id="github" class="section" tabindex="-1" aria-labelledby="github-heading">
+    <div class="github-head">
+      <h2 id="github-heading" class="section-title">
+        GitHub
+      </h2>
+      <p class="github-summary">{calendar.totalContributions} contributions in the last year</p>
+    </div>
+    <div class="github-chart-wrap">
+      <GitHubChart
+        weeks={calendar.weeks}
+        totalContributions={calendar.totalContributions}
+        variant={profile.githubChartStyle}
+      />
+    </div>
+  </section>
+)}

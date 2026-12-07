@@ -1,141 +1,119 @@
 ---
 interface Props {
-    label: string;
+  label: string;
 }
 
 const { label } = Astro.props;
 
 const nodes = [
-    { x: 32, name: "trigger" },
-    { x: 152, name: "fetch" },
-    { x: 272, name: "transform" },
-    { x: 392, name: "action" },
-    { x: 512, name: "done" },
+  { x: 32, name: 'trigger' },
+  { x: 152, name: 'fetch' },
+  { x: 272, name: 'transform' },
+  { x: 392, name: 'action' },
+  { x: 512, name: 'done' },
 ];
 
 const links = nodes.slice(0, -1).map((node, index) => ({
-    start: node.x + 56,
-    end: nodes[index + 1].x,
+  start: node.x + 56,
+  end: nodes[index + 1].x,
 }));
 
 const runLog = [
-    { y: 220, status: "ok", length: 58 },
-    { y: 254, status: "ok", length: 42 },
-    { y: 288, status: "retry", length: 72 },
+  { y: 220, status: 'ok', length: 58 },
+  { y: 254, status: 'ok', length: 42 },
+  { y: 288, status: 'retry', length: 72 },
 ];
 ---
 
 <svg
-    class="project-illustration"
-    viewBox="0 0 640 400"
-    role="img"
-    aria-label={label}
-    preserveAspectRatio="xMidYMid slice"
+  class="project-illustration"
+  viewBox="0 0 640 400"
+  role="img"
+  aria-label={label}
+  preserveAspectRatio="xMidYMid slice"
 >
-    <rect width="640" height="400" fill="#0d0d0d"></rect>
+  <rect width="640" height="400" fill="#0d0d0d"></rect>
 
-    <g
-        fill="rgba(255,255,255,0.02)"
-        stroke="rgba(255,255,255,0.28)"
-        stroke-width="1"
-        vector-effect="non-scaling-stroke"
-    >
-        {nodes.map((node) => (
-            <rect x={node.x} y="84" width="56" height="56"></rect>
-        ))}
-    </g>
+  <g
+    fill="rgba(255,255,255,0.02)"
+    stroke="rgba(255,255,255,0.28)"
+    stroke-width="1"
+    vector-effect="non-scaling-stroke"
+  >
+    {nodes.map((node) => (
+      <rect x={node.x} y="84" width="56" height="56"></rect>
+    ))}
+  </g>
 
-    <g
-        stroke="rgba(255,255,255,0.2)"
-        stroke-width="1"
-        vector-effect="non-scaling-stroke"
-    >
-        {nodes.map((node) => (
-            <line x1={node.x + 14} y1="112" x2={node.x + 42} y2="112"></line>
-        ))}
-    </g>
+  <g stroke="rgba(255,255,255,0.2)" stroke-width="1" vector-effect="non-scaling-stroke">
+    {nodes.map((node) => (
+      <line x1={node.x + 14} y1="112" x2={node.x + 42} y2="112"></line>
+    ))}
+  </g>
 
-    <g
-        fill="none"
-        stroke="rgba(255,255,255,0.3)"
-        stroke-width="1"
-        vector-effect="non-scaling-stroke"
-    >
-        {links.map(({ start, end }) => (
-            <g>
-                <line x1={start} y1="112" x2={end - 7} y2="112"></line>
-                <path
-                    d={`M${end - 13} 108 L${end - 7} 112 L${end - 13} 116`}
-                ></path>
-            </g>
-        ))}
-    </g>
+  <g fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" vector-effect="non-scaling-stroke">
+    {links.map(({ start, end }) => (
+      <g>
+        <line x1={start} y1="112" x2={end - 7} y2="112"></line>
+        <path d={`M${end - 13} 108 L${end - 7} 112 L${end - 13} 116`}></path>
+      </g>
+    ))}
+  </g>
 
-    <g
-        fill="rgba(255,255,255,0.4)"
-        font-family="var(--font-mono)"
-        font-size="10"
-        letter-spacing="0.08em"
-        text-anchor="middle"
-    >
-        {nodes.map((node) => (
-            <text x={node.x + 28} y="160">
-                {node.name}
-            </text>
-        ))}
-    </g>
+  <g
+    fill="rgba(255,255,255,0.4)"
+    font-family="var(--font-mono)"
+    font-size="10"
+    letter-spacing="0.08em"
+    text-anchor="middle"
+  >
+    {nodes.map((node) => (
+      <text x={node.x + 28} y="160">
+        {node.name}
+      </text>
+    ))}
+  </g>
 
-    {/* Run log rows connect back to the final workflow node. */}
-    <g
-        fill="rgba(255,255,255,0.02)"
-        stroke="rgba(255,255,255,0.18)"
-        stroke-width="1"
-        vector-effect="non-scaling-stroke"
-    >
-        {runLog.map((row) => (
-            <rect x="446" y={row.y} width="150" height="24"></rect>
-        ))}
-    </g>
+  {/* Run log rows connect back to the final workflow node. */}
+  <g
+    fill="rgba(255,255,255,0.02)"
+    stroke="rgba(255,255,255,0.18)"
+    stroke-width="1"
+    vector-effect="non-scaling-stroke"
+  >
+    {runLog.map((row) => (
+      <rect x="446" y={row.y} width="150" height="24"></rect>
+    ))}
+  </g>
 
-    <g
-        fill="none"
-        stroke="rgba(255,255,255,0.22)"
-        stroke-width="1"
-        vector-effect="non-scaling-stroke"
-    >
-        <path d="M568 112 H612 V232 H596 M612 266 H596 M612 300 H596"></path>
-        {runLog.map((row) => (
-            <path
-                d={`M602 ${row.y + 20} L596 ${row.y + 12} L602 ${row.y + 4}`}
-            ></path>
-        ))}
-    </g>
+  <g
+    fill="none"
+    stroke="rgba(255,255,255,0.22)"
+    stroke-width="1"
+    vector-effect="non-scaling-stroke"
+  >
+    <path d="M568 112 H612 V232 H596 M612 266 H596 M612 300 H596"></path>
+    {runLog.map((row) => (
+      <path d={`M602 ${row.y + 20} L596 ${row.y + 12} L602 ${row.y + 4}`}></path>
+    ))}
+  </g>
 
-    <g
-        fill="rgba(255,255,255,0.4)"
-        font-family="var(--font-mono)"
-        font-size="10"
-        letter-spacing="0.04em"
-    >
-        {runLog.map((row) => (
-            <text x="458" y={row.y + 16}>
-                {row.status}
-            </text>
-        ))}
-    </g>
+  <g
+    fill="rgba(255,255,255,0.4)"
+    font-family="var(--font-mono)"
+    font-size="10"
+    letter-spacing="0.04em"
+  >
+    {runLog.map((row) => (
+      <text x="458" y={row.y + 16}>
+        {row.status}
+      </text>
+    ))}
+  </g>
 
-    <g
-        stroke="rgba(255,255,255,0.28)"
-        stroke-width="1"
-        vector-effect="non-scaling-stroke"
-    >
-        {runLog.map((row) => (
-            <line
-                x1="492"
-                y1={row.y + 12}
-                x2={492 + row.length}
-                y2={row.y + 12}
-            ></line>
-        ))}
-    </g>
+  <g stroke="rgba(255,255,255,0.28)" stroke-width="1" vector-effect="non-scaling-stroke">
+    {runLog.map((row) => (
+      <line x1="492" y1={row.y + 12} x2={492 + row.length} y2={row.y + 12}></line>
+    ))}
+  </g>
 </svg>

@@ -1,65 +1,60 @@
 ---
-import SocialLinks from "./SocialLinks.astro";
-import { profile } from "../data/profile";
+import SocialLinks from './SocialLinks.astro';
+import { profile } from '../data/profile';
 ---
 
-<section
-    id="whoami"
-    class="section intro"
-    tabindex="-1"
-    aria-labelledby="intro-name"
->
-    <div class="intro-row">
-        <img
-            class="avatar"
-            src={profile.portrait}
-            alt={`${profile.name} portrait`}
-            width="64"
-            height="64"
-            loading="eager"
-            decoding="async"
-            fetchpriority="high"
-        />
+<section id="whoami" class="section intro" tabindex="-1" aria-labelledby="intro-name">
+  <div class="intro-row">
+    <img
+      class="avatar"
+      src={profile.portrait}
+      alt={`${profile.name} portrait`}
+      width="64"
+      height="64"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    />
 
-        <div class="intro-copy">
-            <div class="intro-title-row">
-                <h1 id="intro-name" class="intro-name">
-                    {profile.name}
-                </h1>
-                <span class="status-pill">
-                    <span class="status-dot" aria-hidden="true"></span>
-                    {profile.availability}
-                </span>
-            </div>
+    <div class="intro-copy">
+      <div class="intro-title-row">
+        <h1 id="intro-name" class="intro-name">
+          {profile.name}
+        </h1>
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          {profile.availability}
+        </span>
+      </div>
 
-            <p class="subline">
-                <span class="subline-role">
-                    {profile.role} <span aria-hidden="true">·</span>
-                </span>{" "}
-                <a
-                    class="nav-link resume-link"
-                    href={profile.resume}
-                    data-resume-link
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Resume (opens in a new tab)"
-                    aria-keyshortcuts={profile.shortcuts.resume}
-                >
-                    <span class="nav-bracket" aria-hidden="true">
-                        [
-                    </span>
-                    <span class="nav-key">{profile.shortcuts.resume}</span>
-                    <span class="nav-bracket" aria-hidden="true">
-                        ]
-                    </span>
-                    <span class="nav-rest">esume</span>
-                    <span class="resume-touch-label">Resume</span>
-                </a>
-            </p>
-        </div>
+      <p class="subline">
+        <span class="subline-role">
+          {profile.role} <span aria-hidden="true">·</span>
+        </span>{' '}
+        <a
+          class="nav-link resume-link"
+          href={profile.resume}
+          data-resume-link
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Resume (opens in a new tab)"
+          aria-keyshortcuts={profile.shortcuts.resume}
+        >
+          <span class="nav-bracket" aria-hidden="true">
+            [
+          </span>
+          <span class="nav-key">{profile.shortcuts.resume}</span>
+          <span class="nav-bracket" aria-hidden="true">
+            ]
+          </span>
+          <span class="nav-rest">esume</span>
+          <span class="resume-touch-label">Resume</span>
+        </a>
+      </p>
     </div>
+  </div>
 
-    <p class="bio">{profile.bio[0]}</p>
+  <p class="bio">{profile.bio[0]}</p>
 
-    <SocialLinks />
+  <SocialLinks />
 </section>

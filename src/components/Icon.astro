@@ -1,38 +1,38 @@
 ---
-import { svgPathBbox } from "svg-path-bbox";
+import { svgPathBbox } from 'svg-path-bbox';
 
 interface Props {
-    path: string;
-    size?: number;
-    optical?: number;
-    class?: string;
-    style?: string;
-    fill?: string;
-    stroke?: string;
-    strokeWidth?: number;
-    strokeLinecap?: "butt" | "round" | "square";
-    strokeLinejoin?: "miter" | "round" | "bevel";
-    ariaLabel?: string;
-    title?: string;
-    dataCopyIcon?: boolean;
-    dataCheckIcon?: boolean;
+  path: string;
+  size?: number;
+  optical?: number;
+  class?: string;
+  style?: string;
+  fill?: string;
+  stroke?: string;
+  strokeWidth?: number;
+  strokeLinecap?: 'butt' | 'round' | 'square';
+  strokeLinejoin?: 'miter' | 'round' | 'bevel';
+  ariaLabel?: string;
+  title?: string;
+  dataCopyIcon?: boolean;
+  dataCheckIcon?: boolean;
 }
 
 const {
-    path,
-    size = 16,
-    optical = 1,
-    class: className,
-    style,
-    fill = "currentColor",
-    stroke,
-    strokeWidth,
-    strokeLinecap,
-    strokeLinejoin,
-    ariaLabel,
-    title,
-    dataCopyIcon = false,
-    dataCheckIcon = false,
+  path,
+  size = 16,
+  optical = 1,
+  class: className,
+  style,
+  fill = 'currentColor',
+  stroke,
+  strokeWidth,
+  strokeLinecap,
+  strokeLinejoin,
+  ariaLabel,
+  title,
+  dataCopyIcon = false,
+  dataCheckIcon = false,
 } = Astro.props;
 
 const [pathMinX, pathMinY, pathMaxX, pathMaxY] = svgPathBbox(path);
@@ -45,7 +45,7 @@ const width = maxX - minX;
 const height = maxY - minY;
 const side = Math.max(width, height);
 if (!Number.isFinite(side) || side <= 0) {
-    throw new Error("Cannot normalize an SVG icon with an empty path");
+  throw new Error('Cannot normalize an SVG icon with an empty path');
 }
 
 const centerX = (minX + maxX) / 2;
@@ -57,25 +57,25 @@ const translateY = centerY * (1 - optical);
 ---
 
 <svg
-    class={className}
-    style={style}
-    data-copy-icon={dataCopyIcon ? "" : undefined}
-    data-check-icon={dataCheckIcon ? "" : undefined}
-    width={size}
-    height={size}
-    viewBox={`${viewX} ${viewY} ${side} ${side}`}
-    fill={fill}
-    stroke={stroke}
-    stroke-width={strokeWidth}
-    stroke-linecap={strokeLinecap}
-    stroke-linejoin={strokeLinejoin}
-    role={ariaLabel ? "img" : undefined}
-    aria-label={ariaLabel}
-    aria-hidden={ariaLabel ? undefined : "true"}
-    focusable="false"
+  class={className}
+  style={style}
+  data-copy-icon={dataCopyIcon ? '' : undefined}
+  data-check-icon={dataCheckIcon ? '' : undefined}
+  width={size}
+  height={size}
+  viewBox={`${viewX} ${viewY} ${side} ${side}`}
+  fill={fill}
+  stroke={stroke}
+  stroke-width={strokeWidth}
+  stroke-linecap={strokeLinecap}
+  stroke-linejoin={strokeLinejoin}
+  role={ariaLabel ? 'img' : undefined}
+  aria-label={ariaLabel}
+  aria-hidden={ariaLabel ? undefined : 'true'}
+  focusable="false"
 >
-    {title && <title>{title}</title>}
-    <g transform={`translate(${translateX} ${translateY}) scale(${optical})`}>
-        <path d={path} />
-    </g>
+  {title && <title>{title}</title>}
+  <g transform={`translate(${translateX} ${translateY}) scale(${optical})`}>
+    <path d={path} />
+  </g>
 </svg>

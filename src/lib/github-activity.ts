@@ -113,9 +113,7 @@ function normalizePublicResponse(value: unknown): GitHubCalendar | null {
   const sum = [...countByDate.values()].reduce((total, count) => total + count, 0);
   const apiTotal = response.total?.lastYear;
   const totalContributions =
-    typeof apiTotal === 'number' && Number.isInteger(apiTotal) && apiTotal >= 0
-      ? apiTotal
-      : sum;
+    typeof apiTotal === 'number' && Number.isInteger(apiTotal) && apiTotal >= 0 ? apiTotal : sum;
 
   return parseCalendar({ totalContributions, weeks });
 }

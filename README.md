@@ -29,8 +29,8 @@ stack:
   - TypeScript
   - Postgres
 year: 2026
-github: "https://github.com/you/my-project"
-live: "https://my-project.dev" # optional
+github: 'https://github.com/you/my-project'
+live: 'https://my-project.dev' # optional
 thumbnail: ./images/my-project.jpg
 featured: true
 order: 1
@@ -47,7 +47,7 @@ role: Design and build
 
 ## Architecture
 
-<ArchitectureFlow nodes={["Client", "API", "Postgres"]} />
+<ArchitectureFlow nodes={['Client', 'API', 'Postgres']} />
 
 ...
 
@@ -139,7 +139,7 @@ call your host's deploy hook. Store the deploy URL as the repository secret
 name: Refresh portfolio deployment
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: '0 6 * * *'
   workflow_dispatch:
 jobs:
   deploy:

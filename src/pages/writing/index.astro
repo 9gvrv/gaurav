@@ -11,34 +11,30 @@ const posts = await getWritingPosts();
 ---
 
 <BaseLayout
-    title={`Writing — ${siteConfig.name}`}
-    description="Notes on building software, tools, and the occasional detour."
+  title={`Writing — ${siteConfig.name}`}
+  description="Notes on building software, tools, and the occasional detour."
 >
-    <Container>
-        <Header />
-        <main id="main" tabindex="-1">
-            <section class="section pt-10">
-                <h1 class="page-title">Writing</h1>
-                <p class="page-lede">
-                    Notes on building software, tools, and the occasional detour.
-                </p>
+  <Container>
+    <Header />
+    <main id="main" tabindex="-1">
+      <section class="section pt-10">
+        <h1 class="page-title">Writing</h1>
+        <p class="page-lede">Notes on building software, tools, and the occasional detour.</p>
 
-                {
-                    posts.length === 0 ? (
-                        <p class="page-lede mt-8">
-                            No posts yet. The route is ready; add a Markdown or MDX file to the
-                            writing collection to publish the first one.
-                        </p>
-                    ) : (
-                        <ul class="archive-list">
-                            {posts.map((post) => (
-                                <WritingRow post={post} />
-                            ))}
-                        </ul>
-                    )
-                }
-            </section>
-        </main>
-        <Footer />
-    </Container>
+        {posts.length === 0 ? (
+          <p class="page-lede mt-8">
+            No posts yet. The route is ready; add a Markdown or MDX file to the writing collection
+            to publish the first one.
+          </p>
+        ) : (
+          <ul class="archive-list">
+            {posts.map((post) => (
+              <WritingRow post={post} />
+            ))}
+          </ul>
+        )}
+      </section>
+    </main>
+    <Footer />
+  </Container>
 </BaseLayout>

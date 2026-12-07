@@ -8,16 +8,16 @@ import { formatDate, getWritingPosts, type WritingEntry } from '../../lib/conten
 import { siteConfig } from '../../config';
 
 export async function getStaticPaths() {
-    const posts = await getWritingPosts();
+  const posts = await getWritingPosts();
 
-    return posts.map((entry) => ({
-        params: { slug: entry.id },
-        props: { entry },
-    }));
+  return posts.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
 }
 
 interface Props {
-    entry: WritingEntry;
+  entry: WritingEntry;
 }
 
 const { entry } = Astro.props;
@@ -25,36 +25,38 @@ const { Content } = await render(entry);
 ---
 
 <BaseLayout
-    title={`${entry.data.title} — ${siteConfig.name}`}
-    description={entry.data.description}
-    type="article"
+  title={`${entry.data.title} — ${siteConfig.name}`}
+  description={entry.data.description}
+  type="article"
 >
-    <Container>
-        <Header />
-        <main id="main" tabindex="-1">
-            <section class="section pt-10">
-                <a href="/writing/" class="detail-back">
-                    <span aria-hidden="true">←</span>
-                    All writing
-                </a>
+  <Container>
+    <Header />
+    <main id="main" tabindex="-1">
+      <section class="section pt-10">
+        <a href="/writing/" class="detail-back">
+          <span aria-hidden="true">←</span>
+          All writing
+        </a>
 
-                <header class="detail-header">
-                    <h1 class="detail-title">{entry.data.title}</h1>
-                    <div class="detail-meta">
-                        <span>{formatDate(entry.data.date)}</span>
-                        <span>{entry.data.readTime} min read</span>
-                    </div>
-                </header>
+        <header class="detail-header">
+          <h1 class="detail-title">{entry.data.title}</h1>
+          <div class="detail-meta">
+            <span>{formatDate(entry.data.date)}</span>
+            <span>{entry.data.readTime} min read</span>
+          </div>
+        </header>
 
-                <div class="prose">
-                    <Content />
-                </div>
+        <div class="prose">
+          <Content />
+        </div>
 
-                <nav class="pager" aria-label="Writing">
-                    <a href="/writing/" class="pager-link">All writing</a>
-                </nav>
-            </section>
-        </main>
-        <Footer />
-    </Container>
+        <nav class="pager" aria-label="Writing">
+          <a href="/writing/" class="pager-link">
+            All writing
+          </a>
+        </nav>
+      </section>
+    </main>
+    <Footer />
+  </Container>
 </BaseLayout>

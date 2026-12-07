@@ -11,35 +11,30 @@ const projects = await getProjects();
 ---
 
 <BaseLayout
-    title={`Projects — ${siteConfig.name}`}
-    description={`Selected projects and smaller experiments by ${siteConfig.name}.`}
+  title={`Projects — ${siteConfig.name}`}
+  description={`Selected projects and smaller experiments by ${siteConfig.name}.`}
 >
-    <Container>
-        <Header />
-        <main id="main" tabindex="-1">
-            <section class="section pt-10">
-                <h1 class="page-title">Projects</h1>
-                <p class="page-lede">
-                    A compact index of selected work and smaller experiments. Each entry links to
-                    the decisions, architecture, and trade-offs behind it.
-                </p>
+  <Container>
+    <Header />
+    <main id="main" tabindex="-1">
+      <section class="section pt-10">
+        <h1 class="page-title">Projects</h1>
+        <p class="page-lede">
+          A compact index of selected work and smaller experiments. Each entry links to the
+          decisions, architecture, and trade-offs behind it.
+        </p>
 
-                {
-                    projects.length === 0 ? (
-                        <p class="page-lede mt-8">No projects yet.</p>
-                    ) : (
-                        <div class="project-grid">
-                            {projects.map((project, index) => (
-                                <ProjectCard
-                                    project={project}
-                                    priority={index === 0}
-                                />
-                            ))}
-                        </div>
-                    )
-                }
-            </section>
-        </main>
-        <Footer />
-    </Container>
+        {projects.length === 0 ? (
+          <p class="page-lede mt-8">No projects yet.</p>
+        ) : (
+          <div class="project-grid">
+            {projects.map((project, index) => (
+              <ProjectCard project={project} priority={index === 0} />
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
+    <Footer />
+  </Container>
 </BaseLayout>

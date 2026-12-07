@@ -8,10 +8,9 @@ const shortcutSchema = z
     resume: z.string().length(1),
     contact: z.string().length(1),
   })
-  .refine(
-    (shortcuts) => new Set(Object.values(shortcuts)).size === Object.keys(shortcuts).length,
-    { message: 'Keyboard shortcut keys must be unique' },
-  );
+  .refine((shortcuts) => new Set(Object.values(shortcuts)).size === Object.keys(shortcuts).length, {
+    message: 'Keyboard shortcut keys must be unique',
+  });
 
 const shortcutKeys = {
   whoami: 'w',
