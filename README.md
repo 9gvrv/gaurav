@@ -172,4 +172,4 @@ committed JSON serving as fallback.
 - Images use `astro:assets` with explicit dimensions and responsive `srcset`.
 - Client JavaScript is limited to small inline handlers for email copying, the sticky header, active sections, and keyboard navigation.
 - Layout checked at 375, 768, 1440, and 1920px.
-- Screenshots live in `screenshots/`.
+- Visual QA screenshots are local-only in `screenshots/` and ignored by Git.

@@ -6,3 +6,9 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Local browser automation artifacts
+.playwright-mcp/
+
+# Local visual QA screenshots
+/screenshots/
