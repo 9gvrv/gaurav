@@ -1,53 +1,47 @@
 ---
 title: Uptime Monitor
 slug: uptime-monitor
-description: "Track uptime, latency, and failures for your URLs from one dashboard."
+description: "Monitor website uptime, response times, incidents, and TLS certificate health from one dashboard."
 stack:
   - TypeScript
+  - Hono
   - PostgreSQL
+  - Drizzle ORM
   - Next.js
-  - Cloudflare
+  - Cloudflare Workers
 year: 2026
-github: "https://github.com/gauravraut/uptime-monitor"
+github: "https://github.com/9gvrv/uptime-monitor"
 thumbnail: ./images/uptime-monitor-home.png
 featured: true
 order: 1
 role: Design and build
 ---
 
-{/* TODO: replace this placeholder write-up, screenshot, diagram, and links. */}
-
 ## Problem
 
-I wanted a simple way to know when a handful of personal services stopped responding, without
-paying for a full observability suite. The tools I tried were either too heavy for five endpoints or
-too tied to a vendor to be useful for a weekend project.
+I wanted a lightweight way to monitor personal services without relying on a full observability platform. I built Uptime Monitor to track availability, response times, and failures, while exploring scheduled execution and background processing on Cloudflare Workers.
 
 ## Key decisions and trade-offs
 
-- Poll from one small worker instead of a distributed fleet. It is a single point of failure, but the
-  services it watches are small and the operational cost stays close to zero.
-- Store raw checks in Postgres and compute uptime windows on read. This keeps writes simple and
-  makes backfills possible, at the cost of a little query work.
-- Send alerts through email first. It is boring, reliable, and already part of my day.
+- **Scheduled checks:** Used Cloudflare Cron Triggers with per-monitor scheduling instead of running a separate worker for every monitor.
+- **Shared check runner:** Reused the same check pipeline for manual and scheduled checks to keep result recording and rescheduling consistent.
+- **Data retention:** Roll up historical checks into daily statistics before deleting older raw records, balancing query efficiency with historical data.
 
 ## Architecture
 
 <ArchitectureFlow
-  nodes={["Scheduled worker", "Postgres", "Read API", "Status page"]}
+  nodes={["Cloudflare Worker", "PostgreSQL", "Next.js Dashboard"]}
 />
 
-A scheduled worker writes check results to Postgres. A small read API turns those rows into status
-pages and alert decisions. The UI is server-rendered and reads from the same API.
+A Hono API runs on Cloudflare Workers and uses scheduled triggers to process due monitors. Check results, incidents, and monitor data are stored in PostgreSQL through Drizzle ORM. A separate service handles TLS certificate checks, while the Next.js dashboard communicates with the API.
 
 ## Stack
 
-- TypeScript
-- PostgreSQL
-- Next.js
-- Cloudflare
+- **Backend:** TypeScript, Hono, Drizzle ORM
+- **Frontend:** Next.js, React
+- **Database:** PostgreSQL, Neon
+- **Infrastructure:** Cloudflare Workers, Render
 
 ## What I'd do differently
 
-I would add a second worker and a dead-man's switch earlier. The first version could not tell me when
-the monitor itself was down.
+I'd introduce independent monitoring for the monitoring system itself earlier. The scheduled worker is responsible for detecting failures, but it cannot reliably report its own downtime without an external dead-man's switch.

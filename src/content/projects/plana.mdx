@@ -1,13 +1,15 @@
 ---
 title: Plana
 slug: plana
-description: "Plan projects with boards, lists, and drag-and-drop workflows."
+description: "A collaborative project management app for organizing work with boards, lists, and tasks."
 stack:
   - TypeScript
   - Next.js
+  - Express
   - PostgreSQL
+  - Prisma
 year: 2026
-github: "https://github.com/gauravraut/plana"
+github: "https://github.com/9gvrv/plana"
 illustration: board
 thumbnailAlt: "Line diagram of a three-column planning board with one card moving from todo to doing"
 featured: true
@@ -15,36 +17,32 @@ order: 3
 role: Product and engineering
 ---
 
-{/* TODO: replace this placeholder write-up, screenshot, diagram, and links. */}
-
 ## Problem
 
-Most planning tools assume a team, a sprint, and a ceremony. I wanted something closer to a paper
-week: a small set of intentions, a place to move them when the week changes, and no notification
-noise.
+I wanted to build a project management tool where work could be organized visually and collaboratively. Plana brings boards, task lists, and tasks together in a flexible workspace inspired by tools like Trello.
 
 ## Key decisions and trade-offs
 
-- Make the week the primary object. Days are a view, not a separate database record. This keeps the
-  model small, but it makes drag-and-drop between days a UI concern.
-- Keep the first version single-user. It avoids account setup, and multi-user support will need a
-  real migration path.
-- Skip notifications entirely. The tool should be opened on purpose, not pinged.
+- **Board-based organization:** Used boards, lists, and tasks as the core data model to keep project organization flexible.
+- **Drag and drop:** Implemented task movement and reordering across lists using position fields.
+- **Collaboration:** Added board membership and public/private access instead of limiting projects to their creators.
+- **Monorepo:** Used pnpm workspaces with shared TypeScript types to keep the frontend and backend contracts consistent.
 
 ## Architecture
 
-<ArchitectureFlow nodes={["Next.js week view", "Form actions", "PostgreSQL"]} />
+<ArchitectureFlow nodes={["Next.js Frontend", "Express API", "PostgreSQL"]} />
 
-The Next.js app renders the week view on the server and uses a small set of form actions for edits.
-PostgreSQL holds weeks, items, and a simple ordering field.
+The Next.js frontend communicates with an Express API that handles authentication, board and task operations, and file uploads. Prisma manages the PostgreSQL database, while Cloudinary stores uploaded images.
 
 ## Stack
 
-- TypeScript
-- Next.js
-- PostgreSQL
+- **Frontend:** Next.js, React, TypeScript, Tailwind CSS
+- **Backend:** Express, TypeScript
+- **Database:** PostgreSQL, Prisma
+- **Authentication:** JWT
+- **Storage:** Cloudinary
+- **Tooling:** pnpm workspaces
 
 ## What I'd do differently
 
-I would build import and export before the drag-and-drop polish. The data is the valuable part, and
-it should be easy to leave.
+I'd give more attention to authorization boundaries and collaborative editing early on. As boards become shared resources, permissions and concurrent updates become important parts of the data model rather than features to add later.

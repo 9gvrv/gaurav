@@ -5,59 +5,37 @@ description: "A multi-tenant RAG application that answers questions grounded in 
 stack:
   - Python
   - FastAPI
+  - Next.js
   - PostgreSQL
   - pgvector
   - Gemini
-year: 2025
-github: "https://github.com/gauravraut/ragnest"
+  - Groq
+year: 2026
+github: "https://github.com/9gvrv/ragnest"
 thumbnail: ./images/ragnest-home.png
 featured: true
 order: 2
-role: Backend and evaluation
+role: Full-stack development
 ---
-
-{/* TODO: replace this placeholder write-up, screenshot, diagram, and links. */}
 
 ## Problem
 
-A lot of retrieval demos can produce a convincing answer without showing where it came from. I
-wanted a pipeline where every answer could be traced back to a source, a page, and the exact chunk
-that was retrieved.
+Building a RAG application involves more than retrieving relevant chunks and passing them to an LLM. I wanted to explore document processing, retrieval quality, source citations, and workspace-level data isolation in a single application.
 
-## Key decisions and trade-offs
+## Key decisions
 
-- Store source offsets alongside every chunk. It costs a little space, but it makes citations
-  verifiable instead of decorative.
-- Use hybrid search instead of embeddings alone. Keyword search catches names and error strings that
-  vector search tends to blur.
-- Build a small evaluation set before tuning the UI. The interface can hide a weak retrieval layer,
-  and that is the wrong thing to optimize first.
+- **Workspace isolation:** Scoped documents and retrieval to workspaces, with role-based access control.
+- **Chunking:** Preserved character offsets during recursive chunking to support source citations.
+- **Retrieval:** Used PostgreSQL with pgvector for workspace-scoped vector similarity search.
+- **Evaluation:** Created a benchmark with labelled questions and distractor documents to measure retrieval quality.
 
 ## Architecture
 
-<ArchitectureFlow
-  nodes={[
-    "Document parser",
-    "pgvector + keyword index",
-    "Retrieval service",
-    "Citations",
-  ]}
-/>
-
-Documents are parsed into chunks with source metadata, embedded into pgvector, and indexed for
-keyword search. A retrieval service merges both result sets and returns passages with citation data.
-
-![RAGNest chat interface](/ragnest-chat2.png)
+Next.js frontend with a FastAPI backend. Uploaded documents are extracted, chunked, embedded using Gemini, and stored in PostgreSQL with pgvector. At query time, relevant chunks are retrieved and passed to Groq to generate grounded responses, streamed using SSE with source citations.
 
 ## Stack
 
-- Python
-- FastAPI
-- PostgreSQL
-- pgvector
-- Gemini
-
-## What I'd do differently
-
-I would version the evaluation set and run it in CI from the first week. Without that, every
-retrieval change was a guess.
+- **Backend:** Python, FastAPI, SQLAlchemy
+- **Frontend:** Next.js, TypeScript
+- **Database:** PostgreSQL, pgvector
+- **AI:** Gemini embeddings, Groq LLM
