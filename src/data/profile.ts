@@ -51,9 +51,10 @@ const profileSchema = z.object({
   nav: z.array(navItemSchema).min(1),
   shortcuts: shortcutSchema,
   social: z.object({
+    x: z.string().min(1),
     github: z.string().min(1),
     linkedin: z.string().min(1),
-    x: z.string().min(1),
+    medium: z.string().min(1),
   }),
   flags: z.object({
     showWriting: z.boolean(),
@@ -89,9 +90,10 @@ export const profile = profileSchema.parse({
     { key: shortcutKeys.blog, label: 'blogs', href: '/#blog' },
   ],
   social: {
+    x: 'https://x.com/sudogaurav', // TODO: replace.
     github: 'https://github.com/9gvrv', // TODO: verify.
     linkedin: 'https://www.linkedin.com/in/gaurav111', // TODO: replace.
-    x: 'https://x.com/sudogaurav', // TODO: replace.
+    medium: 'https://medium.com/@gauravraut9124',
   },
   flags: {
     showWriting: false,

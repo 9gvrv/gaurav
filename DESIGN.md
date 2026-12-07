@@ -162,8 +162,9 @@ with a 16px gap, then a column:
 Below the row, 20px gap: `profile.bio[0]` at 15px / 1.65 in `--text`. Keep the
 remaining bio paragraphs in the data for a future `/about` page.
 
-16px below the bio: GitHub, LinkedIn, and X icons only. 18px, `--muted`, 16px
-gap, hover `--text`, each with an `aria-label` and a new tab.
+16px below the bio: X, GitHub, LinkedIn, and Medium icons only, in that order.
+18px, `--muted`, 16px gap, hover `--text`, each with an `aria-label` and a new
+tab.
 
 The portrait is pixel art, so render it with `image-rendering: pixelated`.
 
