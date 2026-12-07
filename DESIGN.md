@@ -1,304 +1,366 @@
 # Design System
 
-Source of truth for the portfolio UI. Read this before any UI work. Its rules
+Source of truth for the portfolio UI. Read this before any UI work. These rules
 override generic defaults and skill suggestions.
 
-**Scope:** design system, page shell, homepage, project and writing routes. All
-copy is placeholder and marked with TODOs.
+**Scope:** page shell, homepage, project archive, project detail, writing
+routes, and 404. All copy is placeholder and marked with TODOs.
 
 ## Direction
 
-Minimal, boxy, "blueprint / ruled paper", inspired by zed.dev. Dark only: no
-theme toggle, `color-scheme: dark`. Calm, precise, developer-flavored. The
-palette is neutral black with no blue-gray hues.
+Quiet, fast, text-first. One narrow column on a neutral near-black page with
+sharp, square edges everywhere. No decorative background, frames, grid,
+hairlines, labels, or artwork beyond the project thumbnails and fallback
+illustrations defined below.
 
-Avoid gradients (other than the background grid), glassmorphism, purple/blue
-"AI" accents, emoji icons, drop shadows, and generic template looks.
+Hierarchy comes from size, weight, and gray level. Dark only. No theme toggle,
+no search, no color outside the status green and the brand colors of tech icons.
+
+Do not add gradients, glassmorphism, shadows, glows, texture, or motion beyond
+color transitions and smooth anchor scrolling.
 
 ## Stack
 
-- Astro (latest), TypeScript, static output, zero client JS unless needed
+- Astro, TypeScript, static output
+- Client JS limited to: the email copy button, the sticky-header sentinel, the
+  active-section observer, and the keyboard shortcuts. All small, inline, no
+  libraries.
 - Tailwind CSS v4 via the `@tailwindcss/vite` plugin; tokens in `@theme`
-- Self-host fonts with `@fontsource` (no Google Fonts CDN)
-- `@astrojs/sitemap`, proper `<title>` / meta / OG tags in `BaseLayout`
+- `@fontsource-variable` packages, self-hosted
+- `@astrojs/sitemap`, meta and OG tags in `BaseLayout`
 
-## Color tokens
+## Tokens
 
-| Token          | Value                    | Use                                 |
-| -------------- | ------------------------ | ----------------------------------- |
-| `--bg`         | `#000000`                | Page and gutters                    |
-| `--surface`    | `#0a0a0a`                | Container and cards                 |
-| `--line`       | `rgba(255,255,255,0.08)` | Hairlines, borders, dividers        |
-| `--line-hover` | `rgba(255,255,255,0.18)` | Border hover                        |
-| `--text`       | `#ededed`                | Primary text                        |
-| `--muted`      | `#a1a1a1`                | Secondary text                      |
-| `--dim`        | `#7a7a7a`                | Decorative marks and meta only      |
-| `--accent`     | Existing status green    | Status, link hover, project accents |
+| Token             | Value                    | Use                                  |
+| ----------------- | ------------------------ | ------------------------------------ |
+| `--bg`            | `#0a0a0a`                | Page, sticky header                  |
+| `--surface`       | `#111111`                | Project cards                        |
+| `--surface-hover` | `#151515`                | Project card hover                   |
+| `--line`          | `rgba(255,255,255,0.08)` | Borders, rules                       |
+| `--line-hover`    | `rgba(255,255,255,0.16)` | Border hover                         |
+| `--text`          | `#ededed`                | Primary text                         |
+| `--muted`         | `#a1a1a1`                | Secondary text                       |
+| `--dim`           | `#8a8a8a`                | Small meta, chart labels (5.4:1+)    |
+| `--green`         | `#22c55e`                | Status dot, optional chart variant   |
+| `--radius`        | `0`                      | Every border radius except the dot   |
 
-These are single-source tokens in the theme file; components must not hardcode
-colors. `--dim` must retain roughly 4.6:1 contrast against `--surface`.
-Keep `color-scheme: dark`.
+Neutral grays only, with no blue tint. Keep `color-scheme: dark`. `--muted` and
+`--dim` must stay at or above AA contrast on `--bg` and `--surface`.
 
-Color is allowed for the "Open to work" status dot, link hover states,
-per-project accent squares on project thumbnails, official brand colors in the
-optional technology-icon row when they meet the luminance threshold, and the
-optional green GitHub chart variant. The portrait frame uses neutral corner
-squares, not green. Everything else is monochrome.
+The status tag uses `#86efac` text on `rgba(34,197,94,0.10)` with a 6px
+`--green` dot, the only round element. Tech icons may use brand colors under the
+rules in **Tech icons**.
 
 ## Typography
 
-All weights are 400. No bold anywhere.
+Geist Sans (variable) for everything, with weights 400, 500, and 600. Geist
+Mono (variable) only for small meta: years, illustration labels, chart month
+labels, and the `+N` overflow. Self-host with `@fontsource-variable/geist` and
+`@fontsource-variable/geist-mono`.
 
-- **Serif** (IBM Plex Serif): name, headings, card titles. Hero/closing
-  headings can use italic.
-- **Mono** (IBM Plex Mono): labels, metadata, tags, dates, short descriptions.
-- **Sans** (IBM Plex Sans): nav, buttons, and long-form paragraphs.
+- Name: 24px / 1.2, weight 600, letter-spacing -0.01em
+- Section headings: 18px / 1.3, weight 600
+- Body and bio: 15px / 1.65, weight 400
+- Muted meta: 14px
+- Small meta: 12px mono
+- Project card title: 15px / 1.4, weight 500
+- Project card description: 14px / 1.5
+- Tech icon row: 16px icons, `+N` at 11px mono
 
-Sizes:
+No serif. No uppercase labels. No tracked-out eyebrows. No italic headings.
 
-- Hero heading: ~36px (clamp, never below 32px)
-- Hero tagline: 15px mono, `--muted`, one line on desktop
-- Section title: ~28px
-- Card title: 16–17px
-- Short description: 15px mono
-- Meta: 12–13px mono
-- Body paragraphs: 16px sans at line-height 1.7
+## Layout
 
-Hierarchy comes from family and gray level, never font-weight.
+Single centered column:
 
-## Container and layout
+- `max-width: 640px`
+- Horizontal padding: 24px, 20px below 560px
+- Sections are 56px apart
+- 80px bottom padding
+- No border or background around the column
+- Left-aligned text throughout
+- `html { scroll-padding-top: 72px }` and `scroll-margin-top: 72px` on every
+  section
+- Smooth scrolling only under `prefers-reduced-motion: no-preference`
 
-- One CSS variable, `--container: 1000px`, is the outer max-width including
-  padding. At desktop padding is 40px, so the content column is ~920px.
-- Centered container with horizontal padding 40px desktop / 20px mobile.
-- Container has 1px dashed vertical hairlines on both sides (low opacity) and
-  a `--surface` background. Gutters outside use `--bg`.
-- Sections use ~64px vertical padding.
-- Section header pattern: serif title + muted mono description, then an inset
-  hairline.
-- Sub-section label pattern: small icon + UPPERCASE mono label on the left,
-  a small bordered button on the right.
+## Home section order and anchors
 
-## Hairlines
+In order, each `<section>` with an id and `tabindex="-1"`:
 
-- **Boundary hairlines** are full-bleed to the container edges and carry 5px
-  square end markers. They mark the header bottom, every section boundary,
-  and the footer top.
-- **Inset hairlines** stay inside the content column. Use them only for
-  dividers inside a section, such as under a section title, a SubLabel, card
-  internals, or pagination.
-- Boundary markers are hidden below 1024px, where the container fills the
-  viewport and would overflow.
+1. `#whoami`: the intro block
+2. `#projects`
+3. `#github`
+4. `#blog`
+5. `#contact`
+6. Footer
 
-## Background pattern
+## Header
 
-- Outside the container: a very faint grid (48px cells, start at 3% white
-  lines), masked so it fades out downward. Tune opacity on neutral black so the
-  pattern stays subtle.
-- Outer frame: two vertical hairlines ~48px in from the viewport edges
-  (hidden below 1100px, where the gutters get narrower than the inset).
-- 5px square markers where container edges meet boundary hairlines.
-- Check the outer frame, dashed container edges, and hairline end markers at
-  1440px and 1920px; all must remain legible without dominating the page.
-- Subtle only. If the pattern is noticeable at first glance, reduce the
-  opacity.
+56px tall, `position: sticky; top: 0; z-index: 20`, background `--bg`.
+A 1px `--line` bottom border appears only after the page scrolls, driven by an
+IntersectionObserver on a 1px sentinel at the top of the document. Never a
+scroll listener.
 
-## Components
+- The left side is empty
+- The nav is right-aligned, 14px, 24px column gap, no wrapping on desktop
+- Below 560px the nav may wrap, always right-aligned
+- Nav data lives in `profile.nav` and is validated by zod; every label starts
+  with its key
+- Each item is a real `<a>` that renders the first letter in brackets, e.g.
+  `[w]hoami`. The brackets are `--dim`, the key letter `--text`, the rest
+  `--muted`; hover and focus make everything `--text`
+- Brackets show only under `(hover: hover) and (pointer: fine)`; touch devices
+  show the plain label
+- Each link has `aria-keyshortcuts={key}` and an `aria-label` equal to the plain
+  label; the bracket characters are `aria-hidden`
+- When `flags.showWriting` is false, the "blogs" link uses `--dim` and
+  `title="Coming soon"`
+- Active section: an IntersectionObserver with root margin
+  `-40% 0px -55% 0px` sets `aria-current="location"` on the matching link and
+  turns the rest of that label `--text`. Home page only.
 
-### BaseLayout
+## Keyboard shortcuts
 
-Owns the document shell: fonts, global styles, meta/OG/Twitter tags, canonical
-URL, favicon, fixed background grid, outer frame, skip link, and the content
-layer above the pattern.
+One small inline script, no libraries. On keydown, ignore when:
 
-### Container
+- Ctrl, Meta, or Alt is pressed
+- `e.repeat` or `e.isComposing`
+- The target is an `input`, `textarea`, `select`, `contenteditable`, or
+  `role="textbox"`
 
-Centered `--container` column (1000px including padding), `--surface`
-background, dashed side hairlines, and the shared horizontal padding token
-(`--container-pad`).
+Match `e.key` case-insensitively against the nav keys.
 
-### Section
+- Home page, in-page target: `preventDefault`, scroll to the section (`w` scrolls
+  to the very top), `history.replaceState` the URL, then focus the section
+  (`tabindex="-1"`, `focus({ preventScroll: true })`).
+- Other pages: navigate to the link's href (`/#projects`, etc.).
+- Resume key: click the real link, which opens in a new tab.
 
-Full-width boundary hairline, 64px vertical padding, optional serif title and
-mono description. Renders 5px square markers on the left and right container
-edges wherever a boundary hairline meets them.
+## Intro block (`#whoami`)
 
-### Header
+A row containing a 64px avatar from `profile.portrait` (square, `--radius`)
+with a 16px gap, then a column:
 
-`gvrv` monogram in mono on the left; Projects and Contact text links on the
-right. No Resume button here. Full-bleed bottom hairline with square end
-markers.
+- Name, followed inline by the "Open to work" tag from `profile.availability`.
+  - 12px / weight 500, padding 2px 8px, rectangular (`--radius`)
+  - 6px round `--green` dot, `#86efac` text, `rgba(34,197,94,0.10)` background
+  - Static, no pulse
+- Subline, 14px `--muted`: `{role} · {email}`. The email is a `mailto` link
+  with a 1px underline at 30% white, full opacity on hover, underline offset
+  3px; followed by a small square icon-only copy button.
+  - On click: copy the email, swap the icon to a check for 1.5s, and announce
+    "Copied" through an `aria-live` region
+  - Tiny inline JS only, with a fallback for browsers without the Clipboard API
 
-### Footer
+Below the row, 20px gap: `profile.bio[0]` at 15px / 1.65 in `--text`. Keep the
+remaining bio paragraphs in the data for a future `/about` page.
 
-Full-bleed top hairline with square end markers. Monospace meta line:
-copyright and small nav links. Below it, a full-bleed ~160px blueprint SVG
-strip at ~6% opacity that runs past the container into the gutters.
+16px below the bio: GitHub, LinkedIn, and X icons only. 18px, `--muted`, 16px
+gap, hover `--text`, each with an `aria-label` and a new tab.
 
-### Hero
+The portrait is pixel art, so render it with `image-rendering: pixelated`.
 
-Two-column layout: copy and actions on the left, portrait in a `Frame` on the
-right. Serif name, one-line 15px mono tagline in `--muted`, then three intro
-paragraphs (first `--text`, next two `--muted`) totaling ~90–110 words. Do not
-change existing portfolio content or copy. The portrait is 240–260px wide and
-matches the paragraph block height with `object-fit: cover`. Below 900px the
-portrait moves under the copy and actions and becomes a 16:9 band.
+## Projects section (`#projects`)
 
-The default hero has no STACK row or stack chips. The optional experiment is
-controlled by `profile.flags.showStackIcons`, default `false`. When enabled,
-render one icon-only row between the intro paragraphs and actions, in one
-isolated component. Use `simple-icons` metadata for both SVG path and official
-hex color; do not hand-pick brand colors. If the official color's relative
-luminance is below about 0.15, use `--text`. Icons are 20px with 16px gaps,
-no boxes/chips/labels, each has a technology-name tooltip (`title`) and
-`aria-label`, and at most 8 icons render. Curated simple-icons slugs are in
-`profile.ts` as `stackIcons: string[]`; missing slugs are skipped with a
-build-time warning. The single isolated component should be removable at one
-call-site.
+Heading "Projects". 2-column grid, 12px gap, 1 column below 560px.
 
-The actions row follows the paragraphs (or optional icon row): a 32px "Open to
-work" chip, a 32px Resume button, and 18px social icons, all vertically
-centered. The status dot is the only solid accent mark in the hero. Portrait
-corner squares are neutral `rgba(255,255,255,0.35)`.
-
-### SocialLinks
-
-Bare inline SVG icons for LinkedIn, GitHub, and X. Mono label or icon-only
-variant. No filled buttons, no repeated links in Contact.
-
-### ProjectCard / ProjectRow
-
-`ProjectCard` is the homepage 2×2 grid card. `ProjectRow` is the compact
-archive row used by `/projects`: title, description, stack, status, year, all
-inside one link.
-
-### WritingSection / WritingRow
-
-Section is flag-controlled in `src/config.ts` and also guards on at least one
-published post. Latest three posts render as plain text rows with date and
-read time.
-
-### GitHubActivity
-
-A standalone homepage section between Projects and Contact (Writing follows
-GitHub in the order but remains hidden). Controlled by
-`profile.flags.showGithubActivity`. Fetch at build time from GitHub GraphQL
-`user.contributionsCollection.contributionCalendar` for
-`profile.githubUsername`, authenticated with `GITHUB_TOKEN`. Document the token
-in `.env.example` and README. Cache the last successful response in committed
-JSON under `src/data/github-activity.json`. On fetch failure, use the cache; if
-none exists, hide the section and warn at build time. Never fail the build for
-this fetch.
-
-The section uses a `+ GITHUB` left label and small bordered "View profile"
-button on the right. Beneath is a muted mono summary, "N contributions in the
-last year". Render an inline SVG calendar of 53 weeks × 7 days, 3px gaps,
-square or 2px-radius cells, viewBox-scaled to 100% width. Month labels sit
-above in 11px mono `--dim`; a compact Less/five-cell/More legend sits at the
-bottom right. Below 768px, show only the latest ~26 weeks for legibility. Keep
-the section compact and visually subordinate to Projects.
-
-The chart has `mono` (default) and `green` variants via
-`profile.githubChartStyle`. Mono levels 0–4 use white opacity 4%, 14%, 28%, 48%,
-and 80%. Green uses the same five levels as a ramp of the existing status
-green. Each day cell has an SVG `<title>` such as "3 contributions on Dec 5,
-2026". The SVG uses `role="img"` and an `aria-label` summarizing the total.
-There is no client JS. README documents `GITHUB_TOKEN` and daily rebuilding
-through a scheduled GitHub Action that triggers the deployment hook.
-
-### Contact
-
-Centered italic serif heading, short invitation, mono email row with an
-inline-JS Copy button, and a primary mailto CTA. No repeated social links.
-
-### Homepage order and feature flags
-
-Homepage order is Hero, Projects, GitHub activity, Writing, Contact, Footer.
-Writing stays hidden. The `stack` field is removed from `profile.ts` and the
-profile schema; remove the build-time stack warning. Keep `flags.showStackIcons`
-(default `false`), `flags.showGithubActivity`, `stackIcons: string[]`, and
-`githubChartStyle: "mono" | "green"` in `profile.ts` as the settings for the
-optional icon experiment and contribution chart.
-
-### DiagramSlot / ProjectLinks
-
-Slots used inside project MDX bodies. `DiagramSlot` is a labeled 16:9
-placeholder for an architecture diagram. `ProjectLinks` renders live/repo
-links in mono.
-
-### Button
-
-Bordered, small, mono by default (sans optional). 150ms border/color
-transition. Visible focus ring. Renders `<a>` when given `href`, otherwise
-`<button>`.
-
-### Frame (portrait and thumbnails)
-
-Image inside a 1px bordered box with an inset frame (8px inset, 1px border)
-and 8px corner squares. Squares default to neutral
-`rgba(255,255,255,0.35)`; project thumbnails pass their per-project accent
-token. Slightly desaturated images. `ratio` prop defaults to `16 / 10`.
+Below the grid, a centered bordered "Show all projects" button linking to
+`/projects` (36px tall, square, 14px text), rendered only when the collection
+has more than the 4 homepage projects.
 
 ### ProjectCard
 
-- 1px border (`--line`), `--surface` background, square or 2px radius.
-- Hover: border brightens to `--line-hover` (150ms transition, no movement).
-- Top: `Frame` with a 16:10 thumbnail.
-- Divider, then serif title (16px) and mono muted description clamped to
-  2 lines.
-- Footer row: stack tags in mono 12px on the left; status + year in `--dim` on
-  the right.
-- The whole card is one link. No nested links. Visible focus ring.
-- Variant without image: thin diagonal-hatched band instead of a thumbnail.
+- `<article>` with a 1px `--line` border, `--surface` background, no radius,
+  and 6px padding
+- Hover and focus-within: `--line-hover` border and `--surface-hover`
+  background over 150ms. No movement.
+- Thumbnail frame: 16/10 aspect ratio, no radius, overflow hidden, 1px inner
+  border `rgba(255,255,255,0.06)`, `object-fit: cover`, `object-position: top`
+- Thumbnail source order: `thumbnail` if present, else the `illustration`
+  component, else the generic hatched fallback
+- Text area: padding `10px 8px 8px`, target height 115–120px
+  - Row 1: title at 15px / weight 500 on the left; GitHub and Live icon links
+    on the right
+  - Row 2: description at 14px / 1.5 in `--muted`, clamped to 2 lines, 4px
+    below row 1
+  - Row 3, 10px above: tech icons on the left, year at 12px mono `--dim` on
+    the right
+- Icon links: GitHub mark (Simple Icons) and arrow-up-right (1.5px stroke),
+  16px, `currentColor`, centered 28×28px hit area
+  - `--muted` by default, `--text` on hover with a
+    `rgba(255,255,255,0.06)` background
+  - `aria-label` is `{cardTitle} on GitHub` or
+    `{cardTitle} live preview (opens in a new tab)`, with a matching `title`
+  - `target="_blank"` and `rel="noopener noreferrer"`
+  - Render only the icons whose URL exists
+- Stretched link, never nested anchors:
+  - The title `<a>` to `/projects/[slug]/` carries an `::after` covering the
+    whole card
+  - Icon links sit above the overlay with `position: relative; z-index: 1`
+  - Tab order: title, GitHub, Live
+- Never render a link whose href contains `example.com`
 
-### SubLabel
+## Tech icons
 
-Sub-section label row: 10px crosshair icon + UPPERCASE mono label on the
-left, optional action (usually a `Button`) on the right, hairline below.
+`src/data/tech.ts` is a build-time registry, no client JS:
 
-## Behavior and quality
+- Normalizes names case-insensitively, with aliases (`Postgres` /
+  `PostgreSQL`, `Next.js` / `nextjs`)
+- Maps names to a Simple Icons slug, with an optional `custom` inline SVG path
+  for anything Simple Icons lacks
+- Cards show the first 5 entries of `stack` that resolve, then `+N` at 11px
+  mono `--dim` when more resolve
+- Unresolved names are skipped on cards; the build prints a warning listing
+  them so a custom icon can be added
+- Icons are 16px with a 12px gap in a `<ul aria-label="Tech stack">`. Each icon
+  has `role="img"`, an `aria-label` with the technology name, and a `<title>`
+  tooltip
+- `profile.techIconStyle`:
+  - `hover` (default): `--dim` at rest, official brand color when the card is
+    hovered or focused within
+  - `mono`: always `--muted`
+  - `color`: always the brand color
+  - If a brand color has under 3:1 contrast against `--surface`, use `--text`
+    instead
 
-- No animation except 150ms color/border transitions. Respect
-  `prefers-reduced-motion`.
-- Responsive: below 768px collapse to a single column, hide the outer frame
-  and gutter grid, use 20px padding.
-- `--muted` and `--dim` must stay AA contrast on `--bg` and `--surface`.
-- Every interactive element has a visible keyboard focus ring.
-- No nested links; each card is a single link.
-- No horizontal overflow at 320px.
-- Capture responsive checks at 375px, 768px, 1440px, and 1920px.
+On `/projects/[slug]`, the full `stack` renders as icon + name pairs in sharp
+1px-bordered chips, 8px gap, 14px sans. Unresolved names are text-only chips.
+
+## Fallback illustrations
+
+`illustration` is `"board" | "pipeline"` in the schema. Inline Astro SVG
+components, `viewBox 0 0 640 400`, same 16:10 frame as a real thumbnail,
+background `#0d0d0d`:
+
+- Abstract line diagrams, never mock UIs
+- 1px strokes, `vector-effect: non-scaling-stroke`, white at 14–50% opacity
+- Square corners, fills at most 3% white, no color
+- At most 8 tiny mono labels at 10px
+
+`board` (Plana): three columns labeled todo / doing / done, each with 2–3 card
+rectangles built from short bars. One card lifts out of todo toward doing,
+offset slightly with a brighter outline.
+
+`pipeline` (Research Agent): square nodes joined by 1px lines with small
+arrowheads: query → search → scrape → synthesize → answer, with a small stack
+of source rectangles beneath, linked to the answer by `[1] [2]` citation marks.
+
+No "PLACEHOLDER" or "TODO · SCREENSHOT" labels anywhere. `thumbnailAlt`
+describes the illustration. The build prints a warning naming projects still
+using an illustration.
+
+The generic fallback (no thumbnail, no illustration) is a hatched band with the
+project title in mono.
+
+## GitHub activity (`#github`)
+
+Controlled by `profile.flags.showGithubActivity`.
+
+- Heading "GitHub", with a muted 13px "N contributions in the last year"
+  right-aligned on the same row
+- Inline SVG chart, 53 weeks × 7 days, square cells, 2px gaps, `viewBox` scaled
+  to the column width
+- Monochrome by default: white at 4%, 14%, 28%, 48%, and 80%
+- `green` variant via `profile.githubChartStyle`
+- Month labels 11px mono `--dim`
+- Tiny "Less … More" legend right-aligned below the chart
+- Below 560px show only the last 26 weeks
+- Keep the build-time fetch, JSON cache, and graceful fallback
+- Every cell has an SVG `<title>`; the SVG has `role="img"` and an
+  `aria-label` with the total
+- No client JS
+
+## Blog section (`#blog`)
+
+Heading "Blog". When `flags.showWriting` is false, show a muted
+"Coming soon." line. When true, show the latest 3 posts as text rows: title,
+date, and read time, separated by 1px `--line` rules.
+
+## Contact section (`#contact`)
+
+Heading "Contact", then `profile.contact.lede` in `--text`, then
+`profile.contact.copy` in `--muted`, then a sharp bordered "Email me" button
+(36px tall) as a `mailto` link with `profile.contact.subject`.
+
+No social icons and no copy button here; the intro already has them.
+
+## Footer
+
+No border, 64px above. Only `© 2026 Gaurav Raut` at 13px `--dim`.
+
+## Other pages
+
+### `/projects`
+
+The same 2-column ProjectCard grid as the homepage, showing every project,
+under a "Projects" heading (1 column below 560px).
+
+### `/projects/[slug]`
+
+- "← Projects" back link
+- Title at 28px / weight 600
+- Meta row: year in mono
+- Full stack as icon + name chips (see Tech icons)
+- Small bordered buttons with an icon and label for GitHub and Live
+  (32px tall, square)
+- Sections rendered from the MDX body: Problem, Key decisions and
+  trade-offs, Architecture, and What I'd do differently. Headings are
+  16px / weight 600; body is 15px / 1.7.
+- Architecture nodes render as a mono line joined by " → "
+- Prev/next project as two text links at the bottom
+
+### `/404`
+
+Same column and type system. Short message and two text links.
+
+### Writing
+
+The `/writing` routes stay built but the homepage Blog section and the header
+Blog entry are behind `profile.flags.showWriting`. The nav item still scrolls to
+`#blog`, where the "Coming soon." line lives.
+
+## Motion and quality
+
+- Only 150ms color, border, and background transitions
+- Smooth anchor scrolling only when `prefers-reduced-motion` is not set
+- Respect `prefers-reduced-motion` for all transitions
+- Muted text at least AA contrast
+- Semantic HTML, square focus outlines, keyboard accessible
+- No horizontal overflow at 320px
+- Lighthouse 95+ on all four categories
+- `pnpm check:content` fails the build on a visible "TODO" or any `example.com`
+  URL in project content
+- Responsive checks at 375px, 768px, 1440px, and 1920px
 
 ## File map
 
 ```
 src/
-  config.ts                  Site metadata, links, feature flags
-  data/profile.ts            Display handle, feature flags, and optional stack icon slugs
+  config.ts                  Site metadata derived from the profile
+  data/profile.ts            Name, role, contact, bio, portrait, socials, nav, flags
+  data/tech.ts               Tech name → icon registry and brand-color contrast
   data/github-activity.json  Cached GitHub contribution calendar
   content.config.ts          Project and writing collection schemas
-  lib/content.ts             Collection sorting, date and accent helpers
+  lib/content.ts             Collection sorting, date helpers, build warnings
   lib/github-activity.ts     Build-time GitHub fetch and cache fallback
-  layouts/BaseLayout.astro
+  layouts/BaseLayout.astro   Document shell, fonts, meta
   components/Container.astro
   components/Section.astro
-  components/SubLabel.astro
   components/Header.astro
+  components/Intro.astro
   components/Footer.astro
-  components/BlueprintStrip.astro
-  components/Button.astro
-  components/Frame.astro
-  components/ProjectCard.astro
-  components/ProjectRow.astro
-  components/Hero.astro
   components/SocialLinks.astro
-  components/Contact.astro
+  components/Button.astro
+  components/ProjectCard.astro
   components/GitHubActivity.astro
   components/GitHubChart.astro
-  components/StackIcons.astro
   components/WritingSection.astro
   components/WritingRow.astro
-  components/DiagramSlot.astro
-  components/ProjectLinks.astro
+  components/Contact.astro
+  components/ArchitectureFlow.astro
+  components/illustrations/BoardIllustration.astro
+  components/illustrations/PipelineIllustration.astro
+  components/illustrations/FallbackArt.astro
   content/projects/*.mdx
   content/writing/*.mdx
   pages/index.astro

@@ -1,8 +1,8 @@
 # Gaurav Raut — Portfolio
 
-A static portfolio built with Astro, TypeScript, and Tailwind CSS v4. The visual
-system lives in [DESIGN.md](./DESIGN.md); it is the source of truth for color,
-type, spacing, and components.
+A static, single-column portfolio built with Astro, TypeScript, and Tailwind
+CSS v4. The visual system lives in [DESIGN.md](./DESIGN.md); it is the source of
+truth for color, type, spacing, and components.
 
 ## Commands
 
@@ -12,6 +12,7 @@ pnpm dev
 pnpm build
 pnpm preview
 pnpm check
+pnpm check:content
 ```
 
 ## Adding a project
@@ -27,10 +28,10 @@ description: One sentence that explains what it is and why it exists.
 stack:
   - TypeScript
   - Postgres
-status: Live # Live | In progress | Shipped
 year: 2026
+github: "https://github.com/you/my-project"
+live: "https://my-project.dev" # optional
 thumbnail: ./images/my-project.jpg
-accent: accent # accent | text | muted | dim
 featured: true
 order: 1
 role: Design and build
@@ -46,7 +47,7 @@ role: Design and build
 
 ## Architecture
 
-<DiagramSlot label="My Project architecture" />
+<ArchitectureFlow nodes={["Client", "API", "Postgres"]} />
 
 ...
 
@@ -54,34 +55,27 @@ role: Design and build
 
 - ...
 
-## Links
-
-<ProjectLinks
-  live="https://example.com"
-  repo="https://github.com/you/my-project"
-/>
-
 ## What I'd do differently
 
 ...
 ```
 
-Put the thumbnail in `src/content/projects/images/` (1200×750 is a good size)
-and reference it relative to the MDX file. Astro optimizes it at build time.
+Put a thumbnail in `src/content/projects/images/` (1200×750 is a good size)
+and reference it relative to the MDX file. Astro converts it to WebP and emits a
+responsive `srcset`.
 
-- `featured: true` and `order: 1`–`4` place a project in the homepage 2×2 grid.
-- `featured: false` keeps an entry in the `/projects` archive as an experiment.
-- `accent` must be one of the design tokens. It is only used for the tiny 8px
-  corner squares on the thumbnail frame.
-- The hero has no stack-chip row. The optional icon experiment is controlled
-  by `profile.flags.showStackIcons` in `src/data/profile.ts` and is off by
-  default; its curated Simple Icons slugs live in `profile.stackIcons`.
-- The detail template provides `DiagramSlot` and `ProjectLinks` to the MDX body,
-  so no imports are needed in the entry itself.
-- Add the real screenshot, diagram, live URL, and repository URL before
-  publishing. The sample entries are placeholders.
+- The homepage shows the first four projects by `order`; `/projects` shows every project.
+- `github` and `live` are optional URLs; omit either when it is unavailable.
+  Links containing `example.com` are never rendered and fail
+  `pnpm check:content` and the build.
+- `pnpm check:content` also fails on a visible `TODO` in project or writing
+  content. MDX comments are ignored so authoring notes can stay in place.
+- `ArchitectureFlow` renders its nodes as a mono line joined by " → ". It is
+  available in every project body without an import.
+- Add the real screenshot, live URL, and repository URL before publishing. The
+  sample entries are placeholders.
 
-## Enabling Writing
+## Enabling writing
 
 Writing entries live in `src/content/writing/`:
 
@@ -97,34 +91,30 @@ draft: false
 ...
 ```
 
-The homepage Writing section is off by default. Set one flag in
-`src/config.ts`:
-
-```ts
-writing: {
-  enabled: true,
-},
-```
-
-When the flag is on and at least one non-draft post exists, the homepage shows
-the latest three posts as text rows, and the header/footer gain a Writing link.
-The `/writing` and `/writing/[slug]` routes exist regardless of the flag.
+The homepage Blog section and header link are controlled by
+`profile.flags.showWriting` in `src/data/profile.ts`. When disabled, the section
+shows “Coming soon.” and the link is dimmed; when enabled, the section shows the
+latest three non-draft posts. The `/writing` and `/writing/[slug]` routes are
+built regardless of the flag.
 
 The three sample posts are placeholders. Replace them or delete them before
 launch.
 
+## Profile and copy
+
+`src/data/profile.ts` is the single source for the name, role, email, resume,
+portrait, availability, bio, contact lede, social links, and feature flags. The
+homepage renders `bio[0]`; the remaining paragraphs are kept for a future
+`/about` page.
+
 ## GitHub contribution chart
 
-The homepage chart is fetched at build time from GitHub's GraphQL API using
-`user.contributionsCollection.contributionCalendar` for
-`profile.githubUsername` in `src/data/profile.ts`. Copy `.env.example` to `.env`
-for a local build and add a GitHub personal access token:
+The homepage chart is fetched at build time from the public, unauthenticated
+Jogruber contributions API (`github-contributions-api.jogruber.de`) for
+`profile.githubUsername` in `src/data/profile.ts`. No GitHub token or `.env`
+configuration is required. This is a third-party API, not an official GitHub
+endpoint.
 
-```bash
-GITHUB_TOKEN=github_pat_...
-```
-
-The token is used only by the static build and is never sent to the browser.
 The last successful calendar response is written to
 `src/data/github-activity.json`; commit that file so future builds have a
 fallback. If a request fails, the build uses the cached calendar. If there is
@@ -135,8 +125,7 @@ the build. Set `profile.flags.showGithubActivity` to `false` to disable it.
 ### Rebuild daily
 
 Contribution data changes over time. Configure a scheduled GitHub Action to
-call your host's deploy hook, then configure `GITHUB_TOKEN` in the host's build
-environment. Store the deploy URL as the repository secret
+call your host's deploy hook. Store the deploy URL as the repository secret
 `DEPLOY_HOOK_URL`:
 
 ```yaml
@@ -156,16 +145,14 @@ jobs:
 ```
 
 The scheduled workflow triggers a new build; it does not commit generated cache
-changes. The hosted build must have `GITHUB_TOKEN` configured so it can fetch
-fresh data, with the committed JSON serving as fallback.
+changes. The build fetches fresh contribution data without credentials, with the
+committed JSON serving as fallback.
 
 ## Placeholders to replace
 
-- `src/config.ts`: email, social URLs, and resume path; `src/data/profile.ts`: GitHub handle.
-- `src/components/Hero.astro`: tagline and the three intro paragraphs.
-- `src/assets/portrait-placeholder.jpg`: replace with a real portrait.
+- `src/data/profile.ts`: email, resume, portrait, social URLs, and GitHub handle.
 - `src/content/projects/images/*.jpg`: replace with real screenshots.
-- `src/content/projects/*.mdx`: project write-ups, diagram slots, and links.
+- `src/content/projects/*.mdx`: project write-ups and links.
 - `src/content/writing/*.mdx`: sample posts.
 - `public/resume.pdf`: replace with the real resume.
 - `astro.config.mjs`: production `site` URL.
@@ -173,8 +160,9 @@ fresh data, with the committed JSON serving as fallback.
 
 ## Quality notes
 
+- Fonts are self-hosted through `@fontsource-variable/geist` and
+  `@fontsource-variable/geist-mono`.
 - Images use `astro:assets` with explicit dimensions and responsive `srcset`.
-- Layout checked at 375, 768, 1024, and 1440px.
-- Lighthouse: 100 performance, accessibility, best practices, and SEO on the
-  homepage for both desktop and mobile in the current build.
-- Client JavaScript is limited to the small inline copy-email handler.
+- Client JavaScript is limited to small inline handlers for email copying, the sticky header, active sections, and keyboard navigation.
+- Layout checked at 375, 768, 1440, and 1920px.
+- Screenshots live in `screenshots/`.
