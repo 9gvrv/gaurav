@@ -83,6 +83,8 @@ Single centered column:
 - `html { scroll-padding-top: 72px }` and `scroll-margin-top: 72px` on every
   section
 - Smooth scrolling only under `prefers-reduced-motion: no-preference`
+- Programmatic section targets (`[tabindex="-1"]`) receive focus, but never show an
+  outline; keep the normal visible focus ring on every interactive element.
 
 ## Home section order and anchors
 
@@ -162,9 +164,10 @@ with a 16px gap, then a column:
 Below the row, 20px gap: `profile.bio[0]` at 15px / 1.65 in `--text`. Keep the
 remaining bio paragraphs in the data for a future `/about` page.
 
-16px below the bio: X, GitHub, LinkedIn, and Medium icons only, in that order.
-18px, `--muted`, 16px gap, hover `--text`, each with an `aria-label` and a new
-tab.
+16px below the bio: X, GitHub, and LinkedIn icons only, in the order defined by
+`profile.social`. Each glyph is 14px inside a 20×20px hit area, with 16px gap,
+`--muted` at rest, and `--text` on hover. Each link has an `aria-label` and opens
+a new tab.
 
 The portrait is pixel art, so render it with `image-rendering: pixelated`.
 
@@ -187,10 +190,13 @@ Their exact stack order and descriptions are:
   and drag-and-drop workflows.”
 - `relay`: Python — “A minimal workflow execution engine, like Zapier but small.”
 
-Below the grid, a centered bordered "Show all projects" button linking to
-`/projects` (36px tall, square, 14px text), rendered only when the collection
-has more than the 4 homepage projects. `pnpm check:content` fails with a clear
-error if there are no project entries, so an empty homepage cannot build.
+Below the grid, a right-aligned text link "View all projects" points to
+`/projects`. It appears only when the collection has more than the 4 homepage
+projects. Style it at 14px in `--muted`, with a 1px underline at 40% opacity and
+3px offset; hover uses `--text` and a full-opacity underline. Give it 6px vertical
+padding and keep its normal focus ring. No border, background, or arrow.
+`pnpm check:content` fails with a clear error if there are no project entries, so
+an empty homepage cannot build.
 
 ### ProjectCard
 
@@ -211,7 +217,8 @@ error if there are no project entries, so an empty homepage cannot build.
   - Row 3, 10px above: tech icons on the left, year at 12px mono `--dim` on
     the right
 - Icon links: GitHub mark (Simple Icons) and arrow-up-right (1.5px stroke),
-  16px, `currentColor`, centered 28×28px hit area
+  16px, `currentColor`, centered 28×28px hit area. Render through the shared
+  `Icon` component.
   - `--muted` by default, `--text` on hover with a
     `rgba(255,255,255,0.06)` background
   - `aria-label` is `{cardTitle} on GitHub` or
@@ -225,6 +232,20 @@ error if there are no project entries, so an empty homepage cannot build.
   - Tab order: title, GitHub, Live
 - Never render a link whose href contains `example.com`
 
+## Icons
+
+All inline icons (social, card GitHub/Live, tech, and copy/check) render through
+`src/components/Icon.astro`. At build time, `svg-path-bbox` measures each path;
+stroke width is included in the painted bounds. The component sets a tight square
+`viewBox` centered on its real bounds, with the side equal to the larger bound
+dimension. An optional `optical` multiplier scales
+a glyph around its center; it defaults to 1. No client JS is added for icons.
+
+- Social glyphs are 14px inside 20×20px hit areas
+- Card action and tech glyphs are 16px
+- Copy/check glyphs keep their existing 14px size
+- Keep the surrounding hit areas and all interactive focus rings intact
+
 ## Tech icons
 
 `src/data/tech.ts` is a build-time registry, no client JS:
@@ -236,6 +257,8 @@ error if there are no project entries, so an empty homepage cannot build.
   PostgreSQL, Next.js, Cloudflare, Python, FastAPI, and Google Gemini.
 - `pgvector` uses a custom 16px vector-arrow glyph with a few dots, `currentColor`,
   no brand color, and the accessible name `pgvector`.
+- Registry entries may include an optional `optical` multiplier; it defaults to
+  1 and is tuned by eye for glyphs that appear heavier or lighter
 - Cards show the first 6 entries of `stack` that resolve, then `+N` at 11px
   mono `--dim` when more resolve
 - Unresolved names are skipped on cards; the build prints a warning listing
@@ -357,7 +380,10 @@ Blog entry are behind `profile.flags.showWriting`. The nav item still scrolls to
 - Smooth anchor scrolling only when `prefers-reduced-motion` is not set
 - Respect `prefers-reduced-motion` for all transitions
 - Muted text at least AA contrast
-- Semantic HTML, square focus outlines, keyboard accessible
+- Semantic HTML, square focus outlines on interactive elements, keyboard accessible
+- `[tabindex="-1"]:focus` and `[tabindex="-1"]:focus-visible` have no outline;
+  never add a section `:target` highlight. Selection styling applies only to
+  selected text.
 - No horizontal overflow at 320px
 - Lighthouse 95+ on all four categories
 - `pnpm check:content` fails the build on a visible "TODO" or any `example.com`
@@ -382,6 +408,7 @@ src/
   components/Intro.astro
   components/Footer.astro
   components/SocialLinks.astro
+  components/Icon.astro
   components/Button.astro
   components/ProjectCard.astro
   components/GitHubActivity.astro
