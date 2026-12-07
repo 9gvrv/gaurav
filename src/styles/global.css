@@ -209,7 +209,8 @@
         }
     }
 
-    .nav-link {
+    .nav-link,
+    .resume-link {
         display: inline-flex;
         align-items: center;
         white-space: nowrap;
@@ -248,12 +249,39 @@
     .nav-link:hover .nav-rest,
     .nav-link:focus-visible .nav-bracket,
     .nav-link:focus-visible .nav-key,
-    .nav-link:focus-visible .nav-rest {
+    .nav-link:focus-visible .nav-rest,
+    .resume-link:hover .nav-bracket,
+    .resume-link:hover .nav-key,
+    .resume-link:hover .nav-rest,
+    .resume-link:focus-visible .nav-bracket,
+    .resume-link:focus-visible .nav-key,
+    .resume-link:focus-visible .nav-rest {
         color: var(--text);
     }
 
     .nav-link:not(.is-soon)[aria-current="location"] .nav-rest {
         color: var(--text);
+    }
+
+    .resume-touch-label {
+        display: none;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+        .resume-link .nav-key,
+        .resume-link .nav-rest {
+            display: none;
+        }
+
+        .resume-link .resume-touch-label {
+            display: inline;
+            color: var(--muted);
+        }
+
+        .resume-link:hover .resume-touch-label,
+        .resume-link:focus-visible .resume-touch-label {
+            color: var(--text);
+        }
     }
 
     /* Section rhythm */
@@ -347,22 +375,6 @@
         font-size: 14px;
         line-height: 1.5;
         color: var(--muted);
-    }
-
-    .email-link {
-        color: var(--muted);
-        text-decoration: underline;
-        text-decoration-color: rgba(255, 255, 255, 0.3);
-        text-decoration-thickness: 1px;
-        text-underline-offset: 3px;
-        transition:
-            color 150ms ease,
-            text-decoration-color 150ms ease;
-    }
-
-    .email-link:hover {
-        color: var(--text);
-        text-decoration-color: var(--text);
     }
 
     .subline-role {
@@ -727,7 +739,23 @@
     }
 
     .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
         margin-top: 20px;
+    }
+
+    .contact-email {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .contact-email-address {
+        font-size: 14px;
+        color: var(--muted);
+        white-space: nowrap;
     }
 
     .contact-button {
