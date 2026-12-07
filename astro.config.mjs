@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // TODO: replace with the production domain before deploying.
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://gaurav-raut.pages.dev/',
   output: 'static',
   integrations: [mdx(), sitemap()],
   vite: {
