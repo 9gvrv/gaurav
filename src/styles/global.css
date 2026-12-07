@@ -122,6 +122,11 @@
         outline: none;
     }
 
+    [tabindex="-1"]:focus,
+    [tabindex="-1"]:focus-visible {
+        outline: none;
+    }
+
     [hidden] {
         display: none !important;
     }
@@ -419,6 +424,8 @@
 
     .social-link {
         display: inline-flex;
+        width: 20px;
+        height: 20px;
         align-items: center;
         justify-content: center;
         color: var(--muted);
@@ -511,13 +518,18 @@
 
     .project-card-title {
         min-width: 0;
-        overflow: hidden;
+        overflow: visible;
         font-size: 15px;
         font-weight: 500;
         line-height: 1.4;
+        color: var(--text);
+    }
+
+    .project-card-title a {
+        display: block;
+        overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        color: var(--text);
     }
 
     .project-card-title a::after {
@@ -625,8 +637,31 @@
 
     .projects-more {
         display: flex;
-        justify-content: center;
-        margin-top: 24px;
+        justify-content: flex-end;
+        margin-top: 16px;
+    }
+
+    .projects-more-link {
+        padding: 6px 0;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--muted);
+        text-decoration: underline;
+        text-decoration-color: color-mix(
+            in srgb,
+            currentColor 40%,
+            transparent
+        );
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        transition:
+            color 150ms ease,
+            text-decoration-color 150ms ease;
+    }
+
+    .projects-more-link:hover {
+        color: var(--text);
+        text-decoration-color: currentColor;
     }
 
     /* Buttons */

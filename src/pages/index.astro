@@ -5,7 +5,7 @@ import Header from "../components/Header.astro";
 import Intro from "../components/Intro.astro";
 import Section from "../components/Section.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import Button from "../components/Button.astro";
+
 import GitHubActivity from "../components/GitHubActivity.astro";
 import WritingSection from "../components/WritingSection.astro";
 import Contact from "../components/Contact.astro";
@@ -36,7 +36,9 @@ const latestPosts = profile.flags.showWriting
                 </div>
                 {projects.length > 4 && (
                     <div class="projects-more">
-                        <Button href="/projects/">Show all projects</Button>
+                        <a class="projects-more-link" href="/projects/">
+                            View all projects
+                        </a>
                     </div>
                 )}
             </Section>
