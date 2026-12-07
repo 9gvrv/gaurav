@@ -1,5 +1,6 @@
 ---
 import { profile } from "../data/profile";
+import Icon from "./Icon.astro";
 
 const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(profile.contact.subject)}`;
 ---
@@ -29,49 +30,26 @@ const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(profile.con
                 aria-label="Copy email address"
                 title="Copy email address"
             >
-                <svg
-                    data-copy-icon
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
+                <Icon
+                    dataCopyIcon
+                    path="M8 8h13v13H8zM16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                    size={14}
                     fill="none"
-                    aria-hidden="true"
-                    focusable="false"
-                >
-                    <rect
-                        x="8"
-                        y="8"
-                        width="13"
-                        height="13"
-                        rx="0"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                    ></rect>
-                    <path
-                        d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                    ></path>
-                </svg>
-                <svg
-                    data-check-icon
+                    stroke="currentColor"
+                    strokeWidth={1.5}
+                    strokeLinecap="round"
+                />
+                <Icon
+                    dataCheckIcon
                     class="hidden"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
+                    path="m5 12 4.5 4.5L19 7"
+                    size={14}
                     fill="none"
-                    aria-hidden="true"
-                    focusable="false"
-                >
-                    <path
-                        d="m5 12 4.5 4.5L19 7"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    ></path>
-                </svg>
+                    stroke="currentColor"
+                    strokeWidth={1.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                />
             </button>
         </div>
     </div>

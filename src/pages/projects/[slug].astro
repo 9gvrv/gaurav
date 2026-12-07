@@ -1,15 +1,16 @@
 ---
-import { render } from 'astro:content';
-import { siGithub } from 'simple-icons';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Container from '../../components/Container.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import Button from '../../components/Button.astro';
-import ArchitectureFlow from '../../components/ArchitectureFlow.astro';
-import { getProjects, type ProjectEntry } from '../../lib/content';
-import { getTechIcon } from '../../data/tech';
-import { siteConfig } from '../../config';
+import { render } from "astro:content";
+import { siGithub } from "simple-icons";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Container from "../../components/Container.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import Button from "../../components/Button.astro";
+import Icon from "../../components/Icon.astro";
+import ArchitectureFlow from "../../components/ArchitectureFlow.astro";
+import { getProjects, type ProjectEntry } from "../../lib/content";
+import { getTechIcon } from "../../data/tech";
+import { siteConfig } from "../../config";
 
 export async function getStaticPaths() {
     const projects = await getProjects();
@@ -35,12 +36,18 @@ const { title, stack, year, github, live } = entry.data;
 const { Content } = await render(entry);
 
 const githubUrl =
-    github && !github.toLowerCase().includes('example.com') ? github : undefined;
+    github && !github.toLowerCase().includes("example.com")
+        ? github
+        : undefined;
 const liveUrl =
-    live && !live.toLowerCase().includes('example.com') ? live : undefined;
+    live && !live.toLowerCase().includes("example.com") ? live : undefined;
 ---
 
-<BaseLayout title={`${title} — ${siteConfig.name}`} description={entry.data.description} type="article">
+<BaseLayout
+    title={`${title} — ${siteConfig.name}`}
+    description={entry.data.description}
+    type="article"
+>
     <Container>
         <Header />
         <main id="main" tabindex="-1">
@@ -56,88 +63,63 @@ const liveUrl =
                         <span>{year}</span>
                     </div>
 
-                    {
-                        (githubUrl || liveUrl) && (
-                            <div class="detail-actions">
-                                {githubUrl && (
-                                    <Button
-                                        href={githubUrl}
-                                        class="btn-sm"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        <svg
-                                            width="14"
-                                            height="14"
-                                            viewBox="0 0 24 24"
-                                            fill="currentColor"
-                                            aria-hidden="true"
-                                            focusable="false"
-                                        >
-                                            <path d={siGithub.path} />
-                                        </svg>
-                                        GitHub
-                                    </Button>
-                                )}
-                                {liveUrl && (
-                                    <Button
-                                        href={liveUrl}
-                                        class="btn-sm"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        <svg
-                                            width="14"
-                                            height="14"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            aria-hidden="true"
-                                            focusable="false"
-                                        >
-                                            <path
-                                                d="M7 17 17 7M7 7h10v10"
-                                                stroke="currentColor"
-                                                stroke-width="1.5"
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                            />
-                                        </svg>
-                                        Live
-                                    </Button>
-                                )}
-                            </div>
-                        )
-                    }
+                    {(githubUrl || liveUrl) && (
+                        <div class="detail-actions">
+                            {githubUrl && (
+                                <Button
+                                    href={githubUrl}
+                                    class="btn-sm"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <Icon path={siGithub.path} size={14} />
+                                    GitHub
+                                </Button>
+                            )}
+                            {liveUrl && (
+                                <Button
+                                    href={liveUrl}
+                                    class="btn-sm"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <Icon
+                                        path="M7 17 17 7M7 7h10v10"
+                                        size={14}
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth={1.5}
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    />
+                                    Live
+                                </Button>
+                            )}
+                        </div>
+                    )}
                 </header>
 
                 <ul class="stack-chips" aria-label="Tech stack">
-                    {
-                        stack.map((name) => {
-                            const tech = getTechIcon(name);
-                            return (
-                                <li
-                                    class:list={[
-                                        'tech-chip',
-                                        !tech && 'tech-chip-text',
-                                    ]}
-                                >
-                                    {tech && (
-                                        <svg
-                                            width="14"
-                                            height="14"
-                                            viewBox="0 0 24 24"
-                                            fill="currentColor"
-                                            aria-hidden="true"
-                                            focusable="false"
-                                        >
-                                            <path d={tech.path} />
-                                        </svg>
-                                    )}
-                                    <span>{name}</span>
-                                </li>
-                            );
-                        })
-                    }
+                    {stack.map((name) => {
+                        const tech = getTechIcon(name);
+                        return (
+                            <li
+                                class:list={[
+                                    "tech-chip",
+                                    !tech && "tech-chip-text",
+                                ]}
+                            >
+                                {tech && (
+                                    <Icon
+                                        path={tech.path}
+                                        size={16}
+                                        optical={tech.optical}
+                                    />
+                                )}
+                                <span>{name}</span>
+                            </li>
+                        );
+                    })}
                 </ul>
 
                 <div class="prose">
@@ -145,27 +127,26 @@ const liveUrl =
                 </div>
 
                 <nav class="pager" aria-label="Project pagination">
-                    {
-                        prev ? (
-                            <a href={`/projects/${prev.data.slug}/`} class="pager-link">
-                                <span aria-hidden="true">←</span> {prev.data.title}
-                            </a>
-                        ) : (
-                            <span></span>
-                        )
-                    }
-                    {
-                        next ? (
-                            <a
-                                href={`/projects/${next.data.slug}/`}
-                                class="pager-link pager-link-next"
-                            >
-                                {next.data.title} <span aria-hidden="true">→</span>
-                            </a>
-                        ) : (
-                            <span></span>
-                        )
-                    }
+                    {prev ? (
+                        <a
+                            href={`/projects/${prev.data.slug}/`}
+                            class="pager-link"
+                        >
+                            <span aria-hidden="true">←</span> {prev.data.title}
+                        </a>
+                    ) : (
+                        <span></span>
+                    )}
+                    {next ? (
+                        <a
+                            href={`/projects/${next.data.slug}/`}
+                            class="pager-link pager-link-next"
+                        >
+                            {next.data.title} <span aria-hidden="true">→</span>
+                        </a>
+                    ) : (
+                        <span></span>
+                    )}
                 </nav>
             </section>
         </main>

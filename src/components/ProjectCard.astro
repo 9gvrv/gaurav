@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { siGithub } from "simple-icons";
 import type { ProjectEntry } from "../lib/content";
+import Icon from "./Icon.astro";
 import { getTechIcon, type ResolvedTech } from "../data/tech";
 import { profile } from "../data/profile";
 import BoardIllustration from "./illustrations/BoardIllustration.astro";
@@ -90,16 +91,7 @@ const illustrationLabel = thumbnailAlt ?? `${displayTitle} illustration`;
                         aria-label={`${displayTitle} on GitHub`}
                         title={`${displayTitle} on GitHub`}
                     >
-                        <svg
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="currentColor"
-                            aria-hidden="true"
-                            focusable="false"
-                        >
-                            <path d={siGithub.path} />
-                        </svg>
+                        <Icon path={siGithub.path} size={16} />
                     </a>
                 )}
                 {liveUrl && (
@@ -111,22 +103,15 @@ const illustrationLabel = thumbnailAlt ?? `${displayTitle} illustration`;
                         aria-label={`${displayTitle} live preview (opens in a new tab)`}
                         title={`${displayTitle} live preview (opens in a new tab)`}
                     >
-                        <svg
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
+                        <Icon
+                            path="M7 17 17 7M7 7h10v10"
+                            size={16}
                             fill="none"
-                            aria-hidden="true"
-                            focusable="false"
-                        >
-                            <path
-                                d="M7 17 17 7M7 7h10v10"
-                                stroke="currentColor"
-                                stroke-width="1.5"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            />
-                        </svg>
+                            stroke="currentColor"
+                            strokeWidth={1.5}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
                     </a>
                 )}
             </div>
@@ -145,19 +130,15 @@ const illustrationLabel = thumbnailAlt ?? `${displayTitle} illustration`;
                 >
                     {shownTech.map((techIcon) => (
                         <li class="tech-item">
-                            <svg
+                            <Icon
                                 class="tech-icon"
                                 style={`--tech-color: ${techIcon.color}`}
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                                role="img"
-                                aria-label={techIcon.name}
-                            >
-                                <title>{techIcon.name}</title>
-                                <path d={techIcon.path} />
-                            </svg>
+                                path={techIcon.path}
+                                size={16}
+                                optical={techIcon.optical}
+                                ariaLabel={techIcon.name}
+                                title={techIcon.name}
+                            />
                         </li>
                     ))}
                     {moreTech > 0 && <li class="tech-more">+{moreTech}</li>}
