@@ -31,18 +31,18 @@ color transitions and smooth anchor scrolling.
 
 ## Tokens
 
-| Token             | Value                    | Use                                  |
-| ----------------- | ------------------------ | ------------------------------------ |
-| `--bg`            | `#0a0a0a`                | Page, sticky header                  |
-| `--surface`       | `#111111`                | Project cards                        |
-| `--surface-hover` | `#151515`                | Project card hover                   |
-| `--line`          | `rgba(255,255,255,0.08)` | Borders, rules                       |
-| `--line-hover`    | `rgba(255,255,255,0.16)` | Border hover                         |
-| `--text`          | `#ededed`                | Primary text                         |
-| `--muted`         | `#a1a1a1`                | Secondary text                       |
-| `--dim`           | `#8a8a8a`                | Small meta, chart labels (5.4:1+)    |
-| `--green`         | `#22c55e`                | Status dot, optional chart variant   |
-| `--radius`        | `0`                      | Every border radius except the dot   |
+| Token             | Value                    | Use                                |
+| ----------------- | ------------------------ | ---------------------------------- |
+| `--bg`            | `#0a0a0a`                | Page, sticky header                |
+| `--surface`       | `#111111`                | Project cards                      |
+| `--surface-hover` | `#151515`                | Project card hover                 |
+| `--line`          | `rgba(255,255,255,0.08)` | Borders, rules                     |
+| `--line-hover`    | `rgba(255,255,255,0.16)` | Border hover                       |
+| `--text`          | `#ededed`                | Primary text                       |
+| `--muted`         | `#a1a1a1`                | Secondary text                     |
+| `--dim`           | `#8a8a8a`                | Small meta, chart labels (5.4:1+)  |
+| `--green`         | `#22c55e`                | Status dot, optional chart variant |
+| `--radius`        | `0`                      | Every border radius except the dot |
 
 Neutral grays only, with no blue tint. Keep `color-scheme: dark`. `--muted` and
 `--dim` must stay at or above AA contrast on `--bg` and `--surface`.
@@ -105,7 +105,7 @@ scroll listener.
 - The nav is right-aligned, 14px, 24px column gap, no wrapping on desktop
 - Below 560px the nav may wrap, always right-aligned
 - Nav data lives in `profile.nav` and is validated by zod; every label starts
-  with its key
+  with its key. The nav contains only `[w]hoami`, `[p]rojects`, and `[b]logs.
 - Each item is a real `<a>` that renders the first letter in brackets, e.g.
   `[w]hoami`. The brackets are `--dim`, the key letter `--text`, the rest
   `--muted`; hover and focus make everything `--text`
@@ -121,20 +121,25 @@ scroll listener.
 
 ## Keyboard shortcuts
 
-One small inline script, no libraries. On keydown, ignore when:
+One small inline script, no libraries. The single shortcut-key map lives in
+`profile.shortcuts`, validated by zod and separate from `profile.nav`. Nav keys
+are derived from this map. It maps `w`, `p`, and `b` to the nav items, `r` to the
+resume link, and the unadvertised `c` to `#contact`.
+
+On keydown, ignore when:
 
 - Ctrl, Meta, or Alt is pressed
 - `e.repeat` or `e.isComposing`
 - The target is an `input`, `textarea`, `select`, `contenteditable`, or
   `role="textbox"`
 
-Match `e.key` case-insensitively against the nav keys.
+Match `e.key` case-insensitively against `profile.shortcuts`.
 
 - Home page, in-page target: `preventDefault`, scroll to the section (`w` scrolls
   to the very top), `history.replaceState` the URL, then focus the section
   (`tabindex="-1"`, `focus({ preventScroll: true })`).
-- Other pages: navigate to the link's href (`/#projects`, etc.).
-- Resume key: click the real link, which opens in a new tab.
+- Other pages: navigate to the target's root href (`/#projects`, `/#contact`, etc.).
+- Resume key: click the real resume link, which opens in a new tab.
 
 ## Intro block (`#whoami`)
 
@@ -145,12 +150,13 @@ with a 16px gap, then a column:
   - 12px / weight 500, padding 2px 8px, rectangular (`--radius`)
   - 6px round `--green` dot, `#86efac` text, `rgba(34,197,94,0.10)` background
   - Static, no pulse
-- Subline, 14px `--muted`: `{role} · {email}`. The email is a `mailto` link
-  with a 1px underline at 30% white, full opacity on hover, underline offset
-  3px; followed by a small square icon-only copy button.
-  - On click: copy the email, swap the icon to a check for 1.5s, and announce
-    "Copied" through an `aria-live` region
-  - Tiny inline JS only, with a fallback for browsers without the Clipboard API
+- Subline, 14px: `{role} · [r]esume`. The resume link points to
+  `profile.resume`, opens in a new tab with `rel="noopener noreferrer"`, and has
+  `aria-label="Resume (opens in a new tab)"` and `aria-keyshortcuts="r"`.
+  Brackets are `--dim`, `r` is `--text`, and `esume` is `--muted`; hover/focus
+  makes the whole link `--text`. Brackets show only for fine hover pointers; on
+  touch devices show the plain word “Resume”.
+- The intro has no email address or copy button.
 
 Below the row, 20px gap: `profile.bio[0]` at 15px / 1.65 in `--text`. Keep the
 remaining bio paragraphs in the data for a future `/about` page.
@@ -164,9 +170,15 @@ The portrait is pixel art, so render it with `image-rendering: pixelated`.
 
 Heading "Projects". 2-column grid, 12px gap, 1 column below 560px.
 
+The homepage shows exactly the first four projects by ascending `order`:
+Uptime Monitor, Plana, RAGNest, and Research Agent. Uptime Monitor and RAGNest
+use screenshots; Plana and Research Agent use their illustrations. Do not filter
+by `featured` or draft status.
+
 Below the grid, a centered bordered "Show all projects" button linking to
 `/projects` (36px tall, square, 14px text), rendered only when the collection
-has more than the 4 homepage projects.
+has more than the 4 homepage projects. `pnpm check:content` fails with a clear
+error if there are no project entries, so an empty homepage cannot build.
 
 ### ProjectCard
 
@@ -279,10 +291,14 @@ date, and read time, separated by 1px `--line` rules.
 ## Contact section (`#contact`)
 
 Heading "Contact", then `profile.contact.lede` in `--text`, then
-`profile.contact.copy` in `--muted`, then a sharp bordered "Email me" button
-(36px tall) as a `mailto` link with `profile.contact.subject`.
+`profile.contact.copy` in `--muted`. Below them, one row contains a sharp
+bordered "Email me" button (36px tall) as a `mailto` link with
+`profile.contact.subject`, followed by the selectable email address in 14px
+`--muted` and an icon-only copy button.
 
-No social icons and no copy button here; the intro already has them.
+On copy, swap the icon to a check for 1.5s and announce "Copied" through an
+`aria-live` region. Use tiny inline JS with a fallback for browsers without the
+Clipboard API.
 
 ## Footer
 
@@ -337,7 +353,7 @@ Blog entry are behind `profile.flags.showWriting`. The nav item still scrolls to
 ```
 src/
   config.ts                  Site metadata derived from the profile
-  data/profile.ts            Name, role, contact, bio, portrait, socials, nav, flags
+  data/profile.ts            Name, role, contact, bio, portrait, socials, nav, shortcuts, flags
   data/tech.ts               Tech name → icon registry and brand-color contrast
   data/github-activity.json  Cached GitHub contribution calendar
   content.config.ts          Project and writing collection schemas
