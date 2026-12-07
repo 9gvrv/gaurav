@@ -1,0 +1,81 @@
+---
+import { svgPathBbox } from "svg-path-bbox";
+
+interface Props {
+    path: string;
+    size?: number;
+    optical?: number;
+    class?: string;
+    style?: string;
+    fill?: string;
+    stroke?: string;
+    strokeWidth?: number;
+    strokeLinecap?: "butt" | "round" | "square";
+    strokeLinejoin?: "miter" | "round" | "bevel";
+    ariaLabel?: string;
+    title?: string;
+    dataCopyIcon?: boolean;
+    dataCheckIcon?: boolean;
+}
+
+const {
+    path,
+    size = 16,
+    optical = 1,
+    class: className,
+    style,
+    fill = "currentColor",
+    stroke,
+    strokeWidth,
+    strokeLinecap,
+    strokeLinejoin,
+    ariaLabel,
+    title,
+    dataCopyIcon = false,
+    dataCheckIcon = false,
+} = Astro.props;
+
+const [pathMinX, pathMinY, pathMaxX, pathMaxY] = svgPathBbox(path);
+const strokePadding = stroke ? (strokeWidth ?? 1) / 2 : 0;
+const minX = pathMinX - strokePadding;
+const minY = pathMinY - strokePadding;
+const maxX = pathMaxX + strokePadding;
+const maxY = pathMaxY + strokePadding;
+const width = maxX - minX;
+const height = maxY - minY;
+const side = Math.max(width, height);
+if (!Number.isFinite(side) || side <= 0) {
+    throw new Error("Cannot normalize an SVG icon with an empty path");
+}
+
+const centerX = (minX + maxX) / 2;
+const centerY = (minY + maxY) / 2;
+const viewX = centerX - side / 2;
+const viewY = centerY - side / 2;
+const translateX = centerX * (1 - optical);
+const translateY = centerY * (1 - optical);
+---
+
+<svg
+    class={className}
+    style={style}
+    data-copy-icon={dataCopyIcon ? "" : undefined}
+    data-check-icon={dataCheckIcon ? "" : undefined}
+    width={size}
+    height={size}
+    viewBox={`${viewX} ${viewY} ${side} ${side}`}
+    fill={fill}
+    stroke={stroke}
+    stroke-width={strokeWidth}
+    stroke-linecap={strokeLinecap}
+    stroke-linejoin={strokeLinejoin}
+    role={ariaLabel ? "img" : undefined}
+    aria-label={ariaLabel}
+    aria-hidden={ariaLabel ? undefined : "true"}
+    focusable="false"
+>
+    {title && <title>{title}</title>}
+    <g transform={`translate(${translateX} ${translateY}) scale(${optical})`}>
+        <path d={path} />
+    </g>
+</svg>
