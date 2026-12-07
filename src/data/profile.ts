@@ -1,5 +1,26 @@
 import { z } from 'astro/zod';
 
+const shortcutSchema = z
+  .object({
+    whoami: z.string().length(1),
+    projects: z.string().length(1),
+    blog: z.string().length(1),
+    resume: z.string().length(1),
+    contact: z.string().length(1),
+  })
+  .refine(
+    (shortcuts) => new Set(Object.values(shortcuts)).size === Object.keys(shortcuts).length,
+    { message: 'Keyboard shortcut keys must be unique' },
+  );
+
+const shortcutKeys = {
+  whoami: 'w',
+  projects: 'p',
+  blog: 'b',
+  resume: 'r',
+  contact: 'c',
+} as const;
+
 const navItemSchema = z
   .object({
     key: z.string().length(1),
@@ -28,6 +49,7 @@ const profileSchema = z.object({
     subject: z.string().min(1),
   }),
   nav: z.array(navItemSchema).min(1),
+  shortcuts: shortcutSchema,
   social: z.object({
     github: z.string().min(1),
     linkedin: z.string().min(1),
@@ -45,7 +67,7 @@ const profileSchema = z.object({
 export const profile = profileSchema.parse({
   name: 'Gaurav Raut',
   handle: 'gvrv',
-  role: 'Software engineer',
+  role: 'aspiring SDE',
   email: 'gauravraut9124@.com', // TODO: replace with your real email.
   resume: '/resume.pdf', // TODO: replace public/resume.pdf with your real resume.
   portrait: '/profile.jpeg', // TODO: replace the placeholder portrait with a real photo.
@@ -60,12 +82,11 @@ export const profile = profileSchema.parse({
     copy: 'The fastest way to reach me is email.',
     subject: 'Hello Gaurav',
   },
+  shortcuts: shortcutKeys,
   nav: [
-    { key: 'w', label: 'whoami', href: '/#whoami' },
-    { key: 'p', label: 'projects', href: '/#projects' },
-    { key: 'b', label: 'blogs', href: '/#blog' },
-    { key: 'c', label: 'contacts', href: '/#contact' },
-    { key: 'r', label: 'resume', href: '/resume.pdf', external: true },
+    { key: shortcutKeys.whoami, label: 'whoami', href: '/#whoami' },
+    { key: shortcutKeys.projects, label: 'projects', href: '/#projects' },
+    { key: shortcutKeys.blog, label: 'blogs', href: '/#blog' },
   ],
   social: {
     github: 'https://github.com/9gvrv', // TODO: verify.
